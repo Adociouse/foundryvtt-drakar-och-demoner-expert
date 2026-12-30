@@ -5,7 +5,7 @@
     "equipped": false,
     "grip": "1-2H",
     "styGroup": 2,
-    "damage": "1d8-2",
+    "damage": "1d8+2",
     "length": 0,
     "weight": 3,
     "baseValue": 15,
