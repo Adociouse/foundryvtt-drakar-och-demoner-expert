@@ -1,0 +1,40 @@
+{
+  "name": "Stridsrop",
+  "type": "besvarjelse",
+  "system": {
+    "school": "rostmagi",
+    "sValue": 6,
+    "kvick": true,
+    "duration": "Sx1 SR",
+    "range": "Sx2 rutor",
+    "description": "<p>Om en magiker utstöter detta skrik i en strid kommer modet och stridslusten bland kämparna på magikerns sida som befinner sig inom räckvidden att öka. Kämparna, och magikern själv, kommer under varaktigheten inte att behöva slå några stridsmoralslag och CL i deras stridsfärdigheter ökar med +5.</p>",
+    "ritual": false,
+    "targetMode": "multi",
+    "battleRelevant": true,
+    "source": {
+      "book": "formelboken",
+      "page": "53-56"
+    }
+  },
+  "_id": "qG4ZBOHcMbTUJVb7",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/magiskolor/rostmagi.webp",
+  "effects": [],
+  "folder": "jjtnfKTBdaPM42Nl",
+  "sort": 0,
+  "ownership": {
+    "default": 2
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1785227484388,
+    "modifiedTime": 1785227484388,
+    "lastModifiedBy": "WZKk8GW5BTYns1K8",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!qG4ZBOHcMbTUJVb7"
+}

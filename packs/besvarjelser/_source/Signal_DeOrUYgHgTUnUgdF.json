@@ -1,0 +1,38 @@
+{
+  "name": "Signal",
+  "type": "besvarjelse",
+  "system": {
+    "school": "rostmagi",
+    "sValue": 8,
+    "kvick": true,
+    "duration": "Omedelbar",
+    "range": "Obegränsad",
+    "description": "<p>När magikern utstöter sitt rop tänker han på en person som han känner till namnet. Denne kommer då att omedelbart höra magikerns rop och förstå exakt var någonstans magikern befinner sig. ⚠ Räckvidden är obegränsad inom en viss värld, men når inte andra världar. För varje extra effektgrad kan SIGNALen nå ytterligare en mottagare.</p>",
+    "ritual": false,
+    "source": {
+      "book": "formelboken",
+      "page": "53-56"
+    }
+  },
+  "_id": "DeOrUYgHgTUnUgdF",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/magiskolor/rostmagi.webp",
+  "effects": [],
+  "folder": "jjtnfKTBdaPM42Nl",
+  "sort": 0,
+  "ownership": {
+    "default": 2
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1785227484388,
+    "modifiedTime": 1785227484388,
+    "lastModifiedBy": "WZKk8GW5BTYns1K8",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!DeOrUYgHgTUnUgdF"
+}

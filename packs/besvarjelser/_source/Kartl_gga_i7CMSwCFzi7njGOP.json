@@ -1,0 +1,38 @@
+{
+  "name": "Kartlägga",
+  "type": "besvarjelse",
+  "system": {
+    "school": "rostmagi",
+    "sValue": 3,
+    "kvick": true,
+    "duration": "Omedelbar",
+    "range": "Sx10 rutor",
+    "description": "<p>Magikern kan med ett rop och dess eko omedelbart få en bild av hur det ser ut omkring honom, ungefär på samma sätt som med sonar. Han uppfattar alla föremål och varelser med STO 1 eller mer, även om han inte kan identifiera exakt vad eller vilka de är. ⚠ Han får däremot klart för sig exakt var de befinner sig och hur stora de är.</p>",
+    "ritual": false,
+    "source": {
+      "book": "formelboken",
+      "page": "53-56"
+    }
+  },
+  "_id": "i7CMSwCFzi7njGOP",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/magiskolor/rostmagi.webp",
+  "effects": [],
+  "folder": "jjtnfKTBdaPM42Nl",
+  "sort": 0,
+  "ownership": {
+    "default": 2
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1785227484388,
+    "modifiedTime": 1785227484388,
+    "lastModifiedBy": "WZKk8GW5BTYns1K8",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!i7CMSwCFzi7njGOP"
+}

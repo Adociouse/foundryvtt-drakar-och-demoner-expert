@@ -1,0 +1,41 @@
+{
+  "name": "Voodooritual",
+  "type": "besvarjelse",
+  "system": {
+    "school": "nekromanti",
+    "sValue": 18,
+    "kvick": false,
+    "duration": "Konc.",
+    "range": "special",
+    "description": "<p>Magikern skapar i ritualen en docka av vax, som föreställer en bestämd person. Dockan måste innehålla något som kommer från offrets kropp, till exempel en hårlock. Denna docka torteras sedan av magikern. Om ritualen lyckas drabbas offret av våldsamma smärtor som gör det fullständigt omöjligt att utföra några som helst handlingar. ⚠ Offret ligger bara och vrider sig. Men smärtan ger inga skador.</p>",
+    "ritual": true,
+    "source": {
+      "book": "magi",
+      "page": "22-25"
+    },
+    "statusEffect": "paralysis",
+    "targetMode": "single",
+    "battleRelevant": true
+  },
+  "_id": "v2Ezp55sdq3TvsuV",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/magiskolor/nekromanti.webp",
+  "effects": [],
+  "folder": "kOmGN3hJL3XgcSMV",
+  "sort": 0,
+  "ownership": {
+    "default": 2
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1785233027259,
+    "modifiedTime": 1785233027259,
+    "lastModifiedBy": "WZKk8GW5BTYns1K8",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!v2Ezp55sdq3TvsuV"
+}

@@ -1,0 +1,30 @@
+{
+  "_id": "armskyddladerxxx",
+  "_key": "!items!armskyddladerxxx",
+  "name": "Armskydd, läder",
+  "type": "rustning",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/utrustning/armskydd-lader.webp",
+  "system": {
+    "abs": 2,
+    "weight": 9,
+    "price": 250,
+    "equipped": false,
+    "coverage": [
+      "hoger-arm",
+      "vanster-arm"
+    ],
+    "armourGroup": "armskydd",
+    "source": {
+      "book": "sb",
+      "page": "27"
+    },
+    "description": "<p>⚠ Pris och vikt gäller per PAR.</p>"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,41 @@
+{
+  "name": "Bedövad",
+  "type": "besvarjelse",
+  "system": {
+    "school": "rostmagi",
+    "sValue": 6,
+    "kvick": true,
+    "duration": "Omedelbar",
+    "range": "Sx2 rutor",
+    "description": "<p>Röstmagikern kan frambringa ett högt skärande skrik som gör att alla som befinner sig inom räckvidden blir helt döva i 1T4 timmar. Magikern är skyddad från besvärjelsens effekter. ⚠ Om rollpersoner skulle drabbas av BEDÖVAD får spelarna inte kommunicera muntligt. Om man skyddar sina öron med t.ex. mossa eller med fingrarna dämpas skriket så pass mycket att man bara blir döv i 1T20 minuter. Observera att en varelse som är döv inte kan påverkas av några andra röstmagi- eller harmonistbesvärjelser så länge han är döv (detta gäller dock med vissa undantag, t.ex. TRYCKVÅG).</p>",
+    "ritual": false,
+    "source": {
+      "book": "formelboken",
+      "page": "53-56"
+    },
+    "targetMode": "area",
+    "battleRelevant": true,
+    "statusEffect": "deaf"
+  },
+  "_id": "0qNQYoI58BpPEhGA",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/magiskolor/rostmagi.webp",
+  "effects": [],
+  "folder": "jjtnfKTBdaPM42Nl",
+  "sort": 0,
+  "ownership": {
+    "default": 2
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1785227484388,
+    "modifiedTime": 1785227484388,
+    "lastModifiedBy": "WZKk8GW5BTYns1K8",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!0qNQYoI58BpPEhGA"
+}

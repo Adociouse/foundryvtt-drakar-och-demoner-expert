@@ -1,0 +1,38 @@
+{
+  "name": "Telepati",
+  "type": "besvarjelse",
+  "system": {
+    "school": "mentalism",
+    "sValue": 12,
+    "kvick": false,
+    "duration": "Sx1 minuter",
+    "range": "Special",
+    "description": "<p>Magikern kan kommunicera i tanken med en annan intelligent varelse, oavsett hur långt från magikern denne befinner sig. Magikern måste dock känna till namnet för att kunna upprätta kontakten. För varje extra effektgrad kan magikern ha kontakt med ytterligare en person. ⚠ De personer som magikern kommunicerar med kan inte kommunicera med varandra — all kommunikation måste gå via magikern, som fungerar som en telepatisk telefonväxel.</p>",
+    "ritual": false,
+    "source": {
+      "book": "formelboken",
+      "page": "39-46"
+    }
+  },
+  "_id": "1ByFt4lbzronzuVR",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/magiskolor/mentalism.webp",
+  "effects": [],
+  "folder": "jAaX0JH0rKlJYw9n",
+  "sort": 0,
+  "ownership": {
+    "default": 2
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1785227484388,
+    "modifiedTime": 1785227484388,
+    "lastModifiedBy": "WZKk8GW5BTYns1K8",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!1ByFt4lbzronzuVR"
+}

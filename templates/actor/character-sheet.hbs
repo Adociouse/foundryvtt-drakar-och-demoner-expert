@@ -1,0 +1,326 @@
+<div class="dode-character-sheet-body">
+<header class="sheet-header">
+  <img class="profile-img" src="{{actor.img}}" data-action="editImage" data-edit="img" title="{{actor.name}}" />
+  <div class="header-fields">
+    <div class="name-row">
+      <input class="actor-name" name="name" type="text" value="{{actor.name}}" placeholder="Namn" />
+      {{#if isGM}}
+        <button type="button" class="wizard-lock-toggle {{#if wizardUnlocked}}is-unlocked{{/if}}" data-action="toggleWizardUnlock"
+          title="{{#if wizardUnlocked}}Upplåst för guide-redigering — klicka för att låsa{{else}}Lås upp för guide-redigering (spelaren får redigera en gång){{/if}}">
+          <i class="fa-solid {{#if wizardUnlocked}}fa-lock-open{{else}}fa-lock{{/if}}"></i>
+        </button>
+      {{/if}}
+      {{!-- Viloperiodsgrinden — REG s.46. EP kan inte omsättas under ett äventyr. --}}
+      {{#if isGM}}
+        <button type="button" class="rest-toggle {{#if trainingUnlocked}}is-unlocked{{/if}}" data-action="toggleRest"
+          title="{{#if trainingUnlocked}}Viloperiod öppen — träning möjlig. Klicka för att stänga{{else}}Öppna viloperiod (7 dagars vila) så rollpersonen kan träna{{/if}}">
+          <i class="fa-solid {{#if trainingUnlocked}}fa-bed{{else}}fa-person-hiking{{/if}}"></i>
+        </button>
+        <button type="button" data-action="awardBonusEp" title="Dela ut fria bonuspoäng efter äventyret">
+          <i class="fa-solid fa-star"></i>
+        </button>
+        <button type="button" data-action="awardHeroPoints" title="Dela ut hjältepoäng (HH s.20/46-48)">
+          <i class="fa-solid fa-shield-heart"></i>
+        </button>
+        {{!-- EP-strecket — RP s.63: en färdighet ger EP första gången den lyckas
+              efter en sovperiod om minst sex timmar (två för alver). Precis som
+              den lilla rutan bredvid varje färdighet på det fysiska
+              rollformuläret: kryssas i vid ett lyckat slag, kryssas ur av sömn. --}}
+        {{!-- Två tidsgrindar i en knapp: sömn kryssar ur EP-strecken, 7 dygn
+              öppnar träningen. Se #onRestPeriod. --}}
+        <button type="button" data-action="restPeriod" title="Viloperiod — ange antal dygn">
+          <i class="fa-solid fa-campground"></i>
+        </button>
+        <button type="button" data-action="sleep"
+          title="Sovperiod — kryssar ur EP-strecken så färdigheterna kan kryssas i igen (RP s.63: minst 6 timmar, 2 för alver){{#if tickedCount}}. {{tickedCount}} färdigheter har sitt EP-streck ikryssat{{/if}}">
+          <i class="fa-solid fa-moon"></i>{{#if tickedCount}} {{tickedCount}}{{/if}}
+        </button>
+      {{/if}}
+      {{#if trainingUnlocked}}
+        <button type="button" data-action="openTraining" title="Träna färdigheter — tjäna och omsätt EP">
+          <i class="fa-solid fa-dumbbell"></i> Träna
+        </button>
+        {{#if hasMagic}}
+          {{!-- Eget fönster: SB s.7 ger magiskolor och besvärjelser andra
+                EP-källor än vanliga färdigheter. --}}
+          <button type="button" data-action="openMagicTraining" title="{{localize 'DODE.CharacterSheet.OpenMagicTrainingTitle'}}">
+            <i class="fa-solid fa-wand-sparkles"></i> {{localize "DODE.CharacterSheet.OpenMagicTraining"}}
+          </button>
+        {{/if}}
+      {{/if}}
+      <button type="button" data-action="openHeroPoints" title="Spendera hjältepoäng (HH s.20/46-48)">
+        <i class="fa-solid fa-shield-heart"></i> Hjältepoäng
+      </button>
+      {{#if canEditInWizard}}
+        <button type="button" data-action="openWizardEdit" title="{{localize 'DODE.CharacterSheet.EditInWizardTitle'}}">
+          <i class="fa-solid fa-hat-wizard"></i> {{localize "DODE.CharacterSheet.EditInWizard"}}
+        </button>
+      {{/if}}
+    </div>
+    <div class="identity-row">
+      <div class="drop-zone" data-item-id="{{race.id}}">
+        <span class="drop-label">{{localize "DODE.Actor.Ras"}}</span>
+        {{#if race}}
+          <a data-action="editItem">{{race.name}}</a>
+          {{#unless creationLocked}}<button type="button" data-action="clearRas" title="Ta bort"><i class="fa-solid fa-xmark"></i></button>{{/unless}}
+        {{else}}
+          <span class="drop-hint">{{localize "DODE.Actor.RasDrop"}}</span>
+        {{/if}}
+      </div>
+      <div class="drop-zone" data-item-id="{{profession.id}}">
+        <span class="drop-label">{{localize "DODE.Actor.Yrke"}}</span>
+        {{#if profession}}
+          <a data-action="editItem">{{profession.name}}</a>
+          {{#unless creationLocked}}<button type="button" data-action="clearYrke" title="Ta bort"><i class="fa-solid fa-xmark"></i></button>{{/unless}}
+        {{else}}
+          <span class="drop-hint">{{localize "DODE.Actor.YrkeDrop"}}</span>
+        {{/if}}
+      </div>
+      <label>Ålder <input type="text" name="system.alder" value="{{system.alder}}" {{disabled creationLocked}} /></label>
+      {{#if system.socialStanding.rank}}
+        <span class="social-standing" title="Socialt stånd (RP s.27)">{{system.socialStanding.rank}}</span>
+      {{/if}}
+    </div>
+    <div class="derived-row">
+      <span>{{localize "DODE.Derived.KP"}}: <input class="hp-value" type="number" name="system.hp.value" value="{{system.hp.value}}" /> / {{system.hp.max}}</span>
+      <span>{{localize "DODE.Derived.Psy"}}: <input class="hp-value" type="number" name="system.resources.psy.value" value="{{system.resources.psy.value}}" /> / {{system.resources.psy.max}}</span>
+      <span>{{localize "DODE.Derived.DamageBonus"}}: {{system.damageBonus}}</span>
+      <span>{{localize "DODE.Derived.Abs"}}: {{system.abs}}</span>
+      <span>{{localize "DODE.Derived.Movement"}}: {{system.movement}}</span>
+      {{!-- Belastning — Spelarboken s.44. system.encumbrance.step 0 = obelastad
+            (±0), 1-5 = tilltagande börda. Se DODE.encumbranceTable, config.mjs. --}}
+      <span class="encumbrance-display{{#if system.encumbrance.step}} encumbrance-active{{/if}}"
+            title="Belastning steg {{system.encumbrance.step}}: {{system.encumbrance.modifier}} på Förflyttning, SMI och CL på SMI-baserade färdigheter{{#if system.encumbrance.noSwimRunSprint}} · Kan inte simma, springa eller sprinta{{/if}}{{#if system.encumbrance.noSmiSkills}} · Inga SMI-baserade färdigheter kan användas{{/if}} (Spelarboken s.44)">
+        {{localize "DODE.Derived.CarryCapacity"}}: {{system.carriedWeight}} / {{system.carryCapacity}} kg
+      </span>
+      {{!-- Simförmåga — Rollpersonen s.55 (rustning, oavsett vikt) + Spelarboken
+            s.44 (börda, se encumbrance ovan). Visas bara när simning INTE går,
+            annars är den tysta standarden "man kan simma" och behöver ingen rad. --}}
+      {{#unless system.canSwim.value}}
+        <span class="encumbrance-display encumbrance-active"
+              title="Kan inte simma:{{#if system.canSwim.armorBlocks}} bär rustning (Rollpersonen s.55, gäller oavsett vikt){{/if}}{{#if system.canSwim.loadBlocks}} överlastad (Spelarboken s.44){{/if}}">
+          Kan inte simma
+        </span>
+      {{/unless}}
+      {{#if system.ep.bonusAvailable}}
+        <span title="Fria bonuspoäng från spelledaren — inte bundna till någon färdighet">Fria EP: {{system.ep.bonusAvailable}}</span>
+      {{/if}}
+      {{#if system.hjaltepoang}}
+        {{!-- HH s.6-7 (källan)/s.20+46-48 (användningen) — en egen valuta,
+              INTE kroppspoäng. Spenderas via knappen "Hjältepoäng" ovan
+              (apps/hero-points.mjs). --}}
+        <span title="Hjältepoäng (HH s.6-7/s.20/46-48) — spendera via knappen ovan">Hjältepoäng: {{system.hjaltepoang}}</span>
+      {{/if}}
+      {{#if system.hjaltepoangEarned}}
+        {{!-- RP s.64, ordagrant: "Igenkänningsrisken är [totalt insamlade HP
+              i livet] %." Livstidstotal, minskar ALDRIG när poolen ovan
+              spenderas — hjältestatus har en baksida. Ingen cap vid 100,
+              boken ger ingen övre gräns. --}}
+        <span class="encumbrance-display encumbrance-active" title="Igenkänningsrisk (RP s.64) — lika med den totala mängden hjältepoäng man tjänat in genom livet, oavsett hur mycket som redan spenderats ur poolen ovan">Igenkänningsrisk: {{system.hjaltepoangEarned}}%</span>
+      {{/if}}
+      {{!-- SL-beviljade extra attacker/pareringar denna stridsrunda (t.ex.
+            Vapenmästarens PSY-köpta handling, KH s.8-9) — se
+            DODE.getBonusActions/gm-effects.mjs. Ren bokföring, ingen spärr. --}}
+      {{#if bonusActions.attacks}}
+        <span class="encumbrance-display encumbrance-active" title="SL-beviljad extra attack denna stridsrunda">
+          Extra attack: {{bonusActions.attacks}}
+          <a data-action="useBonusAttack" title="Använd en extra attack"><i class="fa-solid fa-check"></i></a>
+        </span>
+      {{/if}}
+      {{#if bonusActions.parries}}
+        <span class="encumbrance-display encumbrance-active" title="SL-beviljad extra parering denna stridsrunda">
+          Extra parering: {{bonusActions.parries}}
+          <a data-action="useBonusParry" title="Använd en extra parering"><i class="fa-solid fa-check"></i></a>
+        </span>
+      {{/if}}
+    </div>
+    {{!-- Börsen — vad rollpersonen faktiskt bär. Skild från startCapital, som
+          är skapandeögonblickets siffra och aldrig minskar. --}}
+    <div class="currency-row" title="{{localize 'DODE.Actor.Currency'}} — totalt {{system.currency.totalSm}} sm">
+      <span class="currency-label">{{localize "DODE.Actor.Currency"}}</span>
+      <label>gm <input type="number" name="system.currency.gm" value="{{system.currency.gm}}" min="0" /></label>
+      <label>sm <input type="number" name="system.currency.sm" value="{{system.currency.sm}}" min="0" /></label>
+      <label>km <input type="number" name="system.currency.km" value="{{system.currency.km}}" min="0" /></label>
+      <span class="currency-total">= {{system.currency.totalSm}} sm</span>
+    </div>
+  </div>
+</header>
+
+<section class="attributes-grid">
+  {{#each attributes as |labelKey key|}}
+    <div class="attribute">
+      <label>{{localize labelKey}}</label>
+      <strong class="attr-total" title="{{localize 'DODE.Actor.Total'}}">{{lookup (lookup ../system.attributes key) "total"}}</strong>
+      <span class="attr-bonus" title="{{lookup (lookup ../system.attributes key) "bonusTooltip"}}">{{#if (lookup (lookup ../system.attributes key) "bonus")}}{{lookup (lookup ../system.attributes key) "bonusDisplay"}}{{else}}&nbsp;{{/if}}</span>
+      <input type="number" name="system.attributes.{{key}}.value" value="{{lookup (lookup ../system.attributes key) "value"}}" title="{{localize 'DODE.Actor.Base'}}" {{disabled ../creationLocked}} />
+      <span class="group">{{localize "DODE.Skill.Group"}} {{lookup (lookup ../system.attributes key) "group"}}</span>
+    </div>
+  {{/each}}
+</section>
+
+<section class="skills">
+  <header class="skills-header">
+    <h3>{{localize "DODE.CharacterSheet.SkillsHeading"}}</h3>
+    {{!-- SL-låst: färdigheter lärs in genom träning i spel, inte genom att
+          spelaren lägger till dem själv. Se #onAddSkill. --}}
+    {{#if isGM}}
+      <button type="button" data-action="addSkill" title="{{localize 'DODE.CharacterSheet.GrantSkillTitle'}}"><i class="fa-solid fa-plus"></i> {{localize "DODE.CharacterSheet.GrantSkill"}}</button>
+      <button type="button" data-action="addTwoWeaponCombo" title="{{localize 'DODE.CharacterSheet.GrantTwoWeaponTitle'}}"><i class="fa-solid fa-hands"></i> {{localize "DODE.CharacterSheet.GrantTwoWeapon"}}</button>
+      <button type="button" data-action="grantSpell" title="{{localize 'DODE.CharacterSheet.GrantSpellTitle'}}"><i class="fa-solid fa-wand-sparkles"></i> {{localize "DODE.CharacterSheet.GrantSpell"}}</button>
+    {{/if}}
+  </header>
+  <ol class="skill-list">
+    {{#each skills as |skill|}}
+      <li class="skill-row" data-item-id="{{skill.id}}">
+        <a data-action="editSkill" class="skill-name">{{skill.name}}</a>
+        {{#if skill.grantedReason}}<i class="fa-solid fa-graduation-cap granted-mark" title="Utdelad av {{skill.grantedBy}}: {{skill.grantedReason}}"></i>{{/if}}
+        {{#if skill.hasBonusOrModifier}}
+          <span class="skill-fv" title="{{localize 'DODE.Actor.Base'}}">FV {{skill.system.fv}}</span>
+          {{#if skill.system.bonus}}
+            <span class="attr-bonus" title="{{localize 'DODE.Actor.Mod'}}">{{skill.system.bonusDisplay}}</span>
+          {{/if}}
+          {{#if skill.modifier}}
+            {{!-- Formaga-/utrustningsdriven modifierare — separat lager från den
+                  manuella system.bonus ovan. --}}
+            <span class="attr-bonus skill-modifier" title="{{skill.modifierTooltip}}">+{{skill.modifier}}</span>
+          {{/if}}
+          <span class="skill-fv skill-total" title="{{localize 'DODE.Actor.Total'}}">= {{skill.effectiveTotal}}</span>
+        {{else}}
+          <span class="skill-fv">FV {{skill.system.fv}}</span>
+        {{/if}}
+        {{#if skill.system.ep.ticked}}
+          {{!-- EP-strecket är ikryssat — RP s.63:s "streck vid färdigheten",
+                samma ruta som på det fysiska rollformuläret. Kryssas ur vid sömn. --}}
+          <i class="fa-solid fa-check ep-tick-mark" title="EP-streck ikryssat sedan senaste sovperioden"></i>
+        {{/if}}
+        {{#if skill.system.ep.available}}
+          {{!-- Färdighetens egen EP-pott — bunden hit, kan inte flyttas (REG s.45). --}}
+          <span class="skill-ep" title="Intjänad EP, bunden till denna färdighet">&#11045;{{skill.system.ep.available}}</span>
+        {{/if}}
+        <button type="button" data-action="rollSkill" title="Slå"><i class="fa-solid fa-dice-d20"></i></button>
+        {{#unless ../creationLocked}}<button type="button" data-action="deleteSkill" title="Ta bort"><i class="fa-solid fa-trash"></i></button>{{/unless}}
+      </li>
+    {{else}}
+      <li class="skill-row-empty">{{localize "DODE.CharacterSheet.NoSkillsYet"}}</li>
+    {{/each}}
+  </ol>
+</section>
+
+<section class="special-abilities">
+  <header class="skills-header">
+    <h3>{{localize "DODE.CharacterSheet.SpecialAbilitiesHeading"}}</h3>
+    {{#unless creationLocked}}
+      <button type="button" data-action="rollAbility" title="{{localize 'DODE.CharacterSheet.RollAbilityTitle'}}"><i class="fa-solid fa-dice-d20"></i> {{localize "DODE.CharacterSheet.RollAbility"}}</button>
+      <button type="button" data-action="addAbility"><i class="fa-solid fa-plus"></i> {{localize "DODE.CharacterSheet.NewAbility"}}</button>
+    {{/unless}}
+  </header>
+  <ol class="skill-list">
+    {{#each system.specialAbilities as |ability i|}}
+      <li class="skill-row ability-row" data-index="{{i}}">
+        <div class="ability-row-top">
+          <input type="text" name="system.specialAbilities.{{i}}.name" value="{{ability.name}}" placeholder="Namn" class="skill-name" {{disabled ../creationLocked}} />
+          {{#if ability.source}}<span class="ability-source hint" title="Källa">{{ability.source}}</span>{{/if}}
+          {{#unless ../creationLocked}}<button type="button" data-action="deleteAbility" title="Ta bort"><i class="fa-solid fa-trash"></i></button>{{/unless}}
+        </div>
+        <textarea name="system.specialAbilities.{{i}}.description" placeholder="Beskrivning" class="ability-description" rows="2" {{disabled ../creationLocked}}>{{ability.description}}</textarea>
+      </li>
+    {{else}}
+      <li class="skill-row-empty">{{localize "DODE.CharacterSheet.NoAbilitiesYet"}}</li>
+    {{/each}}
+  </ol>
+
+  {{#if formagor.length}}
+    <h4 class="formaga-item-heading">{{localize "DODE.CharacterSheet.AbilitiesWithEffects"}}</h4>
+    <ol class="skill-list">
+      {{#each formagor as |formaga|}}
+        <li class="skill-row" data-item-id="{{formaga.id}}">
+          <a data-action="editItem" class="skill-name">{{formaga.name}}</a>
+          {{#if formaga.system.origin}}<span class="skill-fv">{{formaga.system.origin}}</span>{{/if}}
+          {{#unless ../creationLocked}}<button type="button" data-action="deleteItem" title="Ta bort"><i class="fa-solid fa-trash"></i></button>{{/unless}}
+        </li>
+      {{/each}}
+    </ol>
+  {{/if}}
+</section>
+
+{{#if minimagi}}
+{{!-- Minibesvärjelser — HÄRLEDDA ur rollpersonens magiskolor, inte ägda poster.
+      MAG s.23: minimagin följer med skolan, behöver inte stå i formelsamlingen
+      och lyckas alltid. En magiker med flera skolor har alla skolornas minimagi. --}}
+<section class="minimagi">
+  <header class="skills-header">
+    <h3>{{localize "DODE.CharacterSheet.MinispellsHeading"}}</h3>
+    <span class="minimagi-source" title="Följer automatiskt med magiskolorna — inga poster att äga">
+      {{minimagi.schoolNames}}
+    </span>
+  </header>
+  <p class="section-hint">Lyckas alltid — ingen CL-kontroll. Kostar 1 PSY och är
+     alltid Kvick (MAG s.23).</p>
+  <ol class="skill-list">
+    {{#each minimagi.entries as |mini|}}
+      <li class="skill-row minimagi-row" {{#if mini.uuid}}data-uuid="{{mini.uuid}}"{{else}}data-item-id="{{mini.id}}"{{/if}} data-fv="{{mini.fv}}">
+        <img class="minimagi-img" src="{{mini.img}}" alt="" />
+        <span class="skill-name">{{mini.name}}</span>
+        <button type="button" data-action="castMinispell" title="Använd (1 PSY, ingen CL-kontroll). Shift-klick: lägg till berättartext."><i class="fa-solid fa-hand-sparkles"></i></button>
+        <span class="minimagi-school">{{mini.schoolLabel}}</span>
+        <span class="minimagi-gestures" title="Åthävor vid FV {{mini.fv}} i skolan (MAG s.23)">{{mini.gestures}}</span>
+        {{#if mini.isGranted}}<i class="fa-solid fa-gift granted-mark" title="Utdelad av spelledaren"></i>{{/if}}
+        <span class="skill-fv">{{mini.psyCost}} PSY</span>
+      </li>
+    {{/each}}
+  </ol>
+</section>
+{{/if}}
+
+<section class="gear">
+  <header class="skills-header">
+    <h3>{{localize "DODE.Actor.Utrustning"}}</h3>
+  </header>
+  <ol class="skill-list">
+    {{#each gear as |entry|}}
+      <li class="skill-row draggable" data-item-id="{{entry.item.id}}">
+        <a data-action="editItem" class="skill-name">{{entry.item.name}}</a>
+        {{#if entry.isVapen}}
+          <span class="skill-fv">{{entry.item.system.damage}}</span>
+          <button type="button" data-action="declareAttack" title="Anfall (detaljerad strid)"><i class="fa-solid fa-crosshairs"></i></button>
+          <button type="button" data-action="rollDamage" title="Slå skada"><i class="fa-solid fa-burst"></i></button>
+        {{else if entry.isRustning}}
+          <span class="skill-fv">Abs {{entry.item.system.abs}}</span>
+        {{else if entry.isBesvarjelse}}
+          <span class="skill-fv">S{{entry.item.system.sValue}}</span>
+          <button type="button" data-action="castSpell" title="Kasta (öppnar kast-dialogen)"><i class="fa-solid fa-hand-sparkles"></i></button>
+        {{else if entry.isUtrustning}}
+          {{#if entry.item.system.quantity}}<span class="skill-fv">{{entry.item.system.quantity}} st</span>{{/if}}
+          <span class="skill-fv" title="{{localize 'DODE.Equipment.TotalWeight'}}">{{entry.item.system.totalWeight}} kg</span>
+          <span class="skill-fv" title="{{localize 'DODE.Equipment.PriceSmHint'}}">{{entry.item.system.priceDisplay}}</span>
+        {{/if}}
+        {{#if entry.canEquip}}
+          <button type="button" data-action="toggleEquipped"
+            class="equip-toggle {{#if entry.item.system.equipped}}is-equipped{{/if}}"
+            title="{{#if entry.item.system.equipped}}Utrustad — klicka för att ta av{{else}}Ej utrustad — klicka för att utrusta{{/if}}">
+            <i class="fa-solid {{#if entry.item.system.equipped}}fa-shield{{else}}fa-shield-halved{{/if}}"></i>
+          </button>
+        {{/if}}
+        {{#if entry.isConsumable}}
+          <button type="button" data-action="consumeItem" title="Konsumera">
+            <i class="fa-solid fa-flask"></i>
+          </button>
+        {{/if}}
+        {{#unless entry.isBesvarjelse}}
+          <button type="button" data-action="sellItem" title="Sälj till en målsatt handlare (hovra + T)"><i class="fa-solid fa-coins"></i></button>
+        {{/unless}}
+        {{#unless entry.locked}}<button type="button" data-action="deleteItem" title="Ta bort"><i class="fa-solid fa-trash"></i></button>{{/unless}}
+      </li>
+    {{else}}
+      <li class="skill-row-empty">{{localize "DODE.CharacterSheet.NoGearYet"}}</li>
+    {{/each}}
+  </ol>
+</section>
+
+<section class="biography">
+  <label class="life-goal-field">{{localize "DODE.CharacterSheet.LifeGoal"}}
+    <input type="text" name="system.lifeGoal" value="{{system.lifeGoal}}" placeholder="T.ex. Berömmelse, Kunskap, Rikedom..." />
+  </label>
+  {{editor system.biography target="system.biography" button=true engine="prosemirror"}}
+</section>
+</div>

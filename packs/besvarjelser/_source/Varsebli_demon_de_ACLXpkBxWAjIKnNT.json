@@ -1,0 +1,38 @@
+{
+  "name": "Varsebli demon",
+  "type": "besvarjelse",
+  "_id": "ACLXpkBxWAjIKnNT",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/magiskolor/demonologi.webp",
+  "system": {
+    "school": "demonologi",
+    "sValue": 11,
+    "kvick": false,
+    "duration": "Omedelbar",
+    "range": "S/4 km",
+    "description": "<p>Magikern får omedelbart reda på vilka demoner som befinner sig inom räckvidden. Han får även veta deras ungefärliga geografiska position, makt och materialisationsform. Han får även veta vilka demonandar som finns inom räckvidden. Demoner kan undgå VARSEBLI DEMON med hjälp av speciella besvärjelser och förmågor, till exempel HJÄRNBLANK och SINNESMASK.</p>",
+    "ritual": false,
+    "source": {
+      "book": "kaosvaktare",
+      "page": "45"
+    }
+  },
+  "effects": [],
+  "folder": "AYawN5H3twh4yZLp",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1788292470527,
+    "modifiedTime": 1788292470527,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!ACLXpkBxWAjIKnNT"
+}

@@ -1,0 +1,199 @@
+{
+  "name": "Vapenmästare",
+  "type": "yrke",
+  "system": {
+    "requirements": "STY 14, FYS 12, SMI 15, PSY 12",
+    "baseProfession": "krigare",
+    "skillList": "",
+    "professionSkills": [
+      {
+        "name": "Maximalt en valfri vapenfärdighet",
+        "attribute": "smi",
+        "choiceCount": 1,
+        "choicePool": "vapenfärdighet",
+        "dualWieldAlt": true
+      },
+      {
+        "name": "Tala maximalt tre valfria främmande språk",
+        "attribute": "int",
+        "choiceCount": 3,
+        "choicePool": "främmande språk"
+      },
+      {
+        "name": "Läsa/skriva maximalt tre valfria främmande språk",
+        "attribute": "int",
+        "choiceCount": 3,
+        "choicePool": "läsa/skriva främmande språk"
+      },
+      {
+        "name": "Anfall bakifrån",
+        "attribute": "smi",
+        "choiceCount": 0,
+        "choicePool": ""
+      },
+      {
+        "name": "Avväpna",
+        "attribute": "smi",
+        "choiceCount": 0,
+        "choicePool": ""
+      },
+      {
+        "name": "Bryta grepp",
+        "attribute": "sty",
+        "choiceCount": 0,
+        "choicePool": ""
+      },
+      {
+        "name": "Dans",
+        "attribute": "smi",
+        "choiceCount": 0,
+        "choicePool": ""
+      },
+      {
+        "name": "Dolk",
+        "attribute": "smi",
+        "choiceCount": 0,
+        "choicePool": ""
+      },
+      {
+        "name": "Dra vapen",
+        "attribute": "smi",
+        "choiceCount": 0,
+        "choicePool": ""
+      },
+      {
+        "name": "Duellera",
+        "attribute": "smi",
+        "choiceCount": 0,
+        "choicePool": ""
+      },
+      {
+        "name": "Fallteknik",
+        "attribute": "smi",
+        "choiceCount": 0,
+        "choicePool": ""
+      },
+      {
+        "name": "Geografi",
+        "attribute": "int",
+        "choiceCount": 0,
+        "choicePool": ""
+      },
+      {
+        "name": "Historia",
+        "attribute": "int",
+        "choiceCount": 0,
+        "choicePool": ""
+      },
+      {
+        "name": "Härskri",
+        "attribute": "kar",
+        "choiceCount": 0,
+        "choicePool": ""
+      },
+      {
+        "name": "Kulturkännedom",
+        "attribute": "int",
+        "choiceCount": 0,
+        "choicePool": ""
+      },
+      {
+        "name": "Simma",
+        "attribute": "fys",
+        "choiceCount": 0,
+        "choicePool": ""
+      },
+      {
+        "name": "Slå medvetslös",
+        "attribute": "smi",
+        "choiceCount": 0,
+        "choicePool": ""
+      },
+      {
+        "name": "Slåss till häst",
+        "attribute": "smi",
+        "choiceCount": 0,
+        "choicePool": ""
+      },
+      {
+        "name": "Strategi",
+        "attribute": "int",
+        "choiceCount": 0,
+        "choicePool": ""
+      },
+      {
+        "name": "Strid i luften",
+        "attribute": "smi",
+        "choiceCount": 0,
+        "choicePool": ""
+      },
+      {
+        "name": "Strid i mörker",
+        "attribute": "smi",
+        "choiceCount": 0,
+        "choicePool": ""
+      },
+      {
+        "name": "Taktik",
+        "attribute": "int",
+        "choiceCount": 0,
+        "choicePool": ""
+      },
+      {
+        "name": "Trästav",
+        "attribute": "smi",
+        "choiceCount": 0,
+        "choicePool": ""
+      },
+      {
+        "name": "en valfri Stridskonst",
+        "attribute": "smi",
+        "choiceCount": 1,
+        "choicePool": "stridskonst"
+      }
+    ],
+    "description": "<p>Specialisering av grundyrket Krigare (KH s.8-9).</p><p><em>⚠ Vapenfärdigheten anges i boken som \"maximalt en (två) valfri(a) vapenfärdighet(er)*\" — fotnoten: antingen ett vapen och en sköld, två enhandsvapen i kombination (kräver dessutom rätt Två vapen-färdighet), eller ett tvåhandsvapen. Den valfria andra vapenfärdigheten väljs i guiden via kryssrutan \"Slåss med två vapen\" i detta steg.</em></p><p><em>⚠ Vapenmästaren är den enda yrkesgrupp som får lära vapentekniker som yrkesfärdighet, till halva priset (KH s.38). SL delar ut önskad teknik via arkets \"+Ny färdighet\", och rabatten räknas automatiskt.</em></p>",
+    "imgMan": "systems/drakar-och-demoner-expert/assets/tokens/yrken/vapenmastare-man.webp",
+    "imgKvinna": "systems/drakar-och-demoner-expert/assets/tokens/yrken/vapenmastare-kvinna.webp",
+    "source": {
+      "book": "kh",
+      "page": "8-9"
+    },
+    "magic": {
+      "access": "none",
+      "schools": [],
+      "maxSchoolValue": 0,
+      "allowGeneralSpells": true,
+      "canLearnAtCreation": true,
+      "epShareMax": 0
+    },
+    "professionAbilities": [
+      {
+        "name": "Extra parering eller attack",
+        "description": "<p>Spendera <strong>5 PSY</strong> för en extra parering <em>eller</em> en extra attack per stridsrunda.</p><p><em>Källa: KH s.8-9</em></p>",
+        "effect": null
+      }
+    ]
+  },
+  "_id": "dodeYkrigvapenma",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/yrken/vapenmastare-man.webp",
+  "effects": [],
+  "folder": "ODUWscWTUp8tC5To",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1785200000000,
+    "modifiedTime": 1785200000000,
+    "lastModifiedBy": "WZKk8GW5BTYns1K8",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!dodeYkrigvapenma"
+}

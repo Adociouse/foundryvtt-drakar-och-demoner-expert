@@ -1,0 +1,45 @@
+{
+  "name": "Åskknall",
+  "type": "besvarjelse",
+  "system": {
+    "school": "stavmagi",
+    "sValue": 10,
+    "kvick": true,
+    "duration": "Omedelbar",
+    "range": "Personlig",
+    "description": "<p>Stavmagikern åstadkommer en plötslig och omskakande knall som om en blixt hade slagit ned i honom. Stavmagikern och de som befinner sig högst två rutor bort från honom är immuna mot smällen, men varelser upp till tio rutor bort tar 2T6 poäng i skada.</p>",
+    "ritual": false,
+    "source": {
+      "book": "formelboken",
+      "page": "59-61"
+    },
+    "instantEffect": {
+      "kind": "damage",
+      "formula": "2d6"
+    },
+    "damageType": "physical",
+    "targetMode": "area",
+    "battleRelevant": true
+  },
+  "_id": "6gs6fYjWaG7sQVVf",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/magiskolor/stavmagi.webp",
+  "effects": [],
+  "folder": "RaAf2E20nFWC4mKE",
+  "sort": 0,
+  "ownership": {
+    "default": 2
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1785227484388,
+    "modifiedTime": 1785227484388,
+    "lastModifiedBy": "WZKk8GW5BTYns1K8",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!6gs6fYjWaG7sQVVf"
+}

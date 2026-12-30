@@ -1,0 +1,40 @@
+{
+  "name": "Fördrivning",
+  "type": "besvarjelse",
+  "system": {
+    "school": "spiritism",
+    "sValue": 16,
+    "kvick": false,
+    "duration": "Permanent",
+    "range": "Sx2 rutor",
+    "description": "<p>Med hjälp av denna ritual kan magikern fördriva ett spöke, en lyktgubbe eller en annan ande. Det krävs en effektgrad per varje femtal PSY hos den odöde. Magikern måste dansa runt den plats där anden håller till. Medan han utför ritualen är han immun mot skräckattacker och liknande mentala anfall. När ritualen fullbordas ska magikern försöka förhäxa den odöde. Om detta lyckas fördrivs den odöde från världen för evigt. ⚠ Om försöket däremot misslyckas måste magikern omedelbart slå en gång på skräcktabellen. Denna besvärjelse är en slags exorcism.</p>",
+    "ritual": true,
+    "source": {
+      "book": "formelboken",
+      "page": "55-59"
+    },
+    "battleRelevant": true,
+    "targetRestriction": "spirit"
+  },
+  "_id": "oPCgA4SUXdzp20FW",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/magiskolor/spiritism.webp",
+  "effects": [],
+  "folder": "1zkCUjd5C8SmqAcs",
+  "sort": 0,
+  "ownership": {
+    "default": 2
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1785227484388,
+    "modifiedTime": 1785227484388,
+    "lastModifiedBy": "WZKk8GW5BTYns1K8",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!oPCgA4SUXdzp20FW"
+}

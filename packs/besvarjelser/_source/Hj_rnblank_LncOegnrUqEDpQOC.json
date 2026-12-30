@@ -1,0 +1,40 @@
+{
+  "name": "Hjärnblank",
+  "type": "besvarjelse",
+  "system": {
+    "school": "mentalism",
+    "sValue": 4,
+    "kvick": false,
+    "duration": "S/4 timme",
+    "range": "Sx10 rutor",
+    "description": "<p>Besvärjelsen gör att man inte kan observera den förhäxades sinne på något sätt, vilket gör honom immun mot VARSEBLIVNING och ett sätt som liknar SINNESMASK. Det gör också TANKEÖVERFÖRING omöjlig. ⚠ Besvärjelsen påverkar inte färdigheten Upptäcka fara.</p>",
+    "ritual": false,
+    "source": {
+      "book": "formelboken",
+      "page": "39-46"
+    },
+    "targetMode": "self",
+    "battleRelevant": true
+  },
+  "_id": "LncOegnrUqEDpQOC",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/magiskolor/mentalism.webp",
+  "effects": [],
+  "folder": "jAaX0JH0rKlJYw9n",
+  "sort": 0,
+  "ownership": {
+    "default": 2
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1785227484388,
+    "modifiedTime": 1785227484388,
+    "lastModifiedBy": "WZKk8GW5BTYns1K8",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!LncOegnrUqEDpQOC"
+}

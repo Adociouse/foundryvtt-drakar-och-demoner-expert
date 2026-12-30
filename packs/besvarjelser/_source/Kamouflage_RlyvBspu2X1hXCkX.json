@@ -1,0 +1,39 @@
+{
+  "name": "Kamouflage",
+  "type": "besvarjelse",
+  "system": {
+    "school": "animism",
+    "sValue": 7,
+    "range": "Personlig",
+    "description": "<p>Kamouflagerar mot naturlig bakgrund — ger +E×5 CL för Gömma sig.</p>",
+    "duration": "",
+    "ritual": false,
+    "kvick": false,
+    "source": {
+      "book": "formelboken",
+      "page": "3-16"
+    },
+    "battleRelevant": true
+  },
+  "_id": "RlyvBspu2X1hXCkX",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/besvarjelser/kamouflage.webp",
+  "effects": [],
+  "folder": "R8oaopxZZs7ntDKl",
+  "sort": 0,
+  "ownership": {
+    "default": 2
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1784389839556,
+    "modifiedTime": 1784389839557,
+    "lastModifiedBy": "WZKk8GW5BTYns1K8",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!RlyvBspu2X1hXCkX"
+}

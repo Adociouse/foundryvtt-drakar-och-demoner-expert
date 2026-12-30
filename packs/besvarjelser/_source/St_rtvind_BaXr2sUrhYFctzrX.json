@@ -1,0 +1,39 @@
+{
+  "name": "Störtvind",
+  "type": "besvarjelse",
+  "system": {
+    "school": "elementarmagi",
+    "sValue": 6,
+    "kvick": false,
+    "duration": "1–2 sek",
+    "range": "S/2 rutor",
+    "description": "<p>Vindstorm åt alla håll; blåser bort varelser med STO ≤ 2×E (base STO ≤ 6)</p>",
+    "ritual": false,
+    "source": {
+      "book": "formelboken",
+      "page": "18-26"
+    },
+    "battleRelevant": true
+  },
+  "_id": "BaXr2sUrhYFctzrX",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/magiskolor/elementarmagi.webp",
+  "effects": [],
+  "folder": "GYHnhvls5MdcpM7L",
+  "sort": 0,
+  "ownership": {
+    "default": 2
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1785227484388,
+    "modifiedTime": 1785227484388,
+    "lastModifiedBy": "WZKk8GW5BTYns1K8",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!BaXr2sUrhYFctzrX"
+}

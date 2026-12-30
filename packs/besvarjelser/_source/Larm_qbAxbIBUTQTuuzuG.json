@@ -1,0 +1,38 @@
+{
+  "name": "Larm",
+  "type": "besvarjelse",
+  "system": {
+    "school": "mentalism",
+    "sValue": 4,
+    "kvick": false,
+    "duration": "S/4 dygn",
+    "range": "Beröring",
+    "description": "<p>Besvärjelsen låter magikern känna om ett villkor har uppfyllts på en speciell plats. Magikern får ställa ett villkor per effektgrad när han lägger besvärjelsen. Villkoret måste vara exakt definierat och baserat på fysiska händelser som inträffar inom en ruta, för varje effektgrad som lagts undan för detta ändamål, från den punkt besvärjelsen lades på. När villkoret uppfylls får magikern veta det omedelbart, oavsett hur långt bort han är. ⚠ Tillåtna villkor: en varelse av viss typ kommer inom räckvidden, en viss person kommer inom räckvidden, någon flyttar eller rör vid ett visst föremål. ⚠ Otillåtna villkor: sådant som kräver tolkning av avsikt (t.ex. \"om en person med fientliga avsikter kommer inom räckvidden\") — fientliga avsikter är inte en fysisk händelse.</p>",
+    "ritual": false,
+    "source": {
+      "book": "formelboken",
+      "page": "39-46"
+    }
+  },
+  "_id": "qbAxbIBUTQTuuzuG",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/magiskolor/mentalism.webp",
+  "effects": [],
+  "folder": "jAaX0JH0rKlJYw9n",
+  "sort": 0,
+  "ownership": {
+    "default": 2
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1785227484388,
+    "modifiedTime": 1785227484388,
+    "lastModifiedBy": "WZKk8GW5BTYns1K8",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!qbAxbIBUTQTuuzuG"
+}

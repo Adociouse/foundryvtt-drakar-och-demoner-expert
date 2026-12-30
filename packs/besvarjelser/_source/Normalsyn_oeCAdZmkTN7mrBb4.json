@@ -1,0 +1,40 @@
+{
+  "name": "Normalsyn",
+  "type": "besvarjelse",
+  "system": {
+    "school": "mentalism",
+    "sValue": 16,
+    "kvick": false,
+    "duration": "Sx1 minuter",
+    "range": "Personlig",
+    "description": "<p>Magikern får normal synförmåga, oavsett vilka ljusförhållanden han befinner sig i. Hans synförmåga påverkas alltså inte av mörker, rök, dimma eller besvärjelser som försämrar synförmågan. ⚠ Magikern kan dock inte se sådant han inte skulle se under normala förhållanden.</p>",
+    "ritual": false,
+    "source": {
+      "book": "formelboken",
+      "page": "39-46"
+    },
+    "targetMode": "self",
+    "battleRelevant": true
+  },
+  "_id": "oeCAdZmkTN7mrBb4",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/magiskolor/mentalism.webp",
+  "effects": [],
+  "folder": "jAaX0JH0rKlJYw9n",
+  "sort": 0,
+  "ownership": {
+    "default": 2
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1785227484388,
+    "modifiedTime": 1785227484388,
+    "lastModifiedBy": "WZKk8GW5BTYns1K8",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!oeCAdZmkTN7mrBb4"
+}

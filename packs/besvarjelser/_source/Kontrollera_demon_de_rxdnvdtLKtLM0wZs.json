@@ -1,0 +1,39 @@
+{
+  "name": "Kontrollera demon",
+  "type": "besvarjelse",
+  "_id": "rxdnvdtLKtLM0wZs",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/magiskolor/demonologi.webp",
+  "system": {
+    "school": "demonologi",
+    "sValue": 12,
+    "kvick": false,
+    "duration": "Spec.",
+    "range": "Sx10 rutor",
+    "description": "<p>Med KONTROLLERA DEMON betvingar magikern demonen och kan kontrollera den. För att lyckas måste magikern övervinna demonens PSY med sin egen på Motståndstabellen. Demonen känner sig tvingad att lyda magikern och följa dennes instruktioner, men har inte förlorat sin tankeförmåga. Demonen tar inga egna initiativ utan demonologens godkännande. Besvärjelsens varaktighet beror på demonens styrka. Väktare kan aldrig kontrolleras. Paschor måste man kontrollera en gång i minuten; demoner måste bemästras en gång var sjätte timme och demonträlar en gång per dygn. Demonetter behöver man bara KONTROLLERA en gång i veckan.</p>",
+    "ritual": false,
+    "source": {
+      "book": "kaosvaktare",
+      "page": "46"
+    },
+    "battleRelevant": true
+  },
+  "effects": [],
+  "folder": "AYawN5H3twh4yZLp",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1788292470527,
+    "modifiedTime": 1788292470527,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!rxdnvdtLKtLM0wZs"
+}

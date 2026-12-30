@@ -1,0 +1,38 @@
+{
+  "name": "Varsebli person",
+  "type": "besvarjelse",
+  "system": {
+    "school": "mentalism",
+    "sValue": 15,
+    "kvick": false,
+    "duration": "S/4 veckor",
+    "range": "Sx1 km",
+    "description": "<p>Magikern kan hela tiden känna avstånd och riktning till en viss person. För ritualen behövs något från personens kropp, t.ex. en hårlock. Om personen kommer inom räckvidden känner magikern personens position med en exakthet som beror på effektgraden: E1=1000 m, E2=100 m, E3=10 m, E4 ger exakt position.</p>",
+    "ritual": true,
+    "source": {
+      "book": "formelboken",
+      "page": "39-46"
+    }
+  },
+  "_id": "JZy43WuF0VwE2QLd",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/magiskolor/mentalism.webp",
+  "effects": [],
+  "folder": "jAaX0JH0rKlJYw9n",
+  "sort": 0,
+  "ownership": {
+    "default": 2
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1785227484388,
+    "modifiedTime": 1785227484388,
+    "lastModifiedBy": "WZKk8GW5BTYns1K8",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!JZy43WuF0VwE2QLd"
+}

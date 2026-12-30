@@ -1,0 +1,32 @@
+# === OS / Editor ===
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+
+# === Node / Build ===
+node_modules/
+.npm/
+*.log
+
+# === Foundry runtime (LevelDB noise) ===
+packs/*/LOCK
+packs/*/LOG
+packs/*/LOG.old
+
+# === Local working files (not part of the system) ===
+*.py
+/.foundry-restart.lock
+*.md
+!/README.md
+!/README.en.md
+!/CHANGELOG.md
+/docs/*
+!/docs/SL_STRIDSGUIDE.md
+!/docs/SPECIALANFALL_SL_GUIDE.md
+!/docs/VAPENAKADEMIER.md
+.claude/
+.playwright-mcp/
+/*.png

@@ -1,0 +1,40 @@
+{
+  "name": "Själatransfusion",
+  "type": "besvarjelse",
+  "system": {
+    "school": "spiritism",
+    "sValue": 18,
+    "kvick": false,
+    "duration": "S/4 dygn",
+    "range": "Beröring",
+    "description": "<p>Magikern kan flytta en intelligent varelses själ från dess kropp till en annan intelligent varelses kropp. Den sistnämnda kroppen måste sakna själ, t.ex. genom att döden inträdde inom de senaste tio minuterna eller genom SJÄLAFÄLLA, och dess huvud måste vara oskadat. Själen tar med sig sin INT, PSY, KAR och alla sina färdigheter till den nya kroppen och får den nya kroppens STY, STO, SMI och FYS. ⚠ När besvärjelsens varaktighet löper ut återvänder själen till sin ursprungliga kropp. Om den inte har någon kropp att återvända till blir den ett spöke. När den själ som äger den lånade kroppen återvänder medan kroppen är under den främmande själens kontroll, t.ex. därför att den SJÄLAFÄLLA som höll själen fången upphör, omvandlas den ursprungliga ägarens själ till ett spöke.</p>",
+    "ritual": false,
+    "source": {
+      "book": "formelboken",
+      "page": "55-59"
+    },
+    "targetMode": "single",
+    "battleRelevant": true
+  },
+  "_id": "io0PcWB2DVsVjmVq",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/magiskolor/spiritism.webp",
+  "effects": [],
+  "folder": "1zkCUjd5C8SmqAcs",
+  "sort": 0,
+  "ownership": {
+    "default": 2
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1785227484388,
+    "modifiedTime": 1785227484388,
+    "lastModifiedBy": "WZKk8GW5BTYns1K8",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!io0PcWB2DVsVjmVq"
+}

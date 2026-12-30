@@ -1,0 +1,43 @@
+{
+  "name": "Smärta",
+  "type": "besvarjelse",
+  "system": {
+    "school": "haxkonster",
+    "sValue": 14,
+    "kvick": false,
+    "duration": "Sx1 SR",
+    "range": "Sx10 rutor",
+    "description": "<p>Svåra smärtor; STY, SMI och förflyttning halveras; misslyckat FYS-slag → handlingsförlamad</p>",
+    "ritual": false,
+    "source": {
+      "book": "formelboken",
+      "page": "32-37"
+    },
+    "resistedBy": "attribute-save",
+    "saveAttribute": "fys",
+    "saveDifficulty": "normalt",
+    "targetMode": "single",
+    "battleRelevant": true
+  },
+  "_id": "5P6gE3ykv4MbI8vS",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/magiskolor/haxkonster.webp",
+  "effects": [],
+  "folder": "h3DXV1Kz6bJ5dUGn",
+  "sort": 0,
+  "ownership": {
+    "default": 2
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1785227484388,
+    "modifiedTime": 1785227484388,
+    "lastModifiedBy": "WZKk8GW5BTYns1K8",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!5P6gE3ykv4MbI8vS"
+}

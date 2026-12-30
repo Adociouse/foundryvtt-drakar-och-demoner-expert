@@ -1,0 +1,39 @@
+{
+  "name": "Spindelväv",
+  "type": "besvarjelse",
+  "system": {
+    "school": "stavmagi",
+    "sValue": 6,
+    "kvick": false,
+    "duration": "Sx1 minuter",
+    "range": "Sx1 rutor",
+    "description": "<p>Från staven kastas en onaturligt tjock och klibbig spindelväv ut åt det håll stavmagikern vill. Den är konformad, lika lång som räckvidden och lika bred på varje givet ställe som avståndet till magikern — fem meter från magikern är den alltså fem meter bred, sju meter från magikern sju meter bred, o.s.v. Alla som hamnar i denna väv måste övervinna 14 + effektgraden med sin STY på motståndstabellen eller sitta fast. ⚠ De förhäxade får ett nytt slag varje minut som besvärjelsen varar.</p>",
+    "ritual": false,
+    "source": {
+      "book": "formelboken",
+      "page": "59-61"
+    },
+    "battleRelevant": true
+  },
+  "_id": "yZQHNASENr3c5Tlr",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/magiskolor/stavmagi.webp",
+  "effects": [],
+  "folder": "RaAf2E20nFWC4mKE",
+  "sort": 0,
+  "ownership": {
+    "default": 2
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1785227484388,
+    "modifiedTime": 1785227484388,
+    "lastModifiedBy": "WZKk8GW5BTYns1K8",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!yZQHNASENr3c5Tlr"
+}

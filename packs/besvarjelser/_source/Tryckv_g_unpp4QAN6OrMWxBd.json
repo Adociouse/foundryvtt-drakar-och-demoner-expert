@@ -1,0 +1,41 @@
+{
+  "name": "Tryckvåg",
+  "type": "besvarjelse",
+  "system": {
+    "school": "rostmagi",
+    "sValue": 6,
+    "kvick": false,
+    "duration": "Omedelbar",
+    "range": "S/2 rutor",
+    "description": "<p>Besvärjaren riktar en kraftig ljudvåg mot ett mål; detta kan vara en varelse eller ett föremål av valfri storlek. Med 10×E försöker besvärjaren övervinna målets STO på motståndstabellen. Om försöket lyckas har målet kastats omkull. ⚠ Om besvärjelsen riktas mot en stängd dörr måste den övervinna dörrens STY för att slå upp den.</p>",
+    "ritual": false,
+    "source": {
+      "book": "formelboken",
+      "page": "53-56"
+    },
+    "targetMode": "single",
+    "battleRelevant": true,
+    "statusEffect": "prone"
+  },
+  "_id": "unpp4QAN6OrMWxBd",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/magiskolor/rostmagi.webp",
+  "effects": [],
+  "folder": "jjtnfKTBdaPM42Nl",
+  "sort": 0,
+  "ownership": {
+    "default": 2
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1785227484388,
+    "modifiedTime": 1785227484388,
+    "lastModifiedBy": "WZKk8GW5BTYns1K8",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!unpp4QAN6OrMWxBd"
+}

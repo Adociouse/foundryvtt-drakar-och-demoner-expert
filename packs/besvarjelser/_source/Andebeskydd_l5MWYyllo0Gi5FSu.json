@@ -1,0 +1,40 @@
+{
+  "name": "Andebeskydd",
+  "type": "besvarjelse",
+  "system": {
+    "school": "spiritism",
+    "sValue": 1,
+    "kvick": false,
+    "duration": "S/4 minut",
+    "range": "Personlig",
+    "description": "<p>Denna besvärjelse förstärker spiritistens skydd mot alla andars och gastars attacker om spiritistens PSY övervinner andens. ⚠ Besvärjelsen kan användas mot hur många andar och/eller gaster som helst under en SR. Alla slag på skräcktabellen minskas med 5+E, alla grundegenskapsminskningar som förorsakas av anden eller gasten minskas med 1×E poäng, och skadan från alla attacker från anden eller gasten minskas med 1×E poäng. Om magikern lägger ANDEBESKYDD E6 och övervinner andens PSY behöver han inte slå på skräcktabellen och han kan inte skadas eller få grundegenskaper minskade av anden.</p>",
+    "ritual": false,
+    "source": {
+      "book": "formelboken",
+      "page": "55-59"
+    },
+    "targetMode": "self",
+    "battleRelevant": true
+  },
+  "_id": "l5MWYyllo0Gi5FSu",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/magiskolor/spiritism.webp",
+  "effects": [],
+  "folder": "1zkCUjd5C8SmqAcs",
+  "sort": 0,
+  "ownership": {
+    "default": 2
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1785227484388,
+    "modifiedTime": 1785227484388,
+    "lastModifiedBy": "WZKk8GW5BTYns1K8",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!l5MWYyllo0Gi5FSu"
+}

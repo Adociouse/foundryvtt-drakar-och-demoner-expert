@@ -1,0 +1,44 @@
+{
+  "name": "Långbåge",
+  "type": "vapen",
+  "system": {
+    "equipped": false,
+    "grip": "2H",
+    "styGroup": 3,
+    "damage": "1d8+1",
+    "weight": 6,
+    "weaponType": "tung",
+    "category": "projektil",
+    "range": "180 m",
+    "price": 250,
+    "length": 0,
+    "baseValue": 0,
+    "description": "",
+    "source": {
+      "book": "regler",
+      "page": "49-62"
+    },
+    "strikeType": "piercing"
+  },
+  "_id": "jGLXZOtbDn34Xqhi",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/utrustning/langbage.webp",
+  "effects": [],
+  "folder": "A03eQHYKjZsSsibS",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1784389825212,
+    "modifiedTime": 1784389825215,
+    "lastModifiedBy": "WZKk8GW5BTYns1K8",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!jGLXZOtbDn34Xqhi"
+}

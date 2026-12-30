@@ -1,0 +1,38 @@
+{
+  "name": "Permanens",
+  "type": "besvarjelse",
+  "system": {
+    "school": "allman",
+    "sValue": 19,
+    "kvick": false,
+    "duration": "Permanent",
+    "range": "Beröring",
+    "description": "<p>Ritualen används för att förändra ett Sigill. Den kan förändra lika många grader Sigill som den själv innehåller. Ritualen gör Sigillet permanent — det upphör inte att existera när det aktiveras. När ritualen utförs måste den närvarande magikern permanent offra ett poäng PSY.</p><p><em>Kaos Väktare s.52 (samma besvärjelse, återgiven i den boken för läsare utan tillgång till Magi-regelboken) lägger till en praktisk tillämpning: lägger man Permanens på ett föremål som innehåller ett Sigill med en besvärjelse, blir föremålet permanent magiskt — men varje gång besvärjelsen ska aktiveras åtgår lika många PSY-poäng från aktiveraren som besvärjelsens effektgrad.</em></p>",
+    "ritual": true,
+    "source": {
+      "book": "formelboken",
+      "page": "4"
+    }
+  },
+  "_id": "2u4hbAMqOIevJaZe",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/magiskolor/allman.webp",
+  "effects": [],
+  "folder": "aLLmAnBesvarjeL1",
+  "sort": 0,
+  "ownership": {
+    "default": 2
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1785227484388,
+    "modifiedTime": 1785227484388,
+    "lastModifiedBy": "WZKk8GW5BTYns1K8",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!2u4hbAMqOIevJaZe"
+}

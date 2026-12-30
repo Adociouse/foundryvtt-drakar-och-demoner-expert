@@ -1,0 +1,819 @@
+<div class="dode-wizard-body">
+  <header class="wizard-progress">
+    <strong>{{localize "DODE.Wizard.Header.Step" number=stepNumber count=stepCount label=stepLabel}}</strong>
+    <span class="wizard-bp-ledger">{{localize "DODE.Wizard.Header.BpRemaining"}} <strong>{{bp.remaining}}</strong> / {{bp.start}}</span>
+    <span class="wizard-bp-ledger" title="{{localize 'DODE.Wizard.Header.EpTooltip'}}">{{localize "DODE.Wizard.Header.EpRemaining"}} <strong>{{ep.remaining}}</strong> / {{ep.max}}</span>
+    {{!-- Samma readout som redan fanns inne i utrustningssteget
+          (equipmentResult.remaining/.budget), pinnad i den fasta headern precis
+          som BP/EP redan är — syns bara från och med kapitalsteget (innan dess är
+          budget 0 och raden meningslös). --}}
+    {{#if equipmentResult.budget}}
+      <span class="wizard-bp-ledger">{{localize "DODE.Wizard.Header.CapitalRemaining"}} <strong>{{equipmentResult.remaining}}</strong> / {{equipmentResult.budget}} sm</span>
+    {{/if}}
+  </header>
+
+  <div class="wizard-step-container">
+  {{#if showStart}}
+  <section class="wizard-step wizard-start">
+    <h3 class="wizard-start-title">{{localize "DODE.Wizard.Start.Title"}}</h3>
+    <p class="hint">{{{localize "DODE.Wizard.Start.IntroHint" count=stepCount}}}</p>
+
+    <ol class="wizard-flow">
+      <li>{{{localize "DODE.Wizard.Start.Flow1"}}}</li>
+      <li>{{{localize "DODE.Wizard.Start.Flow2"}}}</li>
+      <li>{{{localize "DODE.Wizard.Start.Flow3"}}}</li>
+      <li>{{{localize "DODE.Wizard.Start.Flow4"}}}</li>
+      <li>{{{localize "DODE.Wizard.Start.Flow5"}}}</li>
+      <li>{{{localize "DODE.Wizard.Start.Flow6"}}}</li>
+      <li>{{{localize "DODE.Wizard.Start.Flow7"}}}</li>
+      <li>{{{localize "DODE.Wizard.Start.Flow8"}}}</li>
+      <li>{{{localize "DODE.Wizard.Start.Flow9"}}}</li>
+      <li>{{{localize "DODE.Wizard.Start.Flow10"}}}</li>
+      <li>{{{localize "DODE.Wizard.Start.Flow11"}}}</li>
+      <li>{{{localize "DODE.Wizard.Start.Flow12"}}}</li>
+      <li>{{{localize "DODE.Wizard.Start.Flow13"}}}</li>
+    </ol>
+
+    <div class="wizard-start-note">
+      <p><i class="fa-solid fa-lock"></i> {{{localize "DODE.Wizard.Start.Note1"}}}</p>
+      <p><i class="fa-solid fa-hat-wizard"></i> {{{localize "DODE.Wizard.Start.Note2"}}}</p>
+    </div>
+
+    {{#if isEditMode}}
+      <p class="hint"><i class="fa-solid fa-pen"></i> {{{localize "DODE.Wizard.Start.EditModeHint"}}}</p>
+    {{/if}}
+  </section>
+  {{/if}}
+
+  {{#if showKon}}
+  <section class="wizard-step">
+    <p class="hint">{{localize "DODE.Wizard.Kon.Hint"}}</p>
+    <div class="wizard-card-grid wizard-card-grid-kon">
+      {{#each konOptions as |option|}}
+        <div class="wizard-card {{#if option.selected}}selected{{/if}}" data-kon="{{option.value}}" data-action="selectKon">
+          <i class="fa-solid {{option.icon}} wizard-kon-icon"></i>
+          <div class="wizard-card-name">{{option.label}}</div>
+        </div>
+      {{/each}}
+    </div>
+  </section>
+  {{/if}}
+
+  {{#if showNiva}}
+  <section class="wizard-step">
+    <p class="hint">{{localize "DODE.Wizard.Niva.Hint"}}</p>
+    <div class="wizard-card-grid">
+      {{#each nivaOptions as |option|}}
+        <div class="wizard-card {{#if option.selected}}selected{{/if}}" data-niva="{{option.value}}" data-action="selectNiva">
+          <img src="{{option.img}}" />
+          <div class="wizard-card-name">{{option.label}}</div>
+          <div class="wizard-card-meta">{{option.bp}} BP{{#if option.isHero}} {{localize "DODE.Wizard.Niva.CardHeroicNote" formula=option.hjaltedadFormula}}{{/if}}</div>
+        </div>
+      {{/each}}
+    </div>
+    {{#if selectedNivaOption}}
+      <div class="wizard-detail">
+        <h4>{{selectedNivaOption.label}}</h4>
+        <p>{{selectedNivaOption.description}}</p>
+        {{#if epByAge}}
+          <p class="hint">{{localize "DODE.Wizard.Niva.EpByAgeHint"}}
+            Ung <strong>{{lookup epByAge "Ung"}}</strong> · Mogen <strong>{{lookup epByAge "Mogen"}}</strong> · Medelålders <strong>{{lookup epByAge "Medelålders"}}</strong> · Gammal <strong>{{lookup epByAge "Gammal"}}</strong> EP.
+          </p>
+        {{/if}}
+      </div>
+    {{/if}}
+    {{#if selectedNivaOption.isHero}}
+      <div class="wizard-hjaltedad">
+        <p class="hint">{{localize "DODE.Wizard.Niva.HjaltedadHint" formula=hjaltedadCountFormula}}
+          {{#unless (eq hjaltedadCountFormula "1T6")}}<span class="hint">{{localize "DODE.Wizard.Niva.HouseRuleWarning"}}</span>{{/unless}}</p>
+
+        {{#unless hjaltedad.rollCount}}
+          <button type="button" data-action="rollHjaltedadCount"><i class="fa-solid fa-dice-d6"></i> {{localize "DODE.Wizard.Niva.RollCountButton" formula=hjaltedadCountFormula}}</button>
+        {{/unless}}
+
+        {{#if hjaltedad.rollCount}}
+          {{#unless hjaltedad.rolls.length}}
+            <p class="hint">{{{localize "DODE.Wizard.Niva.RollCountResult" formula=hjaltedadCountFormula count=hjaltedad.rollCount}}}</p>
+            <button type="button" data-action="rollHjaltedad"><i class="fa-solid fa-dice-d20"></i> {{localize "DODE.Wizard.Niva.RollTableButton" count=hjaltedad.rollCount}}</button>
+          {{/unless}}
+        {{/if}}
+
+        {{#if hjaltedad.rolls.length}}
+          <p class="hint">{{{localize "DODE.Wizard.Niva.RollResultsSummary" count=hjaltedad.rollCount bp=hjaltedad.bonusBP points=hjaltedad.bonusHjaltepoang}}}</p>
+          <ul class="wizard-hjaltedad-results">
+            {{#each hjaltedad.rolls as |r|}}
+              <li>
+                <div class="wizard-hjaltedad-result-head">
+                  <strong>{{r.roll}}: {{r.name}}</strong>
+                  <span>{{localize "DODE.Wizard.Niva.RollRowBonus" bp=r.bonusBP points=r.bonusHjaltepoang}}</span>
+                </div>
+                <p class="hint">{{r.description}}</p>
+                {{#if r.notes}}<p class="hint"><em>{{localize "DODE.Wizard.Niva.ResultNote" notes=r.notes}}</em></p>{{/if}}
+              </li>
+            {{/each}}
+          </ul>
+          <button type="button" class="wizard-secondary-action" data-action="rollHjaltedadCount"><i class="fa-solid fa-rotate"></i> {{localize "DODE.Wizard.Niva.RerollButton"}}</button>
+        {{/if}}
+      </div>
+    {{/if}}
+  </section>
+  {{/if}}
+
+  {{#if showGrunder}}
+  <section class="wizard-step">
+    <label>{{localize "DODE.Wizard.Grunder.NameLabel"}}
+      <input type="text" name="state.name" value="{{state.name}}" placeholder="{{localize 'DODE.Wizard.Grunder.NamePlaceholder'}}" autofocus />
+    </label>
+  </section>
+  {{/if}}
+
+  {{#if showRas}}
+  <section class="wizard-step">
+    {{#if isEditMode}}
+      <p class="hint">{{localize "DODE.Wizard.Ras.EditHint"}}</p>
+    {{else}}
+      <p class="hint">{{localize "DODE.Wizard.Ras.ChooseHint"}}</p>
+    {{/if}}
+    {{#each raceGroups as |group|}}
+      <h4 class="wizard-group-heading">{{group.label}}</h4>
+      <div class="wizard-card-grid">
+        {{#each group.races as |race|}}
+          <div class="wizard-card {{#if race.selected}}selected{{/if}} {{#if ../../isEditMode}}is-locked{{/if}}" data-uuid="{{race.uuid}}" {{#unless ../../isEditMode}}data-action="selectRace"{{/unless}}>
+            <img src="{{race.img}}" />
+            <div class="wizard-card-name">{{race.name}}</div>
+            <div class="wizard-card-meta">{{race.system.bpCost}} BP</div>
+          </div>
+        {{/each}}
+      </div>
+    {{/each}}
+    {{#if selectedRace}}
+      <div class="wizard-detail">
+        <h4>{{selectedRace.name}}</h4>
+        {{#each selectedRaceAbilityRows as |ability|}}
+          <p>{{#if ability.name}}<strong>{{ability.name}}:</strong> {{/if}}{{{ability.description}}}</p>
+        {{/each}}
+      </div>
+    {{/if}}
+  </section>
+  {{/if}}
+
+  {{#if showAlder}}
+  <section class="wizard-step">
+    <label>{{localize "DODE.Wizard.Alder.AgeGroupLabel"}}
+      <select name="state.ageCategory">
+        {{#each ageCategories as |cat|}}
+          <option value="{{cat.value}}" {{#if cat.selected}}selected{{/if}}>{{cat.value}}</option>
+        {{/each}}
+      </select>
+    </label>
+    <div class="wizard-roll-result">
+      {{#if startCapital.roll}}
+        <p>{{{localize "DODE.Wizard.Alder.StartCapitalPreview" base=startCapital.baseSm multiplier=startCapital.capitalMultiplier final=startCapital.finalSm}}}</p>
+      {{else}}
+        <p class="hint">{{localize "DODE.Wizard.Alder.NoCapitalYet"}}</p>
+      {{/if}}
+      <p>{{{localize "DODE.Wizard.Alder.EpBudget" max=ep.max}}}</p>
+      {{#if ep.maxStartFv}}
+        <p class="hint">{{localize "DODE.Wizard.Alder.MaxFvHint" maxFv=ep.maxStartFv}}</p>
+      {{/if}}
+    </div>
+    <p class="hint">{{localize "DODE.Wizard.Alder.AgeModHint"}}</p>
+  </section>
+  {{/if}}
+
+  {{#if showAttribut}}
+  <section class="wizard-step">
+    <p class="hint">{{{localize "DODE.Wizard.Attribut.Hint" raceName=selectedRace.name total=attributeBuy.totalCost}}}</p>
+    <div class="wizard-attribute-grid">
+      {{#each attributeBuy.rows as |row|}}
+        <div class="wizard-attribute" data-attr="{{row.key}}">
+          <label>{{row.label}}</label>
+          <div class="wizard-skill-buy">
+            <button type="button" data-action="sellAttribute" data-attr="{{row.key}}"
+              data-can-decrease="{{row.canDecrease}}" {{#unless row.canDecrease}}disabled{{/unless}}
+              title="{{#if row.prevRefund}}{{localize 'DODE.Wizard.Attribut.SellTitleWithRefund' refund=row.prevRefund}}{{else}}{{localize 'DODE.Wizard.Attribut.SellTitleAtMin'}}{{/if}}">−</button>
+            <span class="wizard-attribute-value">{{row.value}}</span>
+            <button type="button" data-action="buyAttribute" data-attr="{{row.key}}"
+              data-can-increase="{{row.canIncrease}}" {{#unless row.canIncrease}}disabled{{/unless}}
+              title="{{#if row.nextCost}}{{localize 'DODE.Wizard.Attribut.BuyTitleWithCost' cost=row.nextCost}}{{else}}{{localize 'DODE.Wizard.Attribut.BuyTitleAtMax'}}{{/if}}">+</button>
+          </div>
+          {{#if row.raceMod}}
+            <div class="wizard-attribute-mod" title="{{row.modLabel}}">= {{row.total}} ({{row.modLabel}})</div>
+          {{else if row.raceStoLabel}}
+            <div class="wizard-attribute-mod wizard-attribute-mod-race" title="{{row.raceStoLabel}}">{{row.raceStoLabel}}</div>
+          {{/if}}
+          {{!-- BC-grupp: utan den här syns inte om nästa köp faktiskt spelar någon
+                roll — en poäng som INTE korsar en gruppgräns är ofta inte värd
+                BP:n. --}}
+          <div class="wizard-attribute-group {{#if row.nextGroupsUp}}wizard-attribute-group-next{{/if}}"
+            title="{{#if row.nextGroupsUp}}{{localize 'DODE.Wizard.Attribut.NextGroupUpPrefix'}}{{/if}}{{localize 'DODE.Wizard.Attribut.GroupTitle' group=row.group}}">
+            {{localize "DODE.Wizard.Attribut.GroupLabel" group=row.group}}{{#if row.nextGroupsUp}} <i class="fa-solid fa-arrow-up"></i>{{/if}}
+          </div>
+        </div>
+      {{/each}}
+    </div>
+    <button type="button" data-action="restartAttributes"><i class="fa-solid fa-rotate-left"></i> {{localize "DODE.Wizard.Attribut.RestartButton"}}</button>
+
+    {{!-- Referenstabell. Kort och läsbar räckvidd — attribut går sällan över ~25. --}}
+    <details class="wizard-group-reference">
+      <summary>{{localize "DODE.Wizard.Attribut.ReferenceSummary"}}</summary>
+      <table class="wizard-group-table">
+        <thead><tr><th>{{localize "DODE.Wizard.Attribut.ReferenceValueHeader"}}</th><th>{{localize "DODE.Wizard.Attribut.ReferenceGroupHeader"}}</th></tr></thead>
+        <tbody>
+          <tr><td>1–3</td><td>0</td></tr>
+          <tr><td>4–8</td><td>1</td></tr>
+          <tr><td>9–12</td><td>2</td></tr>
+          <tr><td>13–16</td><td>3</td></tr>
+          <tr><td>17–20</td><td>4</td></tr>
+          <tr><td>21–25</td><td>5</td></tr>
+        </tbody>
+      </table>
+    </details>
+
+    {{!-- Yrkestäckning direkt här, inte bara på yrkessteget — siffran uppdateras
+          för varje köp och visar konsekvensen innan man går vidare. --}}
+    {{#if noProfessionQualifies}}
+      <div class="wizard-blocked">
+        <p><i class="fa-solid fa-triangle-exclamation"></i> {{{localize "DODE.Wizard.Attribut.NoProfessionQualifies" count=professions.length}}}</p>
+      </div>
+    {{else}}
+      <p class="hint wizard-qualified"><i class="fa-solid fa-user-check"></i>
+      {{{localize "DODE.Wizard.Attribut.QualifiedHint" qualified=qualifiedCount total=professions.length}}}</p>
+    {{/if}}
+  </section>
+  {{/if}}
+
+  {{#if showFormagor}}
+  <section class="wizard-step">
+    <p class="hint">{{localize "DODE.Wizard.Formagor.Hint" slots=abilitySlots}}</p>
+    {{#each specialAbilities as |slot i|}}
+      <div class="wizard-ability-row">
+        <label>{{localize "DODE.Wizard.Formagor.BpLabel"}}
+          <input type="number" min="1" max="40" value="{{slot.bpSpent}}" data-ability-bp-index="{{i}}" />
+        </label>
+        <button type="button" data-action="rollFormaga" data-index="{{i}}"><i class="fa-solid fa-dice-d20"></i> {{localize "DODE.Wizard.Formagor.RollButton"}}</button>
+        {{#if slot.rollResult}}<span class="wizard-ability-roll">{{localize "DODE.Wizard.Formagor.RollResultLabel"}} {{slot.rollResult}}</span>{{/if}}
+        <label>{{localize "DODE.Wizard.Formagor.NameLabel"}}
+          <input type="text" data-ability-index="{{i}}" data-ability-field="name" value="{{slot.name}}" placeholder="{{localize 'DODE.Wizard.Formagor.NamePlaceholder'}}" />
+        </label>
+        <label>{{localize "DODE.Wizard.Formagor.DescriptionLabel"}}
+          <input type="text" data-ability-index="{{i}}" data-ability-field="description" value="{{slot.description}}" placeholder="{{localize 'DODE.Wizard.Formagor.DescriptionPlaceholder'}}" />
+        </label>
+        {{#if slot.needsChoiceCount}}
+          {{!-- Effekten kräver spelarval — t.ex. Hobbyists "valfri sekundär
+                färdighet". Fritext, listan är bara hjälp, samma princip som
+                yrkesfärdighetsstegets valfria platser. --}}
+          <div class="wizard-ability-choices">
+            {{#each slot.choiceRows as |choice|}}
+              {{!-- ⚠ `slot`/`i` är block-parametrar (`as |slot i|` två steg upp),
+                    INTE vanliga kontextfält — `./slot`/`./i` letar efter en
+                    egenskap på FÖRÄLDERKONTEXTEN och hittar ingenting (tomt
+                    attribut). Block-parametrar är lexikalt synliga rakt igenom
+                    nästlade block utan `./` — samma fälla gäller
+                    `slot.choicePool`. --}}
+              <label>{{localize "DODE.Wizard.Formagor.ChoiceLabel"}} {{#if (gt slot.needsChoiceCount 1)}}{{choice.row}}{{/if}}
+                {{#if (eq slot.choicePool "sprak")}}
+                  <select data-ability-choice-index="{{i}}" data-ability-choice-slot="{{choice.row}}">
+                    <option value="">{{localize "DODE.Wizard.Formagor.ChooseLanguagePlaceholder"}}</option>
+                    {{#each choice.languageOptions as |opt|}}
+                      <option value="{{opt.value}}" {{#if opt.selected}}selected{{/if}}>{{opt.label}}</option>
+                    {{/each}}
+                  </select>
+                {{else}}
+                  <input type="text"
+                    {{#if (eq slot.choicePool "hantverk")}}list="dode-craft-suggestions" placeholder="{{localize 'DODE.Wizard.Formagor.CraftPlaceholder'}}"
+                    {{else}}list="dode-secondary-skill-suggestions" placeholder="{{localize 'DODE.Wizard.Formagor.SecondaryPlaceholder'}}"{{/if}}
+                    data-ability-choice-index="{{i}}" data-ability-choice-slot="{{choice.row}}"
+                    value="{{choice.value}}" />
+                {{/if}}
+              </label>
+            {{/each}}
+          </div>
+        {{/if}}
+      </div>
+    {{/each}}
+    <datalist id="dode-secondary-skill-suggestions">
+      {{#each secondarySkillSuggestions as |s|}}<option value="{{s}}"></option>{{/each}}
+    </datalist>
+  </section>
+  {{/if}}
+
+  {{#if showYrke}}
+  <section class="wizard-step">
+    {{#if isEditMode}}
+      <p class="hint">{{localize "DODE.Wizard.Yrke.EditHint"}}</p>
+    {{else}}
+      <p class="hint">{{{localize "DODE.Wizard.Yrke.ChooseHint"}}}</p>
+    {{/if}}
+    {{#if noProfessionQualifies}}
+      <div class="wizard-blocked">
+        <p><i class="fa-solid fa-triangle-exclamation"></i> {{{localize "DODE.Wizard.Yrke.NoQualifyTitle" count=professions.length}}}</p>
+        <p>{{localize "DODE.Wizard.Yrke.NoQualifyBody"}}</p>
+        <button type="button" data-action="restartAttributes"><i class="fa-solid fa-rotate-left"></i> {{localize "DODE.Wizard.Yrke.RestartButton"}}</button>
+      </div>
+    {{else}}
+      <p class="hint">{{localize "DODE.Wizard.Yrke.QualifiedHint" qualified=qualifiedCount total=professions.length}}</p>
+    {{/if}}
+    {{#each professionGroups as |group|}}
+      <h4 class="wizard-group-heading">{{group.label}}</h4>
+      <div class="wizard-card-grid">
+        {{#each group.professions as |profession|}}
+          <div class="wizard-card {{#if profession.selected}}selected{{/if}} {{#if ../../isEditMode}}is-locked{{/if}}" data-uuid="{{profession.uuid}}" {{#unless ../../isEditMode}}data-action="selectProfession"{{/unless}}>
+            <img src="{{profession.img}}" />
+            <div class="wizard-card-name">{{profession.name}}</div>
+            {{!-- Kravstatus. Omött krav spärrar INTE valet — se #_prepareContext
+                  för varför (en snålt köpt rollperson kan ändå landa på noll
+                  kvalificerade yrken). --}}
+            <div class="wizard-card-meta wizard-req {{#unless profession.reqMet}}req-unmet{{/unless}}"
+                 title="{{#if profession.reqMet}}{{localize 'DODE.Wizard.Yrke.ReqMetTitle'}}{{else}}{{localize 'DODE.Wizard.Yrke.ReqUnmetTitle'}}{{/if}}">
+              {{#each profession.reqCheck.entries as |e|}}<span class="req-entry {{#if e.met}}is-met{{else}}is-unmet{{/if}}">{{e.key}} {{e.required}}{{#unless e.unverified}} ({{e.total}}){{/unless}}</span>{{/each}}
+              {{#unless profession.reqCheck.entries.length}}{{profession.system.requirements}}{{/unless}}
+            </div>
+          </div>
+        {{/each}}
+      </div>
+    {{/each}}
+    {{#if selectedProfession}}
+      <div class="wizard-detail">
+        <h4>{{selectedProfession.name}}</h4>
+        <p><strong>{{localize "DODE.Wizard.Yrke.RequirementsLabel"}}</strong> {{selectedProfession.system.requirements}}</p>
+        {{#if requirementCheck}}
+          <ul class="wizard-requirements">
+            {{#each requirementCheck.entries as |entry|}}
+              {{#if entry.unverified}}
+                <li class="unverified">
+                  <i class="fa-solid fa-circle-question"></i>
+                  {{entry.key}} {{entry.required}} {{localize "DODE.Wizard.Yrke.ReqUnverified"}}
+                </li>
+              {{else if entry.met}}
+                <li class="met">
+                  <i class="fa-solid fa-check"></i>
+                  {{entry.key}} {{entry.required}} {{localize "DODE.Wizard.Yrke.ReqMetSuffix" total=entry.total}}
+                </li>
+              {{else}}
+                <li class="unmet">
+                  <i class="fa-solid fa-xmark"></i>
+                  {{entry.key}} {{entry.required}} {{localize "DODE.Wizard.Yrke.ReqUnmetSuffix" total=entry.total}}
+                </li>
+              {{/if}}
+            {{/each}}
+          </ul>
+        {{/if}}
+        {{#each selectedProfessionAbilityRows as |ability|}}
+          <p>{{#if ability.name}}<strong>{{ability.name}}:</strong> {{/if}}{{{ability.description}}}</p>
+        {{/each}}
+      </div>
+    {{/if}}
+  </section>
+  {{/if}}
+
+  {{#if showMagiskola}}
+  <section class="wizard-step">
+    <p class="hint">{{{localize "DODE.Wizard.Magiskola.Hint"}}}</p>
+    <div class="wizard-card-grid">
+      {{#each magicSchools as |school|}}
+        <div class="wizard-card {{#if school.selected}}selected{{/if}}" data-school="{{school.key}}" data-action="selectMagicSchool">
+          <img src="{{school.img}}" />
+          <div class="wizard-card-name">{{school.label}}</div>
+        </div>
+      {{/each}}
+    </div>
+  </section>
+  {{/if}}
+
+  {{#if showYrkesfardigheter}}
+  <section class="wizard-step">
+    {{#with professionSkillState}}
+      <p class="hint">
+        {{{localize "DODE.Wizard.Yrkesfardigheter.ChooseHint" target=target profession=../selectedProfession.name magicNote=(ifThen isMagicUser (localize "DODE.Wizard.Yrkesfardigheter.MagicUserNote") "")}}}
+      </p>
+      <p class="wizard-roll-result {{#if complete}}is-complete{{/if}}">
+        {{localize "DODE.Wizard.Yrkesfardigheter.SelectedLabel"}} <strong>{{chosen}}</strong> / {{target}}
+        {{#if remaining}}<span class="hint"> — {{remaining}} {{localize "DODE.Wizard.Yrkesfardigheter.RemainingSuffix"}}</span>{{/if}}
+        <button type="button" data-action="clearProfessionSkills"><i class="fa-solid fa-rotate-left"></i> {{localize "DODE.Wizard.Yrkesfardigheter.ResetButton"}}</button>
+      </p>
+
+      {{#if weaponSlots.length}}
+        <h4 class="wizard-group-heading">
+          {{localize "DODE.Wizard.Yrkesfardigheter.WeaponHeading"}} <span class="wizard-group-count">{{weaponSlotCount}}</span>
+        </h4>
+        {{!-- RP s.11 sätter varje yrkes egen lista, men VARFÖR den varierar går
+              att säga generellt utan att gissa någon enskild yrkesmotivering:
+              stridsinriktade yrken/specialiseringar tränar fler vapentyper, yrken
+              med annan inriktning (magi, hantverk, sociala färdigheter osv) färre. --}}
+        <p class="hint wizard-weapon-count-hint">
+          <i class="fa-solid fa-circle-info"></i>
+          {{localize "DODE.Wizard.Yrkesfardigheter.WeaponCountHint"}}
+        </p>
+        {{#each weaponSlots as |slot|}}
+          {{> "systems/drakar-och-demoner-expert/templates/apps/wizard-skill-slot.hbs" slot=slot swordHand=../../swordHand}}
+        {{/each}}
+      {{/if}}
+
+      {{#if languageSlots.length}}
+        <h4 class="wizard-group-heading">
+          {{localize "DODE.Wizard.Yrkesfardigheter.LanguageHeading"}} <span class="wizard-group-count">{{languageSlotCount}}</span>
+        </h4>
+        {{#each languageSlots as |slot|}}
+          {{> "systems/drakar-och-demoner-expert/templates/apps/wizard-skill-slot.hbs" slot=slot swordHand=../../swordHand}}
+        {{/each}}
+      {{/if}}
+
+      {{#if otherSlots.length}}
+        <h4 class="wizard-group-heading">
+          {{localize "DODE.Wizard.Yrkesfardigheter.OtherHeading"}} <span class="wizard-group-count">{{otherSlotCount}}</span>
+        </h4>
+        {{#each otherSlots as |slot|}}
+          {{> "systems/drakar-och-demoner-expert/templates/apps/wizard-skill-slot.hbs" slot=slot swordHand=../../swordHand}}
+        {{/each}}
+        <datalist id="dode-craft-suggestions">
+          {{#each ../craftSuggestions as |c|}}<option value="{{c}}"></option>{{/each}}
+        </datalist>
+      {{/if}}
+
+      <h4 class="wizard-group-heading">{{localize "DODE.Wizard.Yrkesfardigheter.NamedHeading"}} <span class="wizard-group-count">{{named.length}}</span></h4>
+      <div class="wizard-skill-chips">
+        {{#each named as |sk|}}
+          <button type="button" class="skill-chip {{#if sk.picked}}is-picked{{/if}}"
+            data-action="toggleProfessionSkill"
+            data-key="{{sk.key}}" data-name="{{sk.name}}" data-attribute="{{sk.attribute}}">
+            {{sk.name}} <span class="chip-attr">{{sk.attribute}}</span>
+          </button>
+        {{/each}}
+      </div>
+    {{else}}
+      <p class="hint">{{localize "DODE.Wizard.Yrkesfardigheter.NoProfessionHint"}}</p>
+    {{/with}}
+  </section>
+  {{/if}}
+
+  {{#if showHand}}
+  <section class="wizard-step">
+    {{!-- RP s.27. Samma 2T6+BP-mekanik som socialt stånd, på samma boksida. --}}
+    <p class="hint">{{{localize "DODE.Wizard.Hand.Hint"}}}</p>
+
+    <label class="hand-granted">
+      {{localize "DODE.Wizard.Hand.GrantedQuestion"}}
+      <select name="grantedHand">
+        <option value="" {{#unless swordHand.granted}}selected{{/unless}}>{{localize "DODE.Wizard.Hand.GrantedNoOption"}}</option>
+        <option value="dubbelhant" {{#if (eq swordHand.granted "dubbelhant")}}selected{{/if}}>{{localize "DODE.Wizard.Hand.GrantedDubbelhantOption"}}</option>
+        <option value="ambidextrios" {{#if (eq swordHand.granted "ambidextrios")}}selected{{/if}}>{{localize "DODE.Wizard.Hand.GrantedAmbidextriosOption"}}</option>
+      </select>
+    </label>
+
+    {{#unless swordHand.granted}}
+      <label>{{localize "DODE.Wizard.Hand.BpLabel"}}
+        <input type="number" min="0" name="state.swordHand.bpSpent" value="{{swordHand.bpSpent}}" />
+      </label>
+      {{!-- Regelverkets dolda pärla: 15 BP garanterar minst Dubbelhänt och ger
+            Ambidextriös i 33 fall av 36. --}}
+      <p class="hint hand-tip">
+        <i class="fa-solid fa-lightbulb"></i>
+        {{{localize "DODE.Wizard.Hand.Tip"}}}
+      </p>
+      <button type="button" data-action="rollSwordHand"><i class="fa-solid fa-dice"></i> {{localize "DODE.Wizard.Hand.RollButton"}}</button>
+    {{/unless}}
+
+    <div class="wizard-roll-result">
+      {{#if swordHand.granted}}
+        <p>{{localize "DODE.Wizard.Hand.GivenLabel"}} <strong>{{swordHand.label}}</strong></p>
+      {{else if swordHand.total}}
+        <p>{{{localize "DODE.Wizard.Hand.RollResultLabel" roll=swordHand.roll bp=swordHand.bpSpent total=swordHand.total label=swordHand.label}}}</p>
+      {{else}}
+        <p class="hint">{{localize "DODE.Wizard.Hand.NoRollYet"}}</p>
+      {{/if}}
+      {{#if swordHand.noOffHandPenalty}}
+        <p class="hand-perk"><i class="fa-solid fa-star"></i> {{localize "DODE.Wizard.Hand.NoOffHandPerk"}}</p>
+        {{#if (eq swordHand.key "ambidextrios")}}
+          {{!-- Skiljer sig från Dubbelhänt: bara Ambidextriös slipper Två
+                vapen-träningskravet, RP s.27 "inte samtidigt" gäller fortfarande
+                Dubbelhänt. --}}
+          <p class="hand-perk ambidextrios-perk">
+            <i class="fa-solid fa-hands"></i> {{{localize "DODE.Wizard.Hand.AmbidextriosPerk"}}}
+          </p>
+        {{/if}}
+      {{/if}}
+    </div>
+
+    <table class="dode-roll-table hand-table">
+      <tr><th>{{localize "DODE.Wizard.Hand.TableRollHeader"}}</th><th>{{localize "DODE.Wizard.Hand.TableHandHeader"}}</th></tr>
+      <tr><td>2–11</td><td>{{localize "DODE.Wizard.Hand.TableRight"}}</td></tr>
+      <tr><td>12–14</td><td>{{localize "DODE.Wizard.Hand.TableLeft"}}</td></tr>
+      <tr><td>15–18</td><td>{{localize "DODE.Wizard.Hand.TableDubbelhant"}} <em>{{localize "DODE.Wizard.Hand.TableDubbelhantNote"}}</em></td></tr>
+      <tr><td>≥19</td><td>{{localize "DODE.Wizard.Hand.TableAmbidextrios"}} <em>{{localize "DODE.Wizard.Hand.TableAmbidextriosNote"}}</em></td></tr>
+    </table>
+  </section>
+  {{/if}}
+
+  {{#if showSocialt}}
+  <section class="wizard-step">
+    <p class="hint">{{localize "DODE.Wizard.Socialt.Hint"}}</p>
+    <button type="button" data-action="rollSocialStanding"><i class="fa-solid fa-dice"></i> {{localize "DODE.Wizard.Socialt.RollButton"}}</button>
+    <div class="wizard-roll-result">
+      {{#if socialStanding.roll}}
+        <p>{{{localize "DODE.Wizard.Socialt.RollResultLabel" roll=socialStanding.roll bp=socialStanding.bpSpent total=socialStanding.total rank=socialStanding.rank}}}</p>
+      {{else}}
+        <p class="hint">{{localize "DODE.Wizard.Socialt.NoRollYet"}}</p>
+      {{/if}}
+    </div>
+    <label>{{localize "DODE.Wizard.Socialt.BpLabel"}}
+      <input type="number" min="0" name="state.socialStanding.bpSpent" value="{{socialStanding.bpSpent}}" />
+    </label>
+
+    <table class="dode-roll-table">
+      <tr><th>{{localize "DODE.Wizard.Socialt.TableRollHeader"}}</th><th>{{localize "DODE.Wizard.Socialt.TableRankHeader"}}</th></tr>
+      {{#each socialStandingTable as |row|}}
+        <tr><td>{{row.range}}</td><td>{{row.rank}}</td></tr>
+      {{/each}}
+    </table>
+  </section>
+  {{/if}}
+
+  {{#if showKapital}}
+  <section class="wizard-step">
+    <p class="hint">{{localize "DODE.Wizard.Kapital.Hint" cap=startCapital.cap}}</p>
+    <button type="button" data-action="rollStartCapital"><i class="fa-solid fa-dice"></i> {{localize "DODE.Wizard.Kapital.RollButton"}}</button>
+    <div class="wizard-roll-result">
+      {{#if startCapital.roll}}
+        <p>{{{localize "DODE.Wizard.Kapital.RollResultLabel" roll=startCapital.roll bp=startCapital.bpSpent halfSocial=startCapital.halfSocialBp total=startCapital.total base=startCapital.baseSm}}}</p>
+        <p class="hint">{{localize "DODE.Wizard.Kapital.MultiplierNote"}}</p>
+      {{else}}
+        <p class="hint">{{localize "DODE.Wizard.Kapital.NoRollYet"}}</p>
+      {{/if}}
+    </div>
+    <label>{{localize "DODE.Wizard.Kapital.BpLabel"}}
+      <input type="number" min="0" name="state.startCapital.bpSpent" value="{{startCapital.bpSpent}}" />
+    </label>
+  </section>
+  {{/if}}
+
+  {{#if showSprak}}
+  <section class="wizard-step">
+    <p class="hint">{{localize "DODE.Wizard.Sprak.Hint"}}</p>
+
+    <h4>{{localize "DODE.Wizard.Sprak.TalkHeading" bc=motherTongue.tala.bc}}</h4>
+    <div class="wizard-language-slots">
+      {{#each motherTongue.tala.rows as |row|}}
+        {{#if row.fixed}}
+          <p class="wizard-language-fixed"><i class="fa-solid fa-check"></i> {{row.label}} <span class="hint">{{localize "DODE.Wizard.Sprak.Innate"}}</span></p>
+        {{else}}
+          <label class="wizard-language-choice">
+            {{localize "DODE.Wizard.Sprak.ChooseHumanLanguage"}}
+            <select class="dode-mother-tongue-select" data-kind="tala" data-index="{{row.index}}">
+              <option value="">{{localize "DODE.Wizard.Sprak.ChoosePlaceholder"}}</option>
+              {{#each row.options as |opt|}}
+                <option value="{{opt.key}}" {{#if opt.selected}}selected{{/if}}>{{opt.name}}</option>
+              {{/each}}
+            </select>
+          </label>
+        {{/if}}
+      {{/each}}
+    </div>
+
+    <h4>{{localize "DODE.Wizard.Sprak.ReadWriteHeading" bc=motherTongue.lasaSkriva.bc}}</h4>
+    <div class="wizard-language-slots">
+      {{#each motherTongue.lasaSkriva.rows as |row|}}
+        {{#if row.fixed}}
+          <p class="wizard-language-fixed"><i class="fa-solid fa-check"></i> {{row.label}} <span class="hint">{{localize "DODE.Wizard.Sprak.Innate"}}</span></p>
+        {{else}}
+          <label class="wizard-language-choice">
+            {{localize "DODE.Wizard.Sprak.ChooseLanguage"}}
+            <select class="dode-mother-tongue-select" data-kind="lasaSkriva" data-index="{{row.index}}">
+              <option value="">{{localize "DODE.Wizard.Sprak.ChoosePlaceholder"}}</option>
+              {{#each row.options as |opt|}}
+                <option value="{{opt.key}}" {{#if opt.selected}}selected{{/if}}>{{opt.name}}</option>
+              {{/each}}
+            </select>
+          </label>
+        {{/if}}
+      {{/each}}
+    </div>
+    {{#unless motherTongue.complete}}
+      <p class="hint">{{localize "DODE.Wizard.Sprak.IncompleteWarning"}}</p>
+    {{/unless}}
+
+    {{!-- Referens: vad de olika språken faktiskt är och var de talas — samma
+          "referens under valen"-mönster som attributstegets grupptabell. --}}
+    <details class="wizard-group-reference">
+      <summary>{{localize "DODE.Wizard.Sprak.ReferenceSummary"}}</summary>
+      <table class="wizard-group-table wizard-language-table">
+        <thead><tr><th>{{localize "DODE.Wizard.Sprak.TableLanguageHeader"}}</th><th>{{localize "DODE.Wizard.Sprak.TableWhereHeader"}}</th></tr></thead>
+        <tbody>
+          {{#each languages as |l|}}
+            <tr><td>{{l.name}}</td><td>{{l.description}}</td></tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </details>
+  </section>
+  {{/if}}
+
+  {{#if showFardigheter}}
+  <section class="wizard-step">
+    <p class="hint">{{localize "DODE.Wizard.Fardigheter.Hint" maxFv=ep.maxStartFv}}</p>
+    <h4>{{localize "DODE.Wizard.Fardigheter.PrimaryHeading"}} ({{skillPreview.primary.length}})
+      <button type="button" class="wizard-bulk-skill-buy" data-action="buyAllSkillFv" data-category="primar"><i class="fa-solid fa-angles-up"></i> {{localize "DODE.Wizard.Fardigheter.BuyAllButton"}}</button>
+      <button type="button" class="wizard-bulk-skill-buy" data-action="sellAllSkillFv" data-category="primar"><i class="fa-solid fa-angles-down"></i> {{localize "DODE.Wizard.Fardigheter.SellAllButton"}}</button>
+    </h4>
+    <table class="wizard-summary wizard-skill-table">
+      {{#each skillPreview.primary as |skill|}}
+        <tr>
+          <td>{{skill.name}}</td>
+          <td>{{skill.attribute}}</td>
+          <td>FV {{skill.fv}}{{#if skill.cost}} ({{skill.cost}} EP){{/if}}</td>
+          <td class="wizard-skill-buy">
+            <button type="button" data-action="sellSkillFv" data-skill="{{skill.key}}" {{#unless skill.canDecrease}}disabled{{/unless}}>−</button>
+            <button type="button" data-action="buySkillFv" data-skill="{{skill.key}}" data-can-increase="{{skill.canIncrease}}" {{#unless skill.canIncrease}}disabled{{/unless}}>+1{{#if skill.nextCost}} ({{skill.nextCost}} EP){{/if}}</button>
+          </td>
+        </tr>
+      {{/each}}
+    </table>
+    <h4>{{localize "DODE.Wizard.Fardigheter.ProfessionHeading"}} ({{skillPreview.professionSkills.length}})
+      {{#if skillPreview.professionSkills.length}}
+        <button type="button" class="wizard-bulk-skill-buy" data-action="buyAllSkillFv" data-category="yrkesfardighet"><i class="fa-solid fa-angles-up"></i> {{localize "DODE.Wizard.Fardigheter.BuyAllButton"}}</button>
+        <button type="button" class="wizard-bulk-skill-buy" data-action="sellAllSkillFv" data-category="yrkesfardighet"><i class="fa-solid fa-angles-down"></i> {{localize "DODE.Wizard.Fardigheter.SellAllButton"}}</button>
+      {{/if}}
+    </h4>
+    {{#if selectedProfession}}
+      {{#if skillPreview.professionSkills.length}}
+        <table class="wizard-summary wizard-skill-table">
+          {{#each skillPreview.professionSkills as |skill|}}
+            <tr>
+              <td>{{skill.name}}</td>
+              <td>{{skill.attribute}}</td>
+              <td>FV {{skill.fv}}{{#if skill.cost}} ({{skill.cost}} EP){{/if}}</td>
+              <td class="wizard-skill-buy">
+                <button type="button" data-action="sellSkillFv" data-skill="{{skill.key}}" {{#unless skill.canDecrease}}disabled{{/unless}}>−</button>
+                <button type="button" data-action="buySkillFv" data-skill="{{skill.key}}" data-can-increase="{{skill.canIncrease}}" {{#unless skill.canIncrease}}disabled{{/unless}}>+1{{#if skill.nextCost}} ({{skill.nextCost}} EP){{/if}}</button>
+              </td>
+            </tr>
+          {{/each}}
+        </table>
+      {{else}}
+        <p class="hint">{{localize "DODE.Wizard.Fardigheter.NoStructuredSkillsHint" profession=selectedProfession.name}}</p>
+      {{/if}}
+    {{else}}
+      <p class="hint">{{localize "DODE.Wizard.Fardigheter.NoProfessionHint"}}</p>
+    {{/if}}
+  </section>
+  {{/if}}
+
+  {{#if showLivsmal}}
+  <section class="wizard-step">
+    <p class="hint">{{localize "DODE.Wizard.Livsmal.Hint"}}</p>
+    <label>{{localize "DODE.Wizard.Livsmal.Label"}}
+      <select name="state.lifeGoal">
+        <option value=""></option>
+        {{#each lifeGoalOptions as |option|}}
+          <option value="{{option.value}}" {{#if option.selected}}selected{{/if}}>{{option.value}}</option>
+        {{/each}}
+      </select>
+    </label>
+    <label>{{localize "DODE.Wizard.Livsmal.CustomLabel"}}
+      <input type="text" name="state.lifeGoalCustom" value="{{state.lifeGoalCustom}}" placeholder="{{localize 'DODE.Wizard.Livsmal.CustomPlaceholder'}}" />
+    </label>
+    {{#if finalLifeGoal}}
+      <p class="hint">{{localize "DODE.Wizard.Livsmal.SelectedLabel"}} <strong>{{finalLifeGoal}}</strong></p>
+    {{/if}}
+
+    <details class="wizard-group-reference">
+      <summary>{{localize "DODE.Wizard.Livsmal.ReferenceSummary"}}</summary>
+      <table class="wizard-group-table">
+        <thead><tr><th>{{localize "DODE.Wizard.Livsmal.TableGoalHeader"}}</th><th>{{localize "DODE.Wizard.Livsmal.TableDescriptionHeader"}}</th></tr></thead>
+        <tbody>
+          {{#each lifeGoalTable as |goal|}}
+            <tr><td>{{goal.name}}</td><td>{{goal.description}}</td></tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </details>
+  </section>
+  {{/if}}
+
+  {{#if showUtrustning}}
+  <section class="wizard-step">
+    <p class="hint">{{{localize "DODE.Wizard.Utrustning.Hint"}}}</p>
+    <p class="wizard-roll-result">{{localize "DODE.Wizard.Utrustning.CapitalRemaining"}} <strong>{{equipmentResult.remaining}}</strong> / {{equipmentResult.budget}} sm</p>
+    {{#each equipmentResult.groups as |group|}}
+      <h4 class="wizard-group-heading">{{group.label}} <span class="wizard-group-count">{{group.items.length}}</span></h4>
+      <div class="wizard-card-grid wizard-equipment-grid">
+        {{#each group.items as |entry|}}
+          <div class="wizard-card wizard-equipment-card {{#unless entry.purchasable}}is-reference-only{{/unless}}" data-uuid="{{entry.uuid}}" title="{{entry.statsTooltip}}">
+            <img src="{{entry.img}}" />
+            <div class="wizard-card-name">{{entry.name}}</div>
+            {{#if entry.isQuantityPurchase}}
+              <div class="wizard-card-meta">{{entry.priceLabel}}{{#if entry.qty}} · {{localize "DODE.Wizard.Utrustning.TotalSm" total=entry.totalSm}}{{/if}}</div>
+              <div class="wizard-skill-buy wizard-quantity-buy">
+                <input type="number" min="0" max="{{entry.maxQty}}" class="wizard-quantity-input"
+                  data-uuid="{{entry.uuid}}" data-max="{{entry.maxQty}}" value="{{entry.qty}}" />
+                <span class="wizard-quantity-unit">{{entry.unitLabel}}</span>
+              </div>
+            {{else if entry.purchasable}}
+              <div class="wizard-card-meta">{{entry.priceLabel}}{{#if entry.qty}} · {{localize "DODE.Wizard.Utrustning.QtyCount" qty=entry.qty}}{{/if}}</div>
+              <div class="wizard-skill-buy">
+                <button type="button" data-action="sellEquipment" data-uuid="{{entry.uuid}}" {{#unless entry.canSell}}disabled{{/unless}}>−</button>
+                <button type="button" data-action="buyEquipment" data-uuid="{{entry.uuid}}" data-can-buy="{{entry.canBuy}}" {{#unless entry.canBuy}}disabled{{/unless}}>{{localize "DODE.Wizard.Buy"}}</button>
+              </div>
+            {{else}}
+              <div class="wizard-card-meta">{{entry.priceLabel}}</div>
+              <div class="wizard-skill-buy">
+                <span class="wizard-reference-badge" title="{{localize 'DODE.Wizard.ReferenceHint'}}">{{localize "DODE.Wizard.Reference"}}</span>
+              </div>
+            {{/if}}
+          </div>
+        {{/each}}
+      </div>
+    {{/each}}
+  </section>
+  {{/if}}
+
+  {{#if showGranska}}
+  <section class="wizard-step">
+    <h4>{{localize "DODE.Wizard.Summary"}}</h4>
+    <table class="wizard-summary">
+      <tr><td>{{localize "DODE.Wizard.Granska.KonLabel"}}</td><td>{{#each konOptions as |option|}}{{#if option.selected}}{{option.label}}{{/if}}{{/each}}</td></tr>
+      <tr><td>{{localize "DODE.Wizard.Granska.NivaLabel"}}</td><td>{{#if selectedNivaOption}}{{selectedNivaOption.label}}{{else}}—{{/if}}</td></tr>
+      <tr><td>{{localize "DODE.Wizard.Granska.NameLabel"}}</td><td>{{state.name}}</td></tr>
+      <tr><td>{{localize "DODE.Wizard.Granska.RasLabel"}}</td><td>{{#if selectedRace}}{{selectedRace.name}}{{else}}—{{/if}}</td></tr>
+      <tr><td>{{localize "DODE.Wizard.Granska.YrkeLabel"}}</td><td>{{#if selectedProfession}}{{selectedProfession.name}}{{else}}—{{/if}}</td></tr>
+      <tr><td>{{localize "DODE.Wizard.Granska.SocialtLabel"}}</td><td>{{#if socialStanding.rank}}{{socialStanding.rank}} ({{socialStanding.total}}){{else}}—{{/if}}</td></tr>
+      <tr><td>{{localize "DODE.Wizard.Granska.KapitalLabel"}}</td><td>{{#if startCapital.finalSm}}{{startCapital.baseSm}} sm × {{startCapital.capitalMultiplier}} = {{startCapital.finalSm}} sm{{else}}—{{/if}}</td></tr>
+      <tr><td>{{localize "DODE.Wizard.Granska.AlderLabel"}}</td><td>{{state.ageCategory}}</td></tr>
+      <tr><td>{{localize "DODE.Wizard.Granska.EpLabel"}}</td><td>{{#if ep.maxStartFv}}{{localize "DODE.Wizard.Granska.EpLineWithMax" spent=ep.spent max=ep.max maxFv=ep.maxStartFv remaining=ep.remaining}}{{else}}{{localize "DODE.Wizard.Granska.EpLineNoMax" spent=ep.spent max=ep.max remaining=ep.remaining}}{{/if}}</td></tr>
+      <tr><td>{{localize "DODE.Wizard.Granska.FormagorLabel"}}</td><td>{{#if specialAbilityNames}}{{specialAbilityNames}}{{else}}—{{/if}}</td></tr>
+      <tr><td>{{localize "DODE.Wizard.Granska.LivsmalLabel"}}</td><td>{{#if finalLifeGoal}}{{finalLifeGoal}}{{else}}—{{/if}}</td></tr>
+    </table>
+    <table class="wizard-summary">
+      {{#each attributes as |labelKey key|}}
+        <tr>
+          <td>{{localize labelKey}}</td>
+          <td>{{lookup (lookup ../effectiveAttributes key) "base"}} {{#if (lookup (lookup ../effectiveAttributes key) "mod")}}({{lookup (lookup ../effectiveAttributes key) "modLabel"}}) = {{lookup (lookup ../effectiveAttributes key) "total"}}{{/if}}</td>
+        </tr>
+      {{/each}}
+    </table>
+
+    {{!-- Visar rollpersonens faktiska innehåll, inte bara summor. Samma "namn + FV"-tabellstil som själva
+          färdighetssteget (se showFardigheter ovan) och samma korttyp som
+          utrustningssteget, så det ser ut som en riktig sammanfattning av VAD man
+          fått, inte en bokföringspost. --}}
+    <h4>{{localize "DODE.Wizard.Granska.FardigheterHeading"}} ({{skillPreview.total}})</h4>
+    <table class="wizard-summary wizard-skill-table">
+      {{#each skillPreview.primary as |skill|}}
+        <tr><td>{{skill.name}}</td><td>{{skill.attribute}}</td><td>FV {{skill.fv}}</td></tr>
+      {{/each}}
+      {{#each skillPreview.professionSkills as |skill|}}
+        <tr><td>{{skill.name}}</td><td>{{skill.attribute}}</td><td>FV {{skill.fv}}</td></tr>
+      {{/each}}
+    </table>
+
+    <h4>{{localize "DODE.Wizard.Granska.UtrustningHeading"}} <span class="wizard-group-count">{{equipmentResult.spent}} / {{equipmentResult.budget}} sm</span></h4>
+    {{#if equipmentResult.groups}}
+      <div class="wizard-card-grid wizard-equipment-grid">
+        {{#each equipmentResult.groups as |group|}}
+          {{#each group.items as |entry|}}
+            {{#if entry.qty}}
+              <div class="wizard-card wizard-equipment-card">
+                <img src="{{entry.img}}" />
+                <div class="wizard-card-name">{{entry.name}}</div>
+                <div class="wizard-card-meta">
+                  {{entry.priceLabel}} · {{entry.qty}} {{#if entry.isQuantityPurchase}}{{entry.unitLabel}}{{else}}{{localize "DODE.Wizard.Utrustning.Unit"}}{{/if}}
+                </div>
+              </div>
+            {{/if}}
+          {{/each}}
+        {{/each}}
+      </div>
+    {{else}}
+      <p class="hint">{{localize "DODE.Wizard.Granska.NoEquipmentYet"}}</p>
+    {{/if}}
+
+    <details class="wizard-group-reference">
+      <summary>{{localize "DODE.Wizard.Granska.BpLedgerSummary"}}</summary>
+      <table class="wizard-summary">
+        <tr><td>{{localize "DODE.Wizard.Granska.BpStart" niva=selectedNivaOption.label}}</td><td>{{bp.start}}</td></tr>
+        <tr><td>{{localize "DODE.Wizard.Granska.BpSpentAttribut"}}</td><td>{{state.bp.spentAttribut}}</td></tr>
+        <tr><td>{{localize "DODE.Wizard.Granska.BpSpentRas"}}</td><td>{{state.bp.spentRas}}</td></tr>
+        <tr><td>{{localize "DODE.Wizard.Granska.BpSpentSvardshand"}}</td><td>{{state.bp.spentSvardshand}}</td></tr>
+        <tr><td>{{localize "DODE.Wizard.Granska.BpSpentSocialt"}}</td><td>{{socialStanding.bpSpent}}</td></tr>
+        <tr><td>{{localize "DODE.Wizard.Granska.BpSpentKapital"}}</td><td>{{startCapital.bpSpent}}</td></tr>
+        <tr><td>{{localize "DODE.Wizard.Granska.BpRemaining"}}</td><td>{{bp.remaining}}</td></tr>
+        <tr><td>{{localize "DODE.Wizard.Granska.EpLabel"}}</td><td>{{#if ep.maxStartFv}}{{localize "DODE.Wizard.Granska.EpLineWithMax" spent=ep.spent max=ep.max maxFv=ep.maxStartFv remaining=ep.remaining}}{{else}}{{localize "DODE.Wizard.Granska.EpLineNoMax" spent=ep.spent max=ep.max remaining=ep.remaining}}{{/if}}</td></tr>
+      </table>
+    </details>
+
+    <p class="hint">{{localize "DODE.Wizard.Granska.FinalHint"}}</p>
+  </section>
+  {{/if}}
+  </div>
+
+  <footer class="wizard-nav">
+    <button type="button" data-action="prevStep" {{#if isFirstStep}}disabled{{/if}}>{{localize "DODE.Wizard.Nav.Previous"}}</button>
+    {{#if isLastStep}}
+      <button type="button" data-action="createCharacter" class="primary">
+        {{#if isEditMode}}<i class="fa-solid fa-floppy-disk"></i> {{localize "DODE.Wizard.Nav.SaveChanges"}}{{else}}<i class="fa-solid fa-wand-magic-sparkles"></i> {{localize "DODE.Wizard.Nav.CreateCharacter"}}{{/if}}
+      </button>
+    {{else}}
+      <button type="button" data-action="nextStep" {{#unless canAdvance}}disabled{{/unless}}>{{localize "DODE.Wizard.Nav.Next"}}</button>
+    {{/if}}
+  </footer>
+</div>

@@ -1,0 +1,43 @@
+{
+  "name": "Färglöshet",
+  "type": "besvarjelse",
+  "system": {
+    "school": "illusionism",
+    "sValue": 3,
+    "kvick": false,
+    "duration": "S/4 minut",
+    "range": "Sx2 rutor",
+    "description": "<p>Alla i räckvidden förlorar sin färg; medelsvårt INT-slag eller −5 CL på alla synskärdighetr</p>",
+    "ritual": false,
+    "source": {
+      "book": "formelboken",
+      "page": "35-40"
+    },
+    "resistedBy": "attribute-save",
+    "saveAttribute": "int",
+    "saveDifficulty": "normalt",
+    "targetMode": "area",
+    "battleRelevant": true
+  },
+  "_id": "91mSkpbpg4lEr7v3",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/magiskolor/illusionism.webp",
+  "effects": [],
+  "folder": "U06x1PcA5ANHV5qk",
+  "sort": 0,
+  "ownership": {
+    "default": 2
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1785227484388,
+    "modifiedTime": 1785227484388,
+    "lastModifiedBy": "WZKk8GW5BTYns1K8",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!91mSkpbpg4lEr7v3"
+}

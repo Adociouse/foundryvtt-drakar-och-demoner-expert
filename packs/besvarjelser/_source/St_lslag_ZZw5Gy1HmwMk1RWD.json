@@ -1,0 +1,40 @@
+{
+  "name": "Stålslag",
+  "type": "besvarjelse",
+  "system": {
+    "school": "mentalism",
+    "sValue": 12,
+    "kvick": false,
+    "duration": "S1 SR",
+    "range": "Personlig",
+    "description": "<p>Den skada magikern förorsakar med sina naturliga vapen, t.ex. händer och fötter, förbättras. Magikern ska slå lika många tärningar som effektgraden plus ett. En STÅLSLAG E2 medför alltså att en människas slag gör 3T3 och spark 3T6. Till detta adderas sedan eventuell skadebonus. ⚠ Vidare förbättras de naturliga vapnens CL med +1 per effektgrad. Besvärjelsen gör också de naturliga vapnen hårda, så att de inte skadas när de träffar hårda mål, t.ex. rustningar.</p>",
+    "ritual": false,
+    "source": {
+      "book": "formelboken",
+      "page": "39-46"
+    },
+    "targetMode": "self",
+    "battleRelevant": true
+  },
+  "_id": "ZZw5Gy1HmwMk1RWD",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/magiskolor/mentalism.webp",
+  "effects": [],
+  "folder": "jAaX0JH0rKlJYw9n",
+  "sort": 0,
+  "ownership": {
+    "default": 2
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1785227484388,
+    "modifiedTime": 1785227484388,
+    "lastModifiedBy": "WZKk8GW5BTYns1K8",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!ZZw5Gy1HmwMk1RWD"
+}

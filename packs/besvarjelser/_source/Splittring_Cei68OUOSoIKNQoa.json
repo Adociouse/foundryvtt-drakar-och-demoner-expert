@@ -1,0 +1,39 @@
+{
+  "name": "Splittring",
+  "type": "besvarjelse",
+  "system": {
+    "school": "stavmagi",
+    "sValue": 13,
+    "kvick": true,
+    "duration": "Omedelbar",
+    "range": "Beröring",
+    "description": "<p>Genom att stöta staven mot ett föremål eller t.ex. en bro kan han få detta/denna att splittras. Föremålets STO kan vara maximalt effektgraden x effektgraden x 3. En SPLITTRING E4 kan alltså splittra föremål med STO 48 (4x4x3). ⚠ Magiska föremål kan inte splittras på detta sätt.</p>",
+    "ritual": false,
+    "source": {
+      "book": "formelboken",
+      "page": "59-61"
+    },
+    "battleRelevant": true
+  },
+  "_id": "Cei68OUOSoIKNQoa",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/magiskolor/stavmagi.webp",
+  "effects": [],
+  "folder": "RaAf2E20nFWC4mKE",
+  "sort": 0,
+  "ownership": {
+    "default": 2
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1785227484388,
+    "modifiedTime": 1785227484388,
+    "lastModifiedBy": "WZKk8GW5BTYns1K8",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!Cei68OUOSoIKNQoa"
+}

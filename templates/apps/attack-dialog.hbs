@@ -1,0 +1,140 @@
+<div class="dode-attack-dialog-body">
+  <section class="attack-target {{#if multiTarget}}multi{{/if}}">
+    {{#if targets.length}}
+      <span class="target-label">{{#if multiTarget}}Mål ({{targets.length}}){{else}}Mål{{/if}}</span>
+      <ul class="target-list">
+        {{#each targets}}
+          <li>
+            <img src="{{this.img}}" alt="" /><span class="target-name">{{this.name}}</span>
+            {{#if this.targetWarning}}<span class="target-warning-inline"><i class="fa-solid fa-triangle-exclamation"></i> {{this.targetWarning}}</span>{{/if}}
+          </li>
+        {{/each}}
+      </ul>
+    {{else}}
+      <p class="hint">⚠ Inget mål valt — hovra en token på kartan och tryck <strong>T</strong> för att sikta på den (flera: Shift-klick eller dra en markeringsruta), öppna sedan om dialogen.</p>
+    {{/if}}
+  </section>
+
+  {{#if movementWarning}}
+    <p class="movement-warning"><i class="fa-solid fa-triangle-exclamation"></i> {{movementWarning}}</p>
+  {{/if}}
+
+  <label class="field">
+    {{#if isNpc}}Anfall{{else}}Vapen{{/if}}
+    <select name="weaponKey">
+      {{#each weaponOptions}}
+        <option value="{{this.key}}" data-base-fv="{{this.baseFv}}" {{#if (eq this.key ../weaponKey)}}selected{{/if}}>
+          {{this.label}} (FV {{this.baseFv}}){{#if this.noSkill}} — ⚠ ingen färdighet{{/if}}
+        </option>
+      {{/each}}
+    </select>
+  </label>
+  {{#if selectedNoSkill}}
+    <p class="hint">⚠ Inget matchande färdighets-item hittat för valt vapen — lägg till en färdighetsrad innan anfallet kan slås.</p>
+  {{/if}}
+
+  {{#if ranged}}
+    {{#if ammoOptions.length}}
+      <label class="field">Ammunition
+        <select name="ammoKey">
+          {{#each ammoOptions}}
+            <option value="{{this.id}}" {{#if (eq this.id ../ammoKey)}}selected{{/if}}>{{this.label}}</option>
+          {{/each}}
+        </select>
+      </label>
+    {{else}}
+      <p class="hint">⚠ Ingen ammunition (pilar/bultar/stenar) i utrustningen — vapnets eget material används (normalt "mundane").</p>
+    {{/if}}
+  {{/if}}
+
+  {{#if showAimed}}
+    <label class="field">Riktat träffområde
+      <select name="aimedAt">
+        <option value="">(inget — slår normalt)</option>
+        {{#each aimedOptions}}<option value="{{this.key}}">{{this.label}} (−5 CL)</option>{{/each}}
+      </select>
+    </label>
+  {{/if}}
+
+  <fieldset class="intent-fieldset">
+    <legend>Avsikt</legend>
+    <label><input type="radio" name="intent" value="skada" checked /> Skada</label>
+    <label><input type="radio" name="intent" value="bedova" /> Bedöva</label>
+  </fieldset>
+
+  {{#if modEntries.length}}
+    <fieldset class="mods-fieldset">
+      <legend>Situationsmodifikationer</legend>
+      {{#each modEntries}}
+        <label class="mod-check">
+          <input type="checkbox" data-mod-key="{{this.key}}" data-mod-value="{{this.value}}" />
+          {{this.label}}
+        </label>
+      {{/each}}
+    </fieldset>
+  {{/if}}
+
+  {{#if attackerBlindLabel}}
+    <p class="hint">⚠ {{attackerBlindLabel}} (samma modifierare som Mörker, redan inräknad nedan)</p>
+  {{/if}}
+
+  {{#if showTargetMoving}}
+    <label class="mod-check" title="SB s.33 — halverar CL (avrundat uppåt) INNAN övriga modifikationer. Avståndsdelen av samma regel (andel av vapnets räckvidd) räknas automatiskt utifrån tokens faktiska avstånd vid anfallet.">
+      <input type="checkbox" name="targetMoving" {{#if targetMovingChecked}}checked{{/if}} />
+      Målet springer eller flyger (halverad CL)
+    </label>
+    {{#if targetMovingNote}}<p class="hint">{{targetMovingNote}}</p>{{/if}}
+  {{/if}}
+
+  <p class="fv-preview">FV {{baseFv}} (grund {{baseFv}})</p>
+
+  <label class="mod-check attack-unprepared">
+    <input type="checkbox" name="attackUnprepared" />
+    Detta anfall: målet är oförberett (ingen parering, oavsett annat nedan)
+  </label>
+
+  <div class="parry-section">
+    {{#if multiTarget}}
+      {{#if multiAutoParryNote}}<p class="hint">{{multiAutoParryNote}}</p>{{/if}}
+    {{else if parryBlockedReason}}
+      <p class="hint">{{parryBlockedReason}}</p>
+    {{else if canParry}}
+      <label class="mod-check">
+        <input type="checkbox" name="targetParries" {{#if parryDefaultChecked}}checked{{/if}} />
+        Målet parerar
+      </label>
+      <div class="parry-fields {{#unless parryDefaultChecked}}hidden{{/unless}}">
+        {{#if targetBlind}}
+          <p class="hint">⚠ Målet är blint — FV nedan är redan sänkt med Mörker-modifieraren.</p>
+        {{/if}}
+        {{#if parryOptions.length}}
+          <label class="field">Med
+            <select name="parryItemKey">
+              {{#each parryOptions}}
+                <option value="{{this.key}}">{{this.label}} (FV {{this.baseFv}}){{#if this.noSkill}} — ⚠ ingen färdighet{{/if}}</option>
+              {{/each}}
+            </select>
+          </label>
+          <label class="field">Manuellt FV (om ingen färdighet hittas ovan)
+            <input type="number" name="parryFvOverride" min="0" />
+          </label>
+        {{else}}
+          <p class="hint">⚠ Inget vapen-/rustnings-item att peka på (vanligt för NPC:er — SLB s.17 kräver bara "ett vapen eller en sköld", inte ett registrerat item). Ange FV direkt.</p>
+          <label class="field">Manuellt FV att parera med
+            <input type="number" name="parryFvOverride" min="0" value="{{suggestedParryFv}}" />
+          </label>
+        {{/if}}
+        {{#if showParryBonus}}
+          <label class="field" title="T.ex. ett tydligt &quot;telegraferat&quot; anfall — en drake som synligt drar in luft innan den andas eld, en bågskytt som långsamt siktar över en klyfta. Fri SL-bedömning, ingen bokciterad siffra.">
+            SL-bonus till försvararens parering
+            <input type="number" name="parryBonus" value="0" />
+          </label>
+        {{/if}}
+      </div>
+    {{/if}}
+  </div>
+
+  <button type="button" data-action="submitAttack" class="submit-attack">
+    <i class="fa-solid fa-crosshairs"></i> Anfall
+  </button>
+</div>

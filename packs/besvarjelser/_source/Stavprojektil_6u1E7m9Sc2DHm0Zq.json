@@ -1,0 +1,45 @@
+{
+  "name": "Stavprojektil",
+  "type": "besvarjelse",
+  "system": {
+    "school": "stavmagi",
+    "sValue": 6,
+    "kvick": true,
+    "duration": "Omedelbar",
+    "range": "Sx1 rutor",
+    "description": "<p>Staven sänds iväg mot ett mål inom räckvidden. När staven träffar utlöses en SPLITTRA eller FÖRINTELSE (om magikern behärskar dessa), beroende på om målet är oorganiskt eller organiskt. Behärskar inte magikern någon av dessa två besvärjelser gör staven 1T6 i skada per effektgrad. ⚠ Staven återvänder automatiskt till stavmagikern.</p>",
+    "ritual": false,
+    "source": {
+      "book": "formelboken",
+      "page": "59-61"
+    },
+    "instantEffect": {
+      "kind": "damage",
+      "formula": "@{E}d6"
+    },
+    "damageType": "physical",
+    "targetMode": "single",
+    "battleRelevant": true
+  },
+  "_id": "6u1E7m9Sc2DHm0Zq",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/magiskolor/stavmagi.webp",
+  "effects": [],
+  "folder": "RaAf2E20nFWC4mKE",
+  "sort": 0,
+  "ownership": {
+    "default": 2
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1785227484388,
+    "modifiedTime": 1785227484388,
+    "lastModifiedBy": "WZKk8GW5BTYns1K8",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!6u1E7m9Sc2DHm0Zq"
+}

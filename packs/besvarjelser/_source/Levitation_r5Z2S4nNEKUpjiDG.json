@@ -1,0 +1,40 @@
+{
+  "name": "Levitation",
+  "type": "besvarjelse",
+  "system": {
+    "school": "mentalism",
+    "sValue": 4,
+    "kvick": false,
+    "duration": "Sx1 minuter",
+    "range": "Personlig",
+    "description": "<p>Besvärjaren får förmågan att stiga rakt upp i luften, fem meter per effektgrad. Förutom sin egen kropp kan han ta med sig upp till 20 BEP på luftfärden. ⚠ Denna förmåga gör inte att man kan flyga fritt — det enda som händer är att man stiger rakt upp. Med hjälp av diverse utrustning och andra övningar kan man kanske även förflytta sig i sidled, till exempel genom att ta med sig något som kan fungera som segel om det blåser. Magikern kan också gå med händerna längs ett tak.</p>",
+    "ritual": false,
+    "source": {
+      "book": "formelboken",
+      "page": "39-46"
+    },
+    "targetMode": "self",
+    "battleRelevant": true
+  },
+  "_id": "r5Z2S4nNEKUpjiDG",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/magiskolor/mentalism.webp",
+  "effects": [],
+  "folder": "jAaX0JH0rKlJYw9n",
+  "sort": 0,
+  "ownership": {
+    "default": 2
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1785227484388,
+    "modifiedTime": 1785227484388,
+    "lastModifiedBy": "WZKk8GW5BTYns1K8",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!r5Z2S4nNEKUpjiDG"
+}

@@ -1,0 +1,40 @@
+{
+  "name": "Återvändo",
+  "type": "besvarjelse",
+  "system": {
+    "school": "mentalism",
+    "sValue": 16,
+    "kvick": false,
+    "duration": "Omedelbar",
+    "range": "Personlig",
+    "description": "<p>Med hjälp av en ceremoni kan magikern inviga ett antal platser som hans återkomstställe. Ritualen tar en dag och lyckas alltid. När sedan magikern kastar besvärjelsen teleporteras han till platsen. ⚠ Räckvidden beror på graden: 1=10 km, 2=100 km, 3=1.000 km, 4=10.000 km osv. Antal platser som kan invigas beror på magikerns skicklighetsvärde: 1–5→1, 6–10→2, 11–15→3, 16–20→4, osv.</p>",
+    "ritual": true,
+    "source": {
+      "book": "formelboken",
+      "page": "39-46"
+    },
+    "targetMode": "self",
+    "battleRelevant": true
+  },
+  "_id": "betv5lELPs2Bx7Xr",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/magiskolor/mentalism.webp",
+  "effects": [],
+  "folder": "jAaX0JH0rKlJYw9n",
+  "sort": 0,
+  "ownership": {
+    "default": 2
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1785227484388,
+    "modifiedTime": 1785227484388,
+    "lastModifiedBy": "WZKk8GW5BTYns1K8",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!betv5lELPs2Bx7Xr"
+}

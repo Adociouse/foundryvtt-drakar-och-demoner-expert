@@ -1,0 +1,1076 @@
+.dode.sheet {
+  font-family: var(--font-primary);
+}
+
+/*
+ * Bakgrundsbild — beskuren läderstruktur (character-sheet-leather.webp, se
+ * assets/backgrounds — beskrivet i historiken nedan). Ereb Altor-illustrationen
+ * (assets/backgrounds/Ereb_Altor.webp) används inte här — den hör till kampanjvärldens joinskärm/canvas, inte arkets/guidens
+ * innertextur. Läderstrukturen är en ren, mönsterfri yta som täcker rent vid
+ * vilket fönsterformat som helst och stör inte läsbarheten (0.4 overlay
+ * räcker). Gäller karaktärsarket, NPC-arket OCH rollpersonsskaparen
+ * (.character-wizard) — samma visuella identitet genom hela flödet, inte bara
+ * på det färdiga spelararket.
+ */
+.dode.sheet.character,
+.dode.sheet.npc,
+.dode.sheet.character-wizard {
+  background-image:
+    linear-gradient(rgba(11, 10, 19, 0.4), rgba(11, 10, 19, 0.4)),
+    url("../assets/backgrounds/character-sheet-leather.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/*
+ * Trärammen från originalbilden (imagen_20260719_201503_2.webp) som en
+ * border-image runt hela arket, istället för som background — den beskär sig
+ * aldrig fel oavsett fönsterstorlek eftersom border-image bara målar en fast
+ * kant, inte skalar hela bilden mot en godtycklig fönsterproportion.
+ * border-image-slice: 96 är den exakta gränsen mellan träram och läderfält,
+ * uppmätt pixel för pixel i originalbilden (1024px bred, symmetrisk ram).
+ * Ingen "fill" i slice-värdet — mitten lämnas omålad så bakgrundsbilden ovan
+ * syns igenom istället för att bilden skalas och dubbelmålas i mitten.
+ */
+.dode.sheet.character,
+.dode.sheet.npc,
+.dode.sheet.character-wizard {
+  border-style: solid;
+  border-width: 32px;
+  border-image-source: url("../assets/backgrounds/imagen_20260719_201503_2.webp");
+  border-image-slice: 96;
+  border-image-width: 32px;
+  border-image-outset: 0;
+  border-image-repeat: stretch;
+}
+
+/*
+ * Scroll-fix (samma rotorsak som guidens): Foundrys kärn-CSS
+ * sätter.window-content { overflow: hidden } för ALLA ApplicationV2-fönster.
+ * Till skillnad från guiden har dessa ark ingen fastspikad nav-fot att skydda —
+ * hela arket (rubrik + innehåll) får bara scrolla som en enhet, vilket är
+ * standardbeteendet för de flesta Foundry-ark.
+ *
+ * Roten var att `overflow-y:auto` satt på `.window-content` — ETT NIVÅ OVANFÖR
+ * den mall-del (`[data-application-part= "form"]`, ren
+ * `data-application-part`-attribut satt DIREKT på mallens enda rotelement,
+ * ingen extra wrapper) som Foundrys egen scroll-position-bevarande mekanism
+ * (PARTS `scrollable`, se sheets/*.mjs) faktiskt kan läsa/återställa — den
+ * mekanismen frågar bara EFTER selektorer INOM delens egen rot, aldrig utanför.
+ * `.window-content` självt scrollade alltså "rätt" visuellt, men var osynlig
+ * för `scrollable`-mekanismen, så varje `render()` (färdighetsslag,
+ * equip-växling, köp) nollställde scrollpositionen. Flyttad hit — samma element
+ * som `[data-application-part="form"]` (mallens eget rotelement,
+ * `.dode-*-sheet-body`) — så `scrollable: [""]` i respektive sheets/*.mjs kan
+ * bevara/återställa den. `.window-content` är `display:flex` från Foundrys
+ * kärna, så barnet fyller höjden automatiskt; `min-height:0` krävs för att ett
+ * flex-barn inte ska vägra krympa under sitt eget innehålls höjd.
+ */
+.dode.sheet.character [data-application-part="form"],
+.dode.sheet.npc [data-application-part="form"],
+.dode.sheet.handlare [data-application-part="form"],
+/* Item-arken (item-sheet.mjs) behöver samma regel, annars klipps innehåll som
+   inte får plats bort utan scrollbar. */
+.dode.sheet.item [data-application-part="form"] {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.dode.sheet .sheet-header {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  margin-bottom: 0.5rem;
+}
+
+.dode.sheet .sheet-header .profile-img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border: 1px solid var(--color-border-light-tertiary);
+}
+
+.dode.sheet .header-fields {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.dode.sheet .actor-name,
+.dode.sheet .item-name {
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+/* Namnrad + guide-redigeringsknappar (se character-sheet.hbs). */
+.dode.sheet .name-row {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.dode.sheet .name-row .actor-name {
+  flex: 1;
+  min-width: 0;
+}
+
+.dode.sheet .name-row button {
+  flex: 0 0 auto;
+  width: auto;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.dode.sheet .wizard-lock-toggle.is-unlocked {
+  color: var(--color-level-success, #4c9a4c);
+}
+
+.dode.sheet .identity-row,
+.dode.sheet .derived-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.dode.sheet .derived-row .hp-value {
+  width: 2.5em;
+  text-align: center;
+}
+
+/* Belastning (Spelarboken s.44) — samma amber/orange som.target-warning: en
+   flagga, inte ett fel. Bara aktiv (färgad) vid steg ≥1. */
+.dode.sheet .derived-row .encumbrance-active {
+  color: rgb(184, 134, 11);
+  font-weight: 600;
+}
+
+.dode.sheet .social-standing {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--color-border-light-tertiary);
+  border-radius: 4px;
+  padding: 0.15rem 0.5rem;
+  opacity: 0.85;
+}
+
+.dode.sheet .identity-row label {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.dode.sheet .drop-zone {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px dashed var(--color-border-light-tertiary);
+  border-radius: 4px;
+  padding: 0.15rem 0.5rem;
+}
+
+.dode.sheet .drop-zone .drop-label {
+  font-weight: bold;
+  opacity: 0.7;
+}
+
+.dode.sheet .drop-zone .drop-hint {
+  opacity: 0.5;
+  font-style: italic;
+}
+
+.dode.sheet .attr-mod-total {
+  font-size: 0.75rem;
+  opacity: 0.85;
+}
+
+.dode.sheet .attr-bonus {
+  font-size: 0.7rem;
+  opacity: 0.8;
+  text-align: center;
+}
+
+.dode.sheet .attr-total {
+  text-align: center;
+  font-size: 1.2rem;
+}
+
+.dode.sheet .attributes-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+}
+
+.dode.sheet .attribute {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 1px solid var(--color-border-light-tertiary);
+  border-radius: 4px;
+  padding: 0.35rem;
+}
+
+.dode.sheet .attribute input {
+  width: 100%;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.dode.sheet .attribute .group {
+  font-size: 0.7rem;
+  opacity: 0.7;
+}
+
+.dode.sheet .skills-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dode.sheet .skill-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.dode.sheet .skill-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.15rem;
+  border-bottom: 1px solid var(--color-border-light-tertiary);
+}
+
+.dode.sheet .skill-row .skill-name {
+  flex: 1;
+  cursor: pointer;
+}
+
+.dode.sheet .skill-row-empty {
+  opacity: 0.6;
+  font-style: italic;
+  padding: 0.25rem;
+}
+
+/* Särskilda förmågor: namn+källa+radera på en rad, beskrivningen får en egen
+   rad som en riktig <textarea> — GM måste kunna läsa och redigera flera
+   meningars text (t.ex. hjältedåds fulla boktext), inte bara ett kort namn. */
+.dode.sheet .ability-row {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.2rem;
+}
+
+.dode.sheet .ability-row-top {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dode.sheet .ability-source {
+  font-size: 0.75rem;
+  opacity: 0.7;
+  white-space: nowrap;
+}
+
+.dode.sheet .ability-description {
+  width: 100%;
+  resize: vertical;
+  font: inherit;
+  min-height: 2.4em;
+}
+
+.dode-roll-card {
+  border: 1px solid var(--color-border-light-tertiary);
+  border-radius: 4px;
+  padding: 0.4rem 0.6rem;
+}
+
+.dode-roll-card .roll-card-result {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.1rem;
+}
+
+.dode-roll-card.perfekt .outcome-label { color: #1a7a1a; font-weight: bold; }
+.dode-roll-card.fummel .outcome-label { color: #a11; font-weight: bold; }
+.dode-roll-card.lyckat .outcome-label { color: #1a7a1a; }
+.dode-roll-card.misslyckat .outcome-label { color: #a11; }
+
+.dode-attack-dialog-body .movement-warning { margin: 0; padding: 4px 6px; border-radius: 3px;
+  color: rgb(184,134,11); border: 1px solid currentColor; }
+
+/* Förflyttning per stridsrunda, samma färger som linjalen på kartan. */
+.dode-movement-card { --tier: #4caf50; border-left: 4px solid var(--tier); padding-left: 0.5rem; }
+.dode-movement-card.full { --tier: #58b0f7; }
+.dode-movement-card.run { --tier: #ffb300; }
+.dode-movement-card.sprint { --tier: #ff7a45; }
+.dode-movement-card.beyond { --tier: #ff6b6b; }
+.dode-movement-card .movement-text { color: var(--tier); background: #1b1b1b; border-radius: 3px; padding: 1px 6px; }
+.dode-movement-card .movement-effect { margin: 0.25rem 0 0; font-size: 0.9em; }
+
+.dode-damage-card {
+  border: 1px solid var(--color-border-light-tertiary);
+  border-radius: 4px;
+  padding: 0.4rem 0.6rem;
+}
+
+.dode-damage-card .roll-card-result {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.1rem;
+}
+
+.dode-damage-card .damage-total {
+  font-weight: bold;
+  font-size: 1.3rem;
+  color: #a11;
+}
+
+.dode-damage-card .target-info {
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+.dode.sheet .effektgrad-input {
+  width: 2.5rem;
+}
+
+/* Fönstrets innehåll är annars overflow:hidden per Foundrys kärn-CSS (ApplicationV2
+   .window-content), vilket klipper bort allt som inte får plats — utan denna flex-uppdelning
+   blir "Föregående"/"Nästa" oåtkomliga när ett steg (t.ex. färdigheter, med två
+   färdighetstabeller) är högre än fönstret. Rubrik och nav-fot hålls synliga; bara
+   steg-innehållet scrollar internt. */
+.character-wizard.application .window-content {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.character-wizard .dode-wizard-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.character-wizard .wizard-step-container {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 0.4rem;
+}
+
+.character-wizard .wizard-progress {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 1rem;
+  flex: 0 0 auto;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--color-border-light-tertiary);
+}
+
+.character-wizard .wizard-bp-ledger {
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+.character-wizard .wizard-step {
+  min-height: 380px;
+}
+
+.character-wizard .hint {
+  opacity: 0.7;
+  font-style: italic;
+  font-size: 0.85rem;
+}
+
+.character-wizard .wizard-roll-result {
+  margin: 0.5rem 0;
+  font-size: 0.95rem;
+}
+
+.character-wizard .wizard-language-table {
+  width: 100%;
+  table-layout: fixed;
+}
+.character-wizard .wizard-language-table td {
+  vertical-align: top;
+  padding: 0.2rem 0.5rem 0.2rem 0;
+}
+.character-wizard .wizard-language-table td:first-child {
+  width: 30%;
+  font-weight: bold;
+}
+
+.character-wizard .wizard-language-slots {
+  margin: 0.4rem 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.character-wizard .wizard-language-fixed { margin: 0; }
+.character-wizard .wizard-language-choice {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.character-wizard .wizard-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 0.5rem;
+  margin: 0.5rem 0;
+}
+
+.character-wizard .wizard-card {
+  border: 1px solid var(--color-border-light-tertiary);
+  border-radius: 4px;
+  padding: 0.4rem;
+  text-align: center;
+  cursor: pointer;
+}
+
+/* Grupprubriker i ras-/yrkesstegen — 13 raser och 36 yrken behöver indelning. */
+.character-wizard .wizard-group-heading {
+  margin: 0.6rem 0 0.25rem;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.75;
+  border-bottom: 1px solid var(--color-border-light-tertiary);
+  padding-bottom: 0.15rem;
+}
+
+/* Redigeringsläge: ras/yrke visas men går inte att byta (se character-wizard.mjs). */
+.character-wizard .wizard-card.is-locked {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.character-wizard .wizard-card.is-locked.selected {
+  opacity: 1;
+}
+
+.character-wizard .wizard-card img {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+}
+
+.character-wizard .wizard-card-grid-kon {
+  grid-template-columns: repeat(2, minmax(110px, 160px));
+  justify-content: center;
+}
+
+.character-wizard .wizard-kon-icon {
+  display: block;
+  font-size: 2.5rem;
+  margin: 0.5rem 0;
+  opacity: 0.85;
+}
+
+.character-wizard .wizard-card.selected {
+  border-color: var(--color-border-highlight, #ff6400);
+  border-width: 2px;
+  background: rgba(255, 100, 0, 0.08);
+}
+
+.character-wizard .wizard-card-meta {
+  font-size: 0.7rem;
+  opacity: 0.7;
+}
+
+.character-wizard .wizard-detail {
+  border: 1px solid var(--color-border-light-tertiary);
+  border-radius: 4px;
+  padding: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.character-wizard .wizard-hjaltedad {
+  border: 1px solid var(--color-border-light-tertiary);
+  border-radius: 4px;
+  padding: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.character-wizard .wizard-hjaltedad-results {
+  list-style: none;
+  margin: 0.4rem 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.character-wizard .wizard-hjaltedad-results li {
+  border: 1px solid var(--color-border-light-tertiary);
+  border-radius: 4px;
+  padding: 0.4rem 0.5rem;
+}
+
+.character-wizard .wizard-hjaltedad-result-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.character-wizard .wizard-secondary-action {
+  opacity: 0.75;
+  font-size: 0.85rem;
+}
+
+.character-wizard .wizard-attribute-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.character-wizard .wizard-attribute {
+  border: 1px solid var(--color-border-light-tertiary);
+  border-radius: 4px;
+  padding: 0.4rem;
+  text-align: center;
+}
+
+.character-wizard .wizard-attribute label {
+  text-transform: uppercase;
+  font-weight: bold;
+  font-size: 0.75rem;
+}
+
+.character-wizard .wizard-attribute-value {
+  font-size: 1.3rem;
+}
+
+.character-wizard .wizard-attribute .wizard-skill-buy {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.2rem;
+}
+
+.character-wizard .wizard-attribute-mod {
+  font-size: 0.7rem;
+  opacity: 0.75;
+  margin-top: 0.15rem;
+}
+
+.character-wizard .wizard-requirements {
+  list-style: none;
+  margin: 0.3rem 0;
+  padding: 0;
+}
+
+.character-wizard .wizard-requirements .met { color: #1a7a1a; }
+.character-wizard .wizard-requirements .unmet { color: #a11; }
+.character-wizard .wizard-requirements .unverified { opacity: 0.6; font-style: italic; }
+
+.character-wizard .wizard-summary {
+  border-collapse: collapse;
+  margin-bottom: 0.5rem;
+}
+
+.character-wizard .wizard-summary td {
+  padding: 0.15rem 0.6rem 0.15rem 0;
+}
+
+.character-wizard .wizard-skill-buy {
+  white-space: nowrap;
+}
+
+/* Bulk +1/-1 för hela kategorin — knappar inline i kategorirubriken, inte en
+   egen rad. */
+.character-wizard h4 .wizard-bulk-skill-buy {
+  font-size: 0.7rem;
+  padding: 0.1rem 0.5rem;
+  width: auto;
+  margin-left: 0.5rem;
+  font-weight: normal;
+  text-transform: none;
+}
+
+.character-wizard .wizard-skill-buy button {
+  padding: 0.05rem 0.4rem;
+  font-size: 0.8rem;
+  width: auto;
+}
+
+.character-wizard .wizard-ability-row {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.character-wizard .wizard-ability-row label {
+  flex: 1;
+}
+
+.character-wizard .wizard-equipment-card .wizard-skill-buy {
+  display: flex;
+  justify-content: center;
+  gap: 0.25rem;
+  margin-top: 0.25rem;
+}
+
+/* Fritextpris-poster (t.ex. "20 sm/g") går inte att köpa i guiden — se
+   #equipmentResult i character-wizard.mjs. */
+.character-wizard .wizard-equipment-card.is-reference-only {
+  opacity: 0.7;
+}
+.character-wizard .wizard-quantity-buy {
+  align-items: center;
+}
+.character-wizard .wizard-quantity-input {
+  width: 3.5em;
+  text-align: right;
+}
+.character-wizard .wizard-quantity-unit {
+  font-size: 0.85em;
+  opacity: 0.8;
+}
+.character-wizard .wizard-reference-badge {
+  display: inline-block;
+  font-size: 0.75em;
+  padding: 0.15em 0.6em;
+  border: 1px dashed #a9855a;
+  border-radius: 999px;
+  color: inherit;
+}
+
+.dode.sheet.character .life-goal-field {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.character-wizard .wizard-nav {
+  display: flex;
+  justify-content: space-between;
+  flex: 0 0 auto;
+  margin-top: 1rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--color-border-light-tertiary);
+}
+
+/* ActiveEffects: utrustnings-växel + förmåge-lista + sheet-hints */
+.dode.sheet .hint {
+  opacity: 0.7;
+  font-style: italic;
+  font-size: 0.85rem;
+  margin: 0.25rem 0 0;
+}
+
+.dode.sheet.character .equip-toggle {
+  opacity: 0.45;
+}
+
+.dode.sheet.character .equip-toggle.is-equipped {
+  opacity: 1;
+  color: var(--color-text-hyperlink, #ff6400);
+}
+
+.dode.sheet.character .formaga-item-heading {
+  margin: 0.5rem 0 0.25rem;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+/* Antalsbricka i guidens grupprubriker — infördes när utrustningssteget växte
+   till 300+ kort och grupperna behövde visa sin storlek. */
+.character-wizard .wizard-group-count {
+  font-size: 0.75em;
+  font-weight: normal;
+  opacity: 0.65;
+  margin-left: 0.4em;
+}
+
+/* --- Handlararket (butiksdisk) ------------------------------- */
+.dode.handlare .shop-greeting {
+  font-style: italic;
+  opacity: 0.85;
+  margin: 0.4em 0 0.6em;
+}
+.dode.handlare .shop-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75em;
+  align-items: center;
+  padding: 0.35em 0.6em;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  border-radius: 4px;
+  margin-bottom: 0.6em;
+  font-size: 0.9em;
+}
+.dode.handlare .shop-warning { color: #8a2b2b; font-weight: 600; }
+.dode.handlare .shop-purse { margin-left: auto; }
+.dode.handlare .stock-list { list-style: none; margin: 0; padding: 0; }
+.dode.handlare .stock-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 2px 4px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+.dode.handlare .stock-img { width: 28px; height: 28px; object-fit: cover; border: none; border-radius: 3px; }
+.dode.handlare .stock-name { flex: 1; }
+.dode.handlare .stock-price { min-width: 7em; text-align: right; font-variant-numeric: tabular-nums; }
+.dode.handlare .stock-qty { width: 3.2em; text-align: center; }
+/* Referensrader (fritextpris) är inte köpbara — tonas ned så att disken visar
+   direkt vad som går att klicka på. */
+.dode.handlare .stock-row.is-reference { opacity: 0.72; }
+.dode.handlare .stock-note-tag { font-size: 0.8em; font-style: italic; opacity: 0.8; }
+.dode.handlare .shop-empty { font-style: italic; opacity: 0.75; }
+
+/* Börsraden på rollpersonsarket */
+.dode .currency-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  flex-wrap: wrap;
+  font-size: 0.9em;
+}
+.dode .currency-row input { width: 4em; }
+.dode .currency-label { font-weight: 600; }
+.dode .currency-total { opacity: 0.75; }
+
+/* Källhänvisning på item-ark — bok + sida, se fields-source.mjs */
+.dode .item-source {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  flex-wrap: wrap;
+  font-size: 0.85em;
+  opacity: 0.9;
+  padding: 0.25em 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+}
+.dode .item-source .source-label { font-style: italic; opacity: 0.75; }
+.dode .item-source input { width: 7em; }
+
+/* Guidens översiktssida + kravmärkning på yrkeskort */
+.character-wizard .wizard-start-title { margin: 0 0 0.4em; }
+/* 1.2em räckte inte — tvåsiffriga nummer ("10.") klipptes till "0.". */
+.character-wizard .wizard-flow { margin: 0.5em 0 0.9em 0; padding-left: 2.2em; line-height: 1.6; }
+.character-wizard .wizard-flow li { margin-bottom: 0.15em; }
+.character-wizard .wizard-start-note {
+  border-left: 3px solid rgba(140, 90, 40, 0.6);
+  padding: 0.5em 0.8em;
+  background: rgba(0, 0, 0, 0.06);
+  border-radius: 3px;
+}
+.character-wizard .wizard-start-note p { margin: 0 0 0.5em; }
+.character-wizard .wizard-start-note p:last-child { margin-bottom: 0; }
+
+.character-wizard .wizard-req { display: flex; flex-wrap: wrap; gap: 0.25em; justify-content: center; }
+.character-wizard .req-entry { font-size: 0.9em; white-space: nowrap; }
+.character-wizard .req-entry.is-met { color: #2f6b3a; }
+.character-wizard .req-entry.is-unmet { color: #8a2b2b; font-weight: 600; }
+/* Omött krav tonas ned men går fortfarande att välja — se mallens kommentar. */
+.character-wizard .wizard-card:has(.req-unmet) { opacity: 0.82; }
+
+.character-wizard .wizard-blocked {
+  border-left: 3px solid #8a2b2b;
+  background: rgba(138, 43, 43, 0.10);
+  padding: 0.6em 0.8em; border-radius: 3px; margin-bottom: 0.8em;
+}
+.character-wizard .wizard-blocked p { margin: 0 0 0.5em; }
+
+/* Sammanfattningstabell för grundegenskapsslag i chatten */
+.dode-roll-table { width: 100%; border-collapse: collapse; font-size: 0.9em; }
+.dode-roll-table th,
+.dode-roll-table td { padding: 1px 5px; text-align: center; border-bottom: 1px solid rgba(0,0,0,.1); }
+.dode-roll-table th:first-child,
+.dode-roll-table td:first-child { text-align: left; font-weight: 600; }
+
+/* Yrkestäckning på attributsteget — visar konsekvensen medan man väljer */
+.character-wizard .wizard-qualified {
+  border-left: 3px solid rgba(47, 107, 58, 0.7);
+  background: rgba(47, 107, 58, 0.08);
+  padding: 0.4em 0.7em;
+  border-radius: 3px;
+}
+
+/* Yrkesfärdighetsval (RP s.11 "välj 12 av N") */
+.character-wizard .wizard-skill-chips { display: flex; flex-wrap: wrap; gap: 0.3em; }
+.character-wizard .skill-chip {
+  border: 1px solid rgba(0,0,0,.3); border-radius: 3px;
+  padding: 0.15em 0.5em; font-size: 0.9em; background: rgba(0,0,0,.05);
+  width: auto; line-height: 1.5;
+}
+.character-wizard .skill-chip.is-picked {
+  background: rgba(47,107,58,.22); border-color: #2f6b3a; font-weight: 600;
+}
+.character-wizard .skill-chip .chip-attr { opacity: .55; font-size: .85em; text-transform: uppercase; }
+.character-wizard .wizard-slot { display: flex; align-items: baseline; gap: 0.6em; margin-bottom: 0.35em; }
+.character-wizard .wizard-slot .slot-label { flex: 0 0 40%; font-size: 0.9em; }
+.character-wizard .wizard-slot .slot-rows { display: flex; flex-wrap: wrap; gap: 0.25em; flex: 1; }
+.character-wizard .wizard-slot input { width: 10em; }
+.character-wizard .wizard-roll-result.is-complete { border-left: 3px solid #2f6b3a; padding-left: 0.5em; }
+
+/* Märke för färdighet utdelad av SL efter träning i spel */
+.dode .granted-mark { opacity: 0.55; font-size: 0.85em; margin-left: 0.2em; cursor: help; }
+
+/* ---- Erfarenhetspoäng i spel (REG s.45-46) ---- */
+.dode-roll-card .roll-card-ep { margin-top: 6px; text-align: center; }
+.dode-roll-card .roll-card-ep button { width: 100%; font-size: 0.85em; }
+.dode-roll-card .ep-awarded { display: block; text-align: center; font-size: 0.85em; opacity: 0.8; }
+.skill-ep { color: #8a6d1f; font-weight: 600; font-size: 0.85em; }
+.rest-toggle.is-unlocked { color: #2f6d3a; }
+
+.dode-training-body { padding: 8px; overflow-y: auto; }
+.training-locked { display: flex; gap: 10px; align-items: flex-start; padding: 10px;
+  border: 1px solid #a33; border-radius: 4px; background: rgba(170, 51, 51, 0.08); margin-bottom: 10px; }
+.training-locked p { margin: 4px 0 0; font-size: 0.85em; }
+.training-header { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+.training-section h3 { margin-bottom: 2px; }
+.training-section .section-hint { font-size: 0.8em; opacity: 0.75; margin: 0 0 6px; }
+.training-list { list-style: none; margin: 0; padding: 0; }
+.training-row { display: flex; align-items: center; gap: 8px; padding: 4px 2px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08); }
+.training-row.is-blocked { opacity: 0.55; }
+.training-row img { width: 28px; height: 28px; object-fit: cover; border: none; flex: 0 0 auto; }
+.training-label { flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; }
+.training-label .name { font-weight: 600; }
+.training-label .note { font-size: 0.75em; opacity: 0.7; }
+.training-step, .training-cost, .training-funding { flex: 0 0 auto; font-size: 0.85em; white-space: nowrap; }
+.training-cost { font-weight: 600; }
+.training-funding { display: flex; gap: 6px; color: #8a6d1f; }
+
+/* ---- Minibesvärjelser (härledda ur magiskolorna, MAG s.23) ---- */
+.minimagi .minimagi-source { font-size: 0.8em; opacity: 0.75; }
+.minimagi .section-hint { font-size: 0.8em; opacity: 0.75; margin: 0 0 4px; }
+.minimagi-row { gap: 6px; }
+.minimagi-img { width: 22px; height: 22px; object-fit: cover; border: none; flex: 0 0 auto; }
+.minimagi-school { font-size: 0.8em; opacity: 0.8; }
+.minimagi-gestures { font-size: 0.75em; opacity: 0.65; margin-left: auto; }
+
+/* ---- Träningsfönstrets lägesväxel ---- */
+.training-header { display: flex; justify-content: space-between; align-items: center;
+  gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.training-mode { display: flex; align-items: center; gap: 4px; }
+.training-mode button { font-size: 0.85em; opacity: 0.6; }
+.training-mode button.is-active { opacity: 1; font-weight: 600; }
+.training-mode .mode-summary { font-size: 0.8em; opacity: 0.75; margin-left: 4px; }
+.training-wallet { display: flex; gap: 12px; font-size: 0.85em; }
+.training-wallet .purse.is-short { color: #a33; }
+.training-attr { flex: 0 0 auto; font-size: 0.8em; opacity: 0.8; white-space: nowrap; }
+.training-label .note.warn { color: #a3701f; }
+.dode-roll-card .roll-card-ep { margin-top: 6px; text-align: center; font-size: 0.85em; color: #8a6d1f; }
+.skill-row .ep-tick-mark { opacity: 0.6; font-size: 0.75em; color: #2f6d3a; }
+
+/* ---- Hjältepoäng-spenderingsfönstret (HH s.20/46-48) ---- */
+.dode-hero-points-body { padding: 8px; overflow-y: auto; }
+.hero-points-pool { font-size: 1.1em; margin: 0 0 10px; }
+.hero-points-risk { margin-left: 12px; font-size: 0.75em; opacity: 0.75; color: #a3701f; }
+.hero-points-branch { border-bottom: 1px solid rgba(0, 0, 0, 0.08); padding: 6px 0 10px; margin-bottom: 6px; }
+.hero-points-branch:last-child { border-bottom: none; }
+.hero-points-branch h3 { margin-bottom: 2px; }
+.hero-points-branch .section-hint { font-size: 0.8em; opacity: 0.75; margin: 0 0 6px; }
+.hero-points-attributes { list-style: none; margin: 0 0 6px; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.85em; }
+
+/* ---- Stridskort (SLB s.31) ---- */
+.dode-attack-card { font-size: 0.9em; }
+.dode-attack-card .attack-header { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.dode-attack-card .attack-header img { width: 32px; height: 32px; border: none; object-fit: cover; }
+.dode-attack-card .attack-header .weapon { display: block; font-size: 0.85em; opacity: 0.8; }
+.dode-attack-card .attack-header .target-arrow { opacity: 0.6; font-size: 0.8em; margin: 0 2px; }
+.dode-attack-card .attack-header .target-name { color: #a33; }
+.dode-attack-card .cl-line { font-size: 0.85em; margin-bottom: 4px; }
+.dode-attack-card .cl-parts { opacity: 0.7; }
+.dode-attack-card .roll-line { display: flex; align-items: center; gap: 6px; padding: 2px 0 2px 6px;
+  border-left: 3px solid transparent; }
+.dode-attack-card .roll-line .label { flex: 0 0 60px; opacity: 0.8; }
+.dode-attack-card .roll-line .via { font-size: 0.8em; opacity: 0.6; }
+.dode-attack-card .roll-line.muted { opacity: 0.6; font-style: italic; font-size: 0.85em; }
+.dode-attack-card .roll-line.role-attack { border-left-color: #b5462f; }
+.dode-attack-card .roll-line.role-parry { border-left-color: #2f5fb5; }
+.dode-attack-card .d20 { font-weight: 700; min-width: 1.8em; text-align: center; }
+.dode-attack-card .outcome.perfekt, .dode-attack-card .d20.perfekt { color: #2f6d3a; }
+.dode-attack-card .outcome.fummel, .dode-attack-card .d20.fummel { color: #a33; }
+.dode-attack-card .ep-tick-line { font-size: 0.8em; color: #8a6d1f; margin: 0 0 2px 66px; }
+.dode-attack-card .damage-line { display: flex; gap: 8px; align-items: baseline; margin-top: 4px;
+  padding-top: 4px; border-top: 1px solid rgba(0,0,0,0.1); }
+.dode-attack-card .damage-line .location { font-weight: 600; }
+.dode-attack-card .damage-line .abs { opacity: 0.7; font-size: 0.85em; }
+.dode-attack-card .total-line { font-size: 0.85em; opacity: 0.85; }
+.dode-attack-card .effect-line { margin-top: 4px; padding: 4px 6px; border-radius: 3px;
+  background: rgba(170,51,51,0.12); font-size: 0.85em; }
+.dode-attack-card .effect-line.kritisk { background: rgba(170,51,51,0.28); font-weight: 600; }
+.dode-attack-card .clean-knockout { margin-top: 4px; padding: 5px 6px; border-radius: 3px;
+  background: rgba(60,60,120,0.18); font-size: 0.85em; }
+.dode-attack-card .wear-line { font-size: 0.85em; opacity: 0.85; margin-top: 3px; }
+.dode-attack-card .verdict-note { font-size: 0.8em; opacity: 0.7; font-style: italic; margin-top: 3px; }
+/* Kreaturstyp+mål-varning — icke-blockerande, bara en flagga. Amber/orange, skild från effect-line:s röda skadefärg för att INTE
+   läsas som "detta är skada som redan skett". */
+.dode-attack-card .target-warning { margin: 4px 0; padding: 4px 6px; border-radius: 3px;
+  background: rgba(184,134,11,0.18); border-left: 3px solid rgb(184,134,11);
+  font-size: 0.85em; }
+/* Väntande kort (SL-godkännande). */
+.dode-attack-card .pending-banner { display: flex; align-items: center; gap: 6px;
+  padding: 3px 6px; margin-bottom: 4px; border-radius: 3px; font-size: 0.82em;
+  background: rgba(200,150,40,0.18); }
+.dode-attack-card .pending-actions { display: flex; gap: 6px; margin-bottom: 6px; }
+.dode-attack-card .pending-actions button { font-size: 0.82em; padding: 2px 8px; }
+.dode-attack-card .pending-actions button[data-action="approveAttackRequest"] { color: #2f6d3a; }
+.dode-attack-card .pending-actions button[data-action="rejectAttackRequest"] { color: #a33; }
+.dode-attack-card .processed-note { font-size: 0.82em; opacity: 0.75; margin-bottom: 4px; font-style: italic; }
+
+/* ---- Tidsfönstret (§10) ---- */
+.dode-time-body { padding: 8px; }
+.dode-time-body .time-now { font-size: 0.9em; opacity: 0.85; margin-bottom: 8px; }
+.dode-time-body .time-kinds { display: flex; gap: 4px; }
+.dode-time-body .time-kinds button { flex: 1; opacity: 0.55; }
+.dode-time-body .time-kinds button.is-active { opacity: 1; font-weight: 600; }
+.dode-time-body .kind-hint { font-size: 0.78em; margin: 4px 0 8px; }
+.dode-time-body .time-steps { display: flex; flex-wrap: wrap; gap: 4px; }
+.dode-time-body .time-steps button { font-size: 0.85em; }
+.dode-time-body .time-custom { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 0.85em; }
+.dode-time-body .time-targets { margin-top: 10px; }
+.dode-time-body .time-targets ul { list-style: none; margin: 0; padding: 0; }
+.dode-time-body .time-targets li { display: flex; align-items: center; gap: 8px; font-size: 0.85em; padding: 2px 0; }
+.dode-time-body .time-targets label { flex: 1 1 auto; }
+.dode-time-body .streak { opacity: 0.75; white-space: nowrap; }
+.dode-time-body .kp { opacity: 0.75; white-space: nowrap; }
+
+/* ---- Rollpersonsväljare (flera ägda rollpersoner) ---- */
+.wizard-pick-list { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
+.wizard-pick-row { display: flex; align-items: center; gap: 8px; padding: 4px 6px;
+  border-radius: 4px; cursor: pointer; }
+.wizard-pick-row:hover { background: rgba(0, 0, 0, 0.06); }
+.wizard-pick-row img { width: 32px; height: 32px; object-fit: cover; border: none; border-radius: 3px; }
+.wizard-pick-row i.fa-plus { width: 32px; text-align: center; opacity: 0.7; }
+
+/* ---- Ras-/yrkesitemens strukturerade förmågelista (read-only, redigeras via _source/*.json) ---- */
+.item-ability-list dt { font-weight: bold; margin-top: 0.5em; }
+.item-ability-list dd { margin: 0 0 0.4em 0; opacity: 0.9; }
+
+/* ---- GM-effektfönstret ---- */
+.dode-gm-effects-body { padding: 8px; overflow-y: auto; }
+.dode-gm-effects-body .hint { opacity: 0.7; font-style: italic; font-size: 0.82rem; margin: 0 0 8px; }
+.dode-gm-effects-body .effect-scope { margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+.dode-gm-effects-body .effect-scope h3 { margin: 0 0 6px; font-size: 1rem; }
+.dode-gm-effects-body .effect-scope h4 { margin: 10px 0 4px; font-size: 0.9rem; opacity: 0.85; }
+.dode-gm-effects-body .actor-picker { display: flex; align-items: center; gap: 6px; font-size: 0.85em; margin-bottom: 8px; }
+.dode-gm-effects-body .actor-picker select { flex: 1 1 auto; }
+
+.dode-gm-effects-body .effect-list { list-style: none; margin: 0 0 6px; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.dode-gm-effects-body .effect-list li {
+  display: flex; align-items: center; gap: 8px; font-size: 0.82em;
+  padding: 3px 6px; border-radius: 3px; background: rgba(0, 0, 0, 0.08);
+}
+.dode-gm-effects-body .effect-list li.is-expired { opacity: 0.5; text-decoration: line-through; }
+.dode-gm-effects-body .effect-list .label { flex: 1 1 auto; font-weight: 600; }
+.dode-gm-effects-body .effect-list .kind,
+.dode-gm-effects-body .effect-list .duration { opacity: 0.75; white-space: nowrap; }
+.dode-gm-effects-body .effect-list .value { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dode-gm-effects-body .effect-list button { padding: 1px 5px; opacity: 0.7; }
+.dode-gm-effects-body .effect-list button:hover { opacity: 1; }
+
+.dode-gm-effects-body .effect-form {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px;
+  padding: 6px; margin-top: 4px; border-radius: 4px; background: rgba(0, 0, 0, 0.06);
+}
+.dode-gm-effects-body .effect-form input,
+.dode-gm-effects-body .effect-form select { font-size: 0.82em; }
+.dode-gm-effects-body .effect-form input[name="label"],
+.dode-gm-effects-body .effect-form input[name="note"] { flex: 1 1 140px; min-width: 100px; }
+.dode-gm-effects-body .effect-form input[type="number"] { width: 64px; }
+.dode-gm-effects-body .effect-form .hidden { display: none; }
+.dode-gm-effects-body .effect-form button { font-size: 0.82em; white-space: nowrap; }
+.dode-gm-effects-body .effect-form .apply-to-targets { flex-basis: 100%; display: flex; align-items: center; gap: 4px; font-size: 0.82em; opacity: 0.85; }
+
+.dode-gm-effects-body .bonus-actions {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  padding: 6px; margin-bottom: 8px; border-radius: 4px; background: rgba(0, 0, 0, 0.06); font-size: 0.85em;
+}
+.dode-gm-effects-body .bonus-actions-count { white-space: nowrap; }
+.dode-gm-effects-body .bonus-actions label.mod-check { display: flex; align-items: center; gap: 4px; opacity: 0.85; }
+.dode-gm-effects-body .bonus-actions button { font-size: 0.85em; white-space: nowrap; }
+
+/* ---- Anfallsdialogen (detaljerad strid, SLB s.16-18) ---- */
+.dode-attack-dialog-body { padding: 8px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+.dode-attack-dialog-body .hidden { display: none; }
+.dode-attack-dialog-body .attack-target { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.dode-attack-dialog-body .attack-target img { width: 36px; height: 36px; object-fit: cover; border-radius: 4px; border: none; }
+.dode-attack-dialog-body .target-label { font-size: 0.75em; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.6; flex-basis: 100%; }
+.dode-attack-dialog-body .target-name { font-weight: 600; }
+.dode-attack-dialog-body .target-list { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.dode-attack-dialog-body .target-list li { display: flex; align-items: center; gap: 4px; }
+.dode-attack-dialog-body .attack-target.multi .target-list img { width: 24px; height: 24px; }
+.dode-attack-dialog-body .hint { opacity: 0.75; font-style: italic; font-size: 0.85em; margin: 0; }
+.dode-attack-dialog-body .field { display: flex; flex-direction: column; gap: 2px; font-size: 0.85em; }
+.dode-attack-dialog-body fieldset { border: 1px solid rgba(0, 0, 0, 0.15); border-radius: 4px; padding: 6px 8px; margin: 0; }
+.dode-attack-dialog-body fieldset legend { font-size: 0.8em; opacity: 0.8; padding: 0 4px; }
+.dode-attack-dialog-body .intent-fieldset { display: flex; gap: 12px; }
+.dode-attack-dialog-body .mods-fieldset { display: flex; flex-direction: column; gap: 3px; }
+.dode-attack-dialog-body .mod-check { display: flex; align-items: center; gap: 6px; font-size: 0.85em; }
+.dode-attack-dialog-body .fv-preview { font-weight: 600; font-size: 1.05em; margin: 0; text-align: center; }
+.dode-attack-dialog-body .parry-fields { display: flex; flex-direction: column; gap: 6px; padding-left: 20px; }
+.dode-attack-dialog-body .attack-unprepared { border-top: 1px solid rgba(0, 0, 0, 0.15); padding-top: 6px; }
+.dode-attack-dialog-body .parry-section.hidden { display: none; }
+.dode-attack-dialog-body .submit-attack { align-self: center; padding: 6px 18px; font-weight: 600; }
+
+/* ---- Kast-dialogen — delar Anfallsdialogens grundstilar
+   (mål-lista,.field,.hint) via samma klassnamn på ny rot. ---- */
+.dode-spell-dialog-body { padding: 8px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+.dode-spell-dialog-body .hint,
+.dode-attack-dialog-body .hint { opacity: 0.75; font-style: italic; font-size: 0.85em; margin: 0; }
+.dode-spell-dialog-body .field,
+.dode-attack-dialog-body .field { display: flex; flex-direction: column; gap: 2px; font-size: 0.85em; }
+.dode-spell-dialog-body .spell-target { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.dode-spell-dialog-body .target-label,
+.dode-attack-dialog-body .target-label { font-size: 0.75em; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.6; flex-basis: 100%; }
+.dode-spell-dialog-body .target-name,
+.dode-attack-dialog-body .target-name { font-weight: 600; }
+.dode-spell-dialog-body .target-list,
+.dode-attack-dialog-body .target-list { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.dode-spell-dialog-body .target-list li,
+.dode-attack-dialog-body .target-list li { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+/* Kreaturstyp+mål-varning — samma amber/orange som chattkortens.target-warning,
+   men inline i mål-listan (flex-basis:100% = egen rad). */
+.dode-spell-dialog-body .target-warning-inline,
+.dode-attack-dialog-body .target-warning-inline { flex-basis: 100%; font-size: 0.8em;
+  color: rgb(184,134,11); }
+.dode-spell-dialog-body .target-list img { width: 36px; height: 36px; object-fit: cover; border-radius: 4px; border: none; }
+.dode-spell-dialog-body .spell-target.multi .target-list img { width: 24px; height: 24px; }
+.dode-spell-dialog-body .spell-description { font-size: 0.85em; opacity: 0.85; }
+.dode-spell-dialog-body .cl-preview { font-weight: 600; font-size: 1.05em; margin: 0; text-align: center; }
+.dode-spell-dialog-body .psy-hint { text-align: center; }
+.dode-spell-dialog-body .submit-cast { align-self: center; padding: 6px 18px; font-weight: 600; }
+
+/* ---- Combat Tracker-tillägget (ABS + snabbanfall per rad) ---- */
+.dode-abs {
+  display: flex; align-items: center; gap: 3px; font-size: 0.8em; opacity: 0.85;
+  white-space: nowrap; margin: 0 4px;
+}
+.dode-quick-attack { color: var(--color-text-light-highlight, inherit); }
+
+/* ---- Actor-katalogens "Skapa ny rollperson"-genväg (dode.mjs) ---- */
+.dode-create-new-character {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---- Scennavigeringens våningslista ----
+   Foundry visar högst tre våningar åt gången. Här får listan plats för alla,
+   men lämnar utrymme åt spelarlistan och snabbraden. Ryms den inte går den
+   att rulla som vanligt. */
+#scene-navigation .scene-levels {
+  height: min(var(--max-levels, 3) * (var(--control-size) + 0.5rem), max(100vh - 20rem, 3 * (var(--control-size) + 0.5rem)));
+}

@@ -1,0 +1,38 @@
+{
+  "name": "Skenpest",
+  "type": "besvarjelse",
+  "system": {
+    "school": "haxkonster",
+    "sValue": 5,
+    "kvick": false,
+    "duration": "S/4 dygn",
+    "range": "Sx2 rutor",
+    "description": "<p>Offret får alla yttre symptom på pest; hälsan påverkas ej; INT-slag för att inse</p>",
+    "ritual": false,
+    "source": {
+      "book": "formelboken",
+      "page": "32-37"
+    }
+  },
+  "_id": "gpG8foE5C5jwxatz",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/magiskolor/haxkonster.webp",
+  "effects": [],
+  "folder": "h3DXV1Kz6bJ5dUGn",
+  "sort": 0,
+  "ownership": {
+    "default": 2
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1785227484388,
+    "modifiedTime": 1785227484388,
+    "lastModifiedBy": "WZKk8GW5BTYns1K8",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!gpG8foE5C5jwxatz"
+}

@@ -1,0 +1,42 @@
+{
+  "name": "Kalla handen",
+  "type": "besvarjelse",
+  "system": {
+    "school": "elementarmagi",
+    "sValue": 4,
+    "kvick": true,
+    "duration": "Omedelbar",
+    "range": "S/2 rutor",
+    "description": "<p>Köldstråle; svårt FYS-slag eller frysningsanfall (förlorar SR); klarat slag: −4 CL i 1T6 SR</p>",
+    "ritual": false,
+    "source": {
+      "book": "formelboken",
+      "page": "18-26"
+    },
+    "resistedBy": "attribute-save",
+    "saveAttribute": "fys",
+    "saveDifficulty": "svart",
+    "battleRelevant": true
+  },
+  "_id": "r0J8oa0Oe0NE2zyd",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/magiskolor/elementarmagi.webp",
+  "effects": [],
+  "folder": "GYHnhvls5MdcpM7L",
+  "sort": 0,
+  "ownership": {
+    "default": 2
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1785227484388,
+    "modifiedTime": 1785227484388,
+    "lastModifiedBy": "WZKk8GW5BTYns1K8",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!r0J8oa0Oe0NE2zyd"
+}

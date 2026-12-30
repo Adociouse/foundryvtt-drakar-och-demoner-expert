@@ -1,0 +1,40 @@
+{
+  "name": "Gastskrik",
+  "type": "besvarjelse",
+  "system": {
+    "school": "rostmagi",
+    "sValue": 15,
+    "kvick": true,
+    "duration": "Omedelbar",
+    "range": "Sx2 rutor",
+    "description": "<p>Magikern kan skrämmas med ett vidrigt skrik. Alla inom räckvidden måste slå på skräcktabellen. ⚠ Om TYSTNAD har lagts över området måste GASTSKRIKET övervinna TYSTNADens effektgrad på motståndstabellen för att verka.</p>",
+    "ritual": false,
+    "source": {
+      "book": "formelboken",
+      "page": "53-56"
+    },
+    "targetMode": "area",
+    "battleRelevant": true
+  },
+  "_id": "9NpS2kSdham0vNUV",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/magiskolor/rostmagi.webp",
+  "effects": [],
+  "folder": "jjtnfKTBdaPM42Nl",
+  "sort": 0,
+  "ownership": {
+    "default": 2
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1785227484388,
+    "modifiedTime": 1785227484388,
+    "lastModifiedBy": "WZKk8GW5BTYns1K8",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!9NpS2kSdham0vNUV"
+}

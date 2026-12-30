@@ -1,0 +1,38 @@
+{
+  "name": "Spökröst",
+  "type": "besvarjelse",
+  "system": {
+    "school": "illusionism",
+    "sValue": 3,
+    "kvick": true,
+    "duration": "Sx1 SR",
+    "range": "Sx2 rutor",
+    "description": "<p>Förändrar rösten till oigenkännlighet; kan låta rösten ljuda från valfri punkt</p>",
+    "ritual": false,
+    "source": {
+      "book": "formelboken",
+      "page": "35-40"
+    }
+  },
+  "_id": "ksjXoJvduCi7OFWa",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/magiskolor/illusionism.webp",
+  "effects": [],
+  "folder": "U06x1PcA5ANHV5qk",
+  "sort": 0,
+  "ownership": {
+    "default": 2
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1785227484388,
+    "modifiedTime": 1785227484388,
+    "lastModifiedBy": "WZKk8GW5BTYns1K8",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!ksjXoJvduCi7OFWa"
+}

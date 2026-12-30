@@ -1,0 +1,40 @@
+{
+  "name": "Språng",
+  "type": "besvarjelse",
+  "system": {
+    "school": "mentalism",
+    "sValue": 1,
+    "kvick": true,
+    "duration": "S/4 SR",
+    "range": "Beröring",
+    "description": "<p>Den förhäxade kan ta ett jättesprång utan ansats. Han kan hoppa upp till fyra meter vågrätt och två meter lodrätt per effektgrad. ⚠ När han landar måste han klara ett SMI-kast för att inte förlora balansen.</p>",
+    "ritual": false,
+    "source": {
+      "book": "formelboken",
+      "page": "39-46"
+    },
+    "targetMode": "self",
+    "battleRelevant": true
+  },
+  "_id": "nr85Meu0JtDfihLX",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/magiskolor/mentalism.webp",
+  "effects": [],
+  "folder": "jAaX0JH0rKlJYw9n",
+  "sort": 0,
+  "ownership": {
+    "default": 2
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1785227484388,
+    "modifiedTime": 1785227484388,
+    "lastModifiedBy": "WZKk8GW5BTYns1K8",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!nr85Meu0JtDfihLX"
+}

@@ -1,0 +1,46 @@
+{
+  "name": "Livsuttömning",
+  "type": "besvarjelse",
+  "system": {
+    "school": "nekromanti",
+    "sValue": 18,
+    "kvick": false,
+    "duration": "Omedelbar",
+    "range": "Beröring",
+    "description": "<p>Om en intelligent varelse blir förhäxad kan magikern suga livsenergi ur den. Offrets PSY minskas med två poäng per effektgrad. Dessa poäng överförs till magikern. ⚠ Offrets PSY kan inte reduceras lägre än 0 då det dör. Om offret överlever återvinner det de förlorade PSY-poängen på sedvanligt sätt. Magikern förlorar de erövrade PSY-poängen i en takt av ett per timme, om han inte har förbrukat dem innan dess. Bland ondskefulla nekromantiker används denna besvärjelse för att suga ut psykisk energi, som nekromantikern sedan genast använder för att kasta andra besvärjelser.</p>",
+    "ritual": false,
+    "source": {
+      "book": "magi",
+      "page": "22-25"
+    },
+    "instantEffect": {
+      "kind": "damage",
+      "formula": "@E*2",
+      "resource": "psy"
+    },
+    "damageType": "mental",
+    "targetMode": "single",
+    "battleRelevant": true
+  },
+  "_id": "B5InxKtFIauQwD3a",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/magiskolor/nekromanti.webp",
+  "effects": [],
+  "folder": "kOmGN3hJL3XgcSMV",
+  "sort": 0,
+  "ownership": {
+    "default": 2
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1785233027259,
+    "modifiedTime": 1785233027259,
+    "lastModifiedBy": "WZKk8GW5BTYns1K8",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!B5InxKtFIauQwD3a"
+}

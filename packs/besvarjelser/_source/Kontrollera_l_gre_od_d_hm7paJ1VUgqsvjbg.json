@@ -1,0 +1,40 @@
+{
+  "name": "Kontrollera lägre odöd",
+  "type": "besvarjelse",
+  "system": {
+    "school": "nekromanti",
+    "sValue": 8,
+    "kvick": false,
+    "duration": "Konc.",
+    "range": "Sx2 rutor",
+    "description": "<p>Besvärjelsen gör det möjligt att ta kontroll över en av följande odöda: baneman, dödmanshand, gasthäst, skelett, zombie och likätare (för detaljer, se de båda Monsterböckerna). ⚠ För varje extra effektgrad kan man ta kontroll över ytterligare en odöd. Besvärjelsen varar så länge som trollkarlen koncentrerar sig på den. Det är även möjligt för en trollkarl att försöka bryta kontrollen för en annan trollkarl som kontrollerar odöda — i ett sådant fall måste trollkarlens PSY först övervinna den kontrollerande magikerns PSY. Med hjälp av besvärjelsen kan man kommendera den odöde till gravens vila: magikern ska först ta kontroll, därefter ska han förhäxa den odöde igen med samma besvärjelse, som då deaktiveras fullständigt och för all framtid. ⚠ Besvärjelsen har ingen effekt på odöda varelser eller på varelser som saknar INT. Även en spelarrollperson måste slå moralslag.</p>",
+    "ritual": false,
+    "source": {
+      "book": "magi",
+      "page": "22-25"
+    },
+    "targetMode": "single",
+    "battleRelevant": true
+  },
+  "_id": "hm7paJ1VUgqsvjbg",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/magiskolor/nekromanti.webp",
+  "effects": [],
+  "folder": "kOmGN3hJL3XgcSMV",
+  "sort": 0,
+  "ownership": {
+    "default": 2
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1785233027259,
+    "modifiedTime": 1785233027259,
+    "lastModifiedBy": "WZKk8GW5BTYns1K8",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!hm7paJ1VUgqsvjbg"
+}

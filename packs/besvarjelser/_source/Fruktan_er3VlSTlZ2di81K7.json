@@ -1,0 +1,40 @@
+{
+  "name": "Fruktan",
+  "type": "besvarjelse",
+  "system": {
+    "school": "rostmagi",
+    "sValue": 13,
+    "kvick": true,
+    "duration": "1T4 SR",
+    "range": "S/2 rutor",
+    "description": "<p>Denna besvärjelse drabbar alla varelser med hörsel inom räckvidden, dock inte odöda. De som blir förhäxade måste fly bort från magikern under varaktigheten. Kan en varelse inte fly kryper den samman av skräck och kan inte göra någonting aktivt. ⚠ När besvärjelsen har upphört att verka återhämtar sig alla förhäxade omedelbart.</p>",
+    "ritual": false,
+    "source": {
+      "book": "formelboken",
+      "page": "53-56"
+    },
+    "targetMode": "area",
+    "battleRelevant": true
+  },
+  "_id": "er3VlSTlZ2di81K7",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/magiskolor/rostmagi.webp",
+  "effects": [],
+  "folder": "jjtnfKTBdaPM42Nl",
+  "sort": 0,
+  "ownership": {
+    "default": 2
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1785227484388,
+    "modifiedTime": 1785227484388,
+    "lastModifiedBy": "WZKk8GW5BTYns1K8",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!er3VlSTlZ2di81K7"
+}

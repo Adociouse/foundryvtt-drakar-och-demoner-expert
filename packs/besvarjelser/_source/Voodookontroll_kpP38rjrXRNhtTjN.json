@@ -1,0 +1,40 @@
+{
+  "name": "Voodookontroll",
+  "type": "besvarjelse",
+  "system": {
+    "school": "spiritism",
+    "sValue": 25,
+    "kvick": false,
+    "duration": "S/4 dygn",
+    "range": "Special",
+    "description": "<p>Till denna besvärjelse behöver magikern en vaxdocka som föreställer offret. Vid dockan fästs något som tillhör offret, precis som vid en vanlig voodooritual. Om VOODOOKONTROLLen lyckas står offret under magikerns fullständiga kontroll. Denna kontroll eliminerar inte offrets tankeförmåga, utan dess fria vilja. Magikern kan istället styra offret genom telepati och få denne att göra allt han normalt kan klara av, inklusive att kasta besvärjelser. ⚠ Magikern kan emellertid inte förmå den kontrollerade att begå självmord eller att utföra handlingar som är uppenbart skadliga för den kontrollerade. Räckvidden är tio meter för E1, 100 meter för E2, 1000 meter för E3, osv. Om offret kommer utanför räckvidden stannar det och blir helt passivt tills magikern kommer inom räckvidden igen. Kontrollen bryts omedelbart om voodoodockan förstörs.</p>",
+    "ritual": true,
+    "source": {
+      "book": "formelboken",
+      "page": "55-59"
+    },
+    "targetMode": "single",
+    "battleRelevant": true
+  },
+  "_id": "kpP38rjrXRNhtTjN",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/magiskolor/spiritism.webp",
+  "effects": [],
+  "folder": "1zkCUjd5C8SmqAcs",
+  "sort": 0,
+  "ownership": {
+    "default": 2
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1785227484388,
+    "modifiedTime": 1785227484388,
+    "lastModifiedBy": "WZKk8GW5BTYns1K8",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!kpP38rjrXRNhtTjN"
+}

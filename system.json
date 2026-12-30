@@ -1,0 +1,251 @@
+{
+  "id": "drakar-och-demoner-expert",
+  "title": "Drakar och Demoner Expert",
+  "description": "Drakar och Demoner Expert (1991) — det svenska rollspelet. Implementerar FV-systemet (1T20 ≤ FV), sju grundegenskaper, sju raser, magi och strid.",
+  "version": "0.1.0",
+  "authors": [
+    {
+      "name": "Johan Hagström",
+      "url": "https://github.com/Adociouse"
+    }
+  ],
+  "esmodules": [
+    "scripts/dode.mjs"
+  ],
+  "styles": [
+    "styles/dode.css"
+  ],
+  "languages": [
+    {
+      "lang": "sv",
+      "name": "Svenska",
+      "path": "lang/sv.json"
+    },
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "documentTypes": {
+    "Actor": {
+      "character": {},
+      "npc": {},
+      "handlare": {}
+    },
+    "Item": {
+      "fardighet": {},
+      "ras": {},
+      "yrke": {},
+      "vapen": {},
+      "rustning": {},
+      "utrustning": {},
+      "besvarjelse": {},
+      "minibesvarjelse": {},
+      "formaga": {}
+    }
+  },
+  "packs": [
+    {
+      "name": "raser",
+      "label": "Raser",
+      "path": "packs/raser",
+      "type": "Item",
+      "system": "drakar-och-demoner-expert",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "yrken",
+      "label": "Yrken",
+      "path": "packs/yrken",
+      "type": "Item",
+      "system": "drakar-och-demoner-expert",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "vapen-utrustning",
+      "label": "Vapen & Utrustning",
+      "path": "packs/vapen-utrustning",
+      "type": "Item",
+      "system": "drakar-och-demoner-expert",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "besvarjelser",
+      "label": "Besvärjelser",
+      "path": "packs/besvarjelser",
+      "type": "Item",
+      "system": "drakar-och-demoner-expert",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "magiska-foremal",
+      "label": "Magiska föremål (SL)",
+      "path": "packs/magiska-foremal",
+      "type": "Item",
+      "system": "drakar-och-demoner-expert",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "monster",
+      "label": "Monster & Varelser (SL)",
+      "path": "packs/monster",
+      "type": "Actor",
+      "system": "drakar-och-demoner-expert",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "dimon",
+      "label": "Dimön — introduktionsäventyr (SL)",
+      "path": "packs/dimon",
+      "type": "Adventure",
+      "system": "drakar-och-demoner-expert",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "handlare",
+      "label": "Handlare & butiker (SL)",
+      "path": "packs/handlare",
+      "type": "Actor",
+      "system": "drakar-och-demoner-expert",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "regler",
+      "label": "Regler & referens",
+      "path": "packs/regler",
+      "type": "JournalEntry",
+      "system": "drakar-och-demoner-expert",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "journaler",
+      "label": "Magiskolreferenser",
+      "path": "packs/journaler",
+      "type": "JournalEntry",
+      "system": "drakar-och-demoner-expert",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "tabeller",
+      "label": "Tabeller (slagbara)",
+      "path": "packs/tabeller",
+      "type": "RollTable",
+      "system": "drakar-och-demoner-expert",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "sl-regler",
+      "label": "Regler & tabeller (SL)",
+      "path": "packs/sl-regler",
+      "type": "JournalEntry",
+      "system": "drakar-och-demoner-expert",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "scener",
+      "label": "Platser (SL)",
+      "path": "packs/scener",
+      "type": "Adventure",
+      "system": "drakar-och-demoner-expert",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    }
+  ],
+  "socket": false,
+  "background": "systems/drakar-och-demoner-expert/assets/backgrounds/Ereb_Altor.webp",
+  "primaryTokenAttribute": "hp",
+  "secondaryTokenAttribute": "resources.psy",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14"
+  },
+  "url": "https://github.com/Adociouse/foundryvtt-drakar-och-demoner-expert",
+  "manifest": "https://github.com/Adociouse/foundryvtt-drakar-och-demoner-expert/releases/latest/download/system.json",
+  "download": "https://github.com/Adociouse/foundryvtt-drakar-och-demoner-expert/releases/latest/download/drakar-och-demoner-expert.zip",
+  "bugs": "https://github.com/Adociouse/foundryvtt-drakar-och-demoner-expert/issues",
+  "license": "MIT",
+  "readme": "https://github.com/Adociouse/foundryvtt-drakar-och-demoner-expert/blob/master/README.md",
+  "changelog": "https://github.com/Adociouse/foundryvtt-drakar-och-demoner-expert/blob/master/CHANGELOG.md",
+  "packFolders": [
+    {
+      "name": "Rollpersoner",
+      "sorting": "m",
+      "color": "#6b4a2f",
+      "packs": [
+        "raser",
+        "yrken"
+      ]
+    },
+    {
+      "name": "Utrustning & magi",
+      "sorting": "m",
+      "color": "#7a5c3a",
+      "packs": [
+        "vapen-utrustning",
+        "besvarjelser",
+        "journaler"
+      ]
+    },
+    {
+      "name": "Regler & tabeller",
+      "sorting": "m",
+      "color": "#4a5c6b",
+      "packs": [
+        "regler",
+        "tabeller"
+      ]
+    },
+    {
+      "name": "Spelledare",
+      "sorting": "m",
+      "color": "#5c2f2f",
+      "packs": [
+        "magiska-foremal",
+        "monster",
+        "handlare",
+        "dimon",
+        "sl-regler",
+        "scener"
+      ]
+    }
+  ]
+}

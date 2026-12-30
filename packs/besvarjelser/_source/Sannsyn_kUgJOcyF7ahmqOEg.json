@@ -1,0 +1,40 @@
+{
+  "name": "Sannsyn",
+  "type": "besvarjelse",
+  "system": {
+    "school": "mentalism",
+    "sValue": 11,
+    "kvick": false,
+    "duration": "S/4 minuter",
+    "range": "Sx10 rutor",
+    "description": "<p>Den förhäxade genomskådar alla illusioner och avbilder som rör synen.</p>",
+    "ritual": false,
+    "source": {
+      "book": "formelboken",
+      "page": "39-46"
+    },
+    "targetMode": "self",
+    "battleRelevant": true
+  },
+  "_id": "kUgJOcyF7ahmqOEg",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/magiskolor/mentalism.webp",
+  "effects": [],
+  "folder": "jAaX0JH0rKlJYw9n",
+  "sort": 0,
+  "ownership": {
+    "default": 2
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1785227484388,
+    "modifiedTime": 1785227484388,
+    "lastModifiedBy": "WZKk8GW5BTYns1K8",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!kUgJOcyF7ahmqOEg"
+}

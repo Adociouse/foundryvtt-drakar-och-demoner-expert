@@ -1,0 +1,38 @@
+{
+  "name": "Fjärrskrift",
+  "type": "besvarjelse",
+  "system": {
+    "school": "symbolism",
+    "sValue": 8,
+    "kvick": true,
+    "duration": "Konc (1 PSY/E/SR)",
+    "range": "Sx1 km",
+    "description": "<p>Detta är en vanlig besvärjelse. Med dess hjälp kan symbolisten teckna ned ett budskap på en plats och låta det samtidigt uppenbaras på en annan plats inom räckvidden. Symbolisten måste teckna budskapet på ett sådant sätt att det är läsbart, till exempel genom att skriva på pergament eller rita i sand. Samtidigt med detta kastar han besvärjelsen och skrivtecknen som utgör budskapet uppenbaras i luften, formade av ljus, samtidigt som de nedtecknas av symbolisten. Varje SR som besvärjelsen används kostar den en PSY per effektgrad. Han kan nedteckna fem bokstäver eller ett ideogram (en enkel teckning eller ett kinesiskt skrivtecken/hieroglyf) per SR. ⚠ När besvärjelsen upphör försvinner ljustecknen men den normala skriften hos symbolisten består. Man kan inte överföra symboler på detta sätt.</p>",
+    "ritual": false,
+    "source": {
+      "book": "formelboken",
+      "page": "61-65"
+    }
+  },
+  "_id": "7BEGMiA2oUbySApG",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/magiskolor/symbolism.webp",
+  "effects": [],
+  "folder": "pSpWWYPUCR1Q3Fdg",
+  "sort": 0,
+  "ownership": {
+    "default": 2
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1785227484388,
+    "modifiedTime": 1785227484388,
+    "lastModifiedBy": "WZKk8GW5BTYns1K8",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!7BEGMiA2oUbySApG"
+}

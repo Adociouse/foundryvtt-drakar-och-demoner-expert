@@ -1,0 +1,38 @@
+{
+  "name": "Karta",
+  "type": "besvarjelse",
+  "system": {
+    "school": "mentalism",
+    "sValue": 4,
+    "kvick": false,
+    "duration": "Omedelbar",
+    "range": "Sx10 rutor",
+    "description": "<p>Magikern kan sträcka ut sina sinnen och omedelbart få en bild av hur omgivningen inom räckvidden ser ut. Om magikern lägger en E3 kan han också uppfatta alla föremål och varelser som har STO 1 eller mer. Han kan inte identifiera exakt vad eller vem/vilka det är, men han ser var de befinner sig och ungefär hur stora de är.</p>",
+    "ritual": false,
+    "source": {
+      "book": "formelboken",
+      "page": "39-46"
+    }
+  },
+  "_id": "2KALnLwiRpZN8UT9",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/magiskolor/mentalism.webp",
+  "effects": [],
+  "folder": "jAaX0JH0rKlJYw9n",
+  "sort": 0,
+  "ownership": {
+    "default": 2
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1785227484388,
+    "modifiedTime": 1785227484388,
+    "lastModifiedBy": "WZKk8GW5BTYns1K8",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!2KALnLwiRpZN8UT9"
+}

@@ -1,0 +1,366 @@
+{
+  "name": "Vätte",
+  "type": "npc",
+  "system": {
+    "attributes": {
+      "sty": {
+        "value": 7
+      },
+      "sto": {
+        "value": 6
+      },
+      "fys": {
+        "value": 11
+      },
+      "smi": {
+        "value": 13
+      },
+      "int": {
+        "value": 11
+      },
+      "psy": {
+        "value": 11
+      },
+      "kar": {
+        "value": 7
+      }
+    },
+    "abs": 0,
+    "damageBonus": "",
+    "movement": "L10",
+    "moral": null,
+    "count": "Varierar",
+    "habitat": "8",
+    "rarity": "Sällsynt",
+    "attacks": [
+      {
+        "name": "2 Nävar",
+        "fv": 4,
+        "damage": "1d3",
+        "note": "generiskt obeväpnat fallback"
+      },
+      {
+        "name": "Spark",
+        "fv": 4,
+        "damage": "1d6",
+        "note": "generiskt obeväpnat fallback"
+      }
+    ],
+    "special": "<p>Lever i starkt sammanhållna klaner i stora underjordiska gruvkomplex, nästan lika teknologiskt avancerade som dvärgarna. Arbetsamma, flitiga och lojala mot den egna stammen, men giriga och fruktansvärt misstänksamma mot inkräktare. Ljuskänsliga ögon — ser lika bra i mörker som en människa på dagen, men i starkt solsken måste en vätte slå INTx3 eller lägre för att inte fly i panik.</p><h3>⚠ Svartfolk-supplementets beskrivning (SF s.72)</h3><p><strong>Vättarna är näst efter orcherna och svartalferna den mest mångtaliga av svartfolksraserna.</strong> De lever i underjorden där de arbetar i gruvor och bearbetar den metall de gräver fram. Vättarnas smidesverk är inte berömda för någon överdriven skönhet men de är <strong>praktiska och välfungerande</strong>.</p><p>Vättar ligger ofta i fejd med grottalver och dvärgar eftersom deras intressen ofta kolliderar. ⚠ <strong>De ligger dock ständigt i krig mot de hatade illvättarna (varak-ki)</strong>, och det har hänt att både vättar, grottalver och dvärgar allierat sig med varandra för att slå ut kolonier av illvättar.</p><p><strong>Utseende:</strong> små människoliknande varelser, omkring <strong>120 cm</strong> långa, med en grå-grön färgad hud med ett fläckigt mönster som ger dem en ypperlig förmåga att gömma sig i naturen. Ögonen smala, sneda och gulfärgade; huvudet klotrunt och något för stort i förhållande till resten av kroppen. Spetsiga öron och lite hårväxt på huvudet.</p><p><strong>Uppträdande:</strong> flitiga varelser med stor uthållighet och <strong>girighet efter guld</strong>, något de har gemensamt med dvärgarna. Målmedvetna och lojala mot den egna stammen men <strong>fruktansvärt misstänksamma</strong>, och deras rädsla för att främlingar ska stjäla deras rikedomar är stor — deras samhällen har därför många vaktposter överallt.</p><p>⚠ <strong>Mycket god mörkersyn men kan INTE se något i totalt beckmörker.</strong></p><p>⚠ <strong>I solljus måste en varak slå lika med eller under sin INT×3 med 1T100 för att inte fly i panik till närmaste skuggiga plats.</strong></p><p>⚠ <strong>Ett litet fåtal (1–3 %) av alla vättar har förmågan att lära sig magi.</strong></p>",
+    "hp": {
+      "value": null,
+      "max": 0
+    },
+    "skills": "",
+    "biography": "",
+    "source": {
+      "book": "mbx2",
+      "page": "54"
+    }
+  },
+  "_id": "9dHdvBVslceNUcrW",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/monster/vatte.webp",
+  "prototypeToken": {
+    "name": "Vätte",
+    "displayName": 0,
+    "actorLink": false,
+    "width": 1,
+    "height": 1,
+    "depth": 1,
+    "texture": {
+      "src": "systems/drakar-och-demoner-expert/assets/tokens/monster/vatte.webp",
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "fit": "contain",
+      "scaleX": 1,
+      "scaleY": 1,
+      "tint": "#ffffff",
+      "alphaThreshold": 0.75
+    },
+    "lockRotation": false,
+    "rotation": 0,
+    "alpha": 1,
+    "disposition": -1,
+    "displayBars": 0,
+    "bar1": {
+      "attribute": null
+    },
+    "bar2": {
+      "attribute": null
+    },
+    "light": {
+      "negative": false,
+      "priority": 0,
+      "alpha": 0.5,
+      "angle": 360,
+      "bright": 0,
+      "color": null,
+      "coloration": 1,
+      "dim": 0,
+      "attenuation": 0.5,
+      "luminosity": 0.5,
+      "saturation": 0,
+      "contrast": 0,
+      "shadows": 0,
+      "animation": {
+        "type": null,
+        "speed": 5,
+        "intensity": 5,
+        "reverse": false
+      },
+      "darkness": {
+        "min": 0,
+        "max": 1
+      }
+    },
+    "sight": {
+      "enabled": false,
+      "range": 0,
+      "angle": 360,
+      "visionMode": "basic",
+      "color": null,
+      "attenuation": 0.1,
+      "brightness": 0,
+      "saturation": 0,
+      "contrast": 0
+    },
+    "detectionModes": {},
+    "occludable": {
+      "radius": 0
+    },
+    "ring": {
+      "enabled": false,
+      "colors": {
+        "ring": null,
+        "background": null
+      },
+      "effects": 1,
+      "subject": {
+        "scale": 1,
+        "texture": null
+      }
+    },
+    "turnMarker": {
+      "mode": 1,
+      "animation": null,
+      "src": null,
+      "disposition": false
+    },
+    "movementAction": null,
+    "flags": {},
+    "randomImg": false,
+    "appendNumber": false,
+    "prependAdjective": false
+  },
+  "items": [
+    {
+      "name": "Handyxa",
+      "type": "vapen",
+      "_id": "PzwBG9ViH2PM4HCM",
+      "img": "systems/drakar-och-demoner-expert/assets/tokens/utrustning/handyxa.webp",
+      "system": {
+        "schemaVersion": 1,
+        "equipped": true,
+        "grip": "1H",
+        "styGroup": 1,
+        "damage": "1d6+2",
+        "length": 0,
+        "weight": 0,
+        "baseValue": 9,
+        "weaponType": "latt",
+        "category": "narstrid",
+        "range": "",
+        "price": 0,
+        "hardToParry": false,
+        "natural": false,
+        "source": {
+          "book": "mbx2",
+          "page": "54"
+        },
+        "description": "<p>⚠ Boken ger bara ett generiskt FV för \"Ett närstridsvapen\"/\"Ett avståndsvapen\" utan att ange vapentyp — vapenvalet här är en tolkning. Byt fritt.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.365",
+        "systemId": "drakar-och-demoner-expert",
+        "systemVersion": "0.1.0",
+        "createdTime": 1787408406079,
+        "modifiedTime": 1787408406079,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!actors.items!9dHdvBVslceNUcrW.PzwBG9ViH2PM4HCM"
+    },
+    {
+      "name": "Handyxa",
+      "type": "fardighet",
+      "_id": "BgyGsZFJCsJjJru5",
+      "img": "systems/drakar-och-demoner-expert/assets/tokens/utrustning/handyxa.webp",
+      "system": {
+        "schemaVersion": 1,
+        "attribute": "sty",
+        "category": "a",
+        "skillKey": "handyxa",
+        "weaponGroup": "",
+        "twoWeaponCombo": {
+          "primaryWeaponKey": "",
+          "offWeaponKey": ""
+        },
+        "ep": {
+          "ticked": false,
+          "earned": 0,
+          "spent": 0
+        },
+        "fv": 4,
+        "bonus": 0,
+        "costTier": "primar",
+        "source": {
+          "book": "mbx2",
+          "page": "54"
+        },
+        "description": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.365",
+        "systemId": "drakar-och-demoner-expert",
+        "systemVersion": "0.1.0",
+        "createdTime": 1787408406079,
+        "modifiedTime": 1787408406079,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!actors.items!9dHdvBVslceNUcrW.BgyGsZFJCsJjJru5"
+    },
+    {
+      "name": "Lätt armborst",
+      "type": "vapen",
+      "_id": "iHUSXwZv7eo6EK7i",
+      "img": "systems/drakar-och-demoner-expert/assets/tokens/utrustning/latt-armborst.webp",
+      "system": {
+        "schemaVersion": 1,
+        "equipped": true,
+        "grip": "2H",
+        "styGroup": 1,
+        "damage": "2d4+2",
+        "length": 0,
+        "weight": 0,
+        "baseValue": 9,
+        "weaponType": "latt",
+        "category": "projektil",
+        "range": "",
+        "price": 0,
+        "hardToParry": false,
+        "natural": false,
+        "source": {
+          "book": "mbx2",
+          "page": "54"
+        },
+        "description": "<p>Vättar har nått nästan samma teknologiska nivå som dvärgarna. ⚠ Boken ger bara ett generiskt FV för \"Ett närstridsvapen\"/\"Ett avståndsvapen\" utan att ange vapentyp — vapenvalet här är en tolkning. Byt fritt.</p>"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.365",
+        "systemId": "drakar-och-demoner-expert",
+        "systemVersion": "0.1.0",
+        "createdTime": 1787408406079,
+        "modifiedTime": 1787408406079,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!actors.items!9dHdvBVslceNUcrW.iHUSXwZv7eo6EK7i"
+    },
+    {
+      "name": "Lätt armborst",
+      "type": "fardighet",
+      "_id": "9Nlxbl9iGisGjjsx",
+      "img": "systems/drakar-och-demoner-expert/assets/tokens/utrustning/latt-armborst.webp",
+      "system": {
+        "schemaVersion": 1,
+        "attribute": "sty",
+        "category": "a",
+        "skillKey": "latt-armborst",
+        "weaponGroup": "",
+        "twoWeaponCombo": {
+          "primaryWeaponKey": "",
+          "offWeaponKey": ""
+        },
+        "ep": {
+          "ticked": false,
+          "earned": 0,
+          "spent": 0
+        },
+        "fv": 4,
+        "bonus": 0,
+        "costTier": "primar",
+        "source": {
+          "book": "mbx2",
+          "page": "54"
+        },
+        "description": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.365",
+        "systemId": "drakar-och-demoner-expert",
+        "systemVersion": "0.1.0",
+        "createdTime": 1787408406079,
+        "modifiedTime": 1787408406079,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!actors.items!9dHdvBVslceNUcrW.9Nlxbl9iGisGjjsx"
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1787408406079,
+    "modifiedTime": 1787408406079,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!actors!9dHdvBVslceNUcrW"
+}

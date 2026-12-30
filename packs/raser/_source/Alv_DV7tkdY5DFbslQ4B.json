@@ -1,0 +1,103 @@
+{
+  "name": "Alv",
+  "type": "ras",
+  "system": {
+    "bpCost": 25,
+    "attributeMods": {
+      "sty": -1,
+      "fys": 0,
+      "smi": 3,
+      "int": 3,
+      "psy": 0,
+      "kar": 2
+    },
+    "stoRange": {
+      "min": 8,
+      "max": 14,
+      "normal": 11
+    },
+    "automaticAbilities": [
+      {
+        "name": "Skärpta sinnen",
+        "description": "<p>+4 FV Upptäcka fara, +4 FV Lyssna. Mycket bättre syn och hörsel.</p>",
+        "effect": { "type": "skillBonus", "skills": ["upptacka-fara", "lyssna"], "value": 4 }
+      },
+      { "name": "Odödlig", "description": "<p>Åldras inte, startar alltid som Ung.</p>", "effect": null },
+      { "name": "Sjukdomsimmun", "description": "<p>Immun mot sjukdomar.</p>", "effect": null },
+      { "name": "Litet sömnbehov", "description": "<p>Sover bara 4 timmar/natt.</p>", "effect": null }
+    ],
+    "description": "",
+    "imgMan": "systems/drakar-och-demoner-expert/assets/tokens/raser/alv-man.webp",
+    "imgKvinna": "systems/drakar-och-demoner-expert/assets/tokens/raser/alv-kvinna.webp",
+    "movementMod": 1,
+    "source": {
+      "book": "rp",
+      "page": "9-10"
+    }
+  },
+  "_id": "DV7tkdY5DFbslQ4B",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/raser/alv.webp",
+  "effects": [
+    {
+      "name": "Rasmodifikationer (Alv)",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "changes": [
+        {
+          "key": "system.attributes.sty.bonus",
+          "mode": 2,
+          "value": "-1",
+          "priority": 20
+        },
+        {
+          "key": "system.attributes.smi.bonus",
+          "mode": 2,
+          "value": "3",
+          "priority": 20
+        },
+        {
+          "key": "system.attributes.int.bonus",
+          "mode": 2,
+          "value": "3",
+          "priority": 20
+        },
+        {
+          "key": "system.attributes.kar.bonus",
+          "mode": 2,
+          "value": "2",
+          "priority": 20
+        }
+      ],
+      "flags": {
+        "drakar-och-demoner-expert": {
+          "source": "race"
+        }
+      },
+      "_id": "ae0alvracemods01",
+      "_key": "!items.effects!DV7tkdY5DFbslQ4B.ae0alvracemods01"
+    }
+  ],
+  "folder": "2wvzFCgFbDoPstDu",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "drakar-och-demoner-expert": {
+      "revealsRaceGroup": "alvslakte"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1784389765003,
+    "modifiedTime": 1784389765005,
+    "lastModifiedBy": "WZKk8GW5BTYns1K8",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!DV7tkdY5DFbslQ4B"
+}

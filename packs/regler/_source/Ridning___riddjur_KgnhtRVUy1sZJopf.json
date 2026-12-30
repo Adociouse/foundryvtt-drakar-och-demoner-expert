@@ -1,0 +1,103 @@
+{
+  "name": "Ridning & riddjur",
+  "_id": "KgnhtRVUy1sZJopf",
+  "pages": [
+    {
+      "_id": "f2kNJT0YHLCoOomY",
+      "name": "Ridning & riddjur",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "image": {},
+      "text": {
+        "content": "<h2>Rida-slag i strid</h2><p>Strid till häst styrs av färdigheterna <strong>Rida</strong> och/eller <strong>Slåss till häst</strong>. Varje gång du råkar i strid slår du ett Rida för att hålla dig kvar i sadeln — slaget gäller för HELA striden. Galopperar du i strid måste du i stället slå ett nytt Rida varje stridsrunda.</p><p>Med <strong>Slåss till häst FV 5+</strong> slipper du nästan alltid detta: bara ETT slag i början av en galoppstrid, inte varje runda. Färdigheten låter dig dessutom använda avståndsvapen från hästryggen utan avdrag, och du kan använda antingen Slåss till häst eller Rida för att avgöra manövrer till häst.</p><p><em>Källa: Krigarens Handbok (KH) s.27.</em></p><h2>Riddjurstabellen</h2><p>Strid till häst förutsätter en stridshäst. Sämre riddjur ger avdrag på Rida/Slåss till häst i strid:</p><table style=\"width:100%\"><thead><tr><th>Riddjur</th><th>Avdrag från Rida/Slåss till häst</th></tr></thead><tbody><tr><td>Tung stridshäst</td><td>+5</td></tr><tr><td>Stridshäst</td><td>±0</td></tr><tr><td>God ridhäst</td><td>−5</td></tr><tr><td>Ridhäst</td><td>−10</td></tr><tr><td>Enhörning</td><td>−5</td></tr><tr><td>Grip</td><td>−5</td></tr><tr><td>Kentaur</td><td>±0</td></tr><tr><td>Pegas</td><td>−5</td></tr><tr><td>Drake</td><td>−5</td></tr></tbody></table><p>En ridhäst motsvaras av en liten häst i grundreglerna, en stridshäst av en stor häst. Se den paketerade NPC:n <strong>\"Tung stridshäst\"</strong> i monster-kompendiet för ett fullt statblock.</p><p><em>Källa: KH s.27-28.</em></p><h2>Anfall från galopperande häst</h2><p>Vid alla former av anfall från ryggen på en häst i galopp som tagit sats minst <strong>15 meter</strong> får hästens Skadebonus (SB) användas i stället för din egen — du utnyttjar hästens rörelseenergi. Undantaget är avståndsvapen och vapen kortare än en halv meter (dolkar, kortsvärd).</p><p>Galopperar två ryttare mot varandra läggs BÅDA hästarnas SB till skadan för den/de som lyckas med anfallet.</p><p>Anfall från galopperande häst är svårt: du måste lyckas med ett Rida VARJE stridsrunda du slåss från galopp. Misslyckas du tappar du balansen och förlorar nästa handling. Slåss till häst reducerar detta till ett enda slag i början av striden.</p><p><em>Källa: Spelarboken (SB) s.33 (ursprunglig regel för spjutanfall från galopp) generaliserad av KH s.28 till alla kvalificerande vapen.</em></p><h2>Avståndsvapen från hästryggen</h2><p>Utan Slåss till häst: <strong>−10 CL</strong> med bågskytte/armborst/krutvapen när du anfaller från en GALOPPERANDE häst, <strong>−5 CL</strong> från en TRAVANDE häst. Med Slåss till häst: inget avdrag alls.</p><p><em>Källa: KH s.28.</em></p><h2>Slungas ur sadeln</h2><p>Fyra situationer där du riskerar att kastas av:</p><ul><li>Träffas du av ett vapen som gör MER KP/SP-skada än du har kvar i ett träffområde: slå ett Rida för att hålla dig kvar.</li><li>Träffas du i HUVUD eller BRÖSTKORG av ett anfall som gör mer skada än ditt STO-värde: du slungas av, inget slag hjälper.</li><li>Övervinner skadan din STO på Motståndstabellen: du kastas av, oavsett träffområde.</li><li>Når dina KP/SP 0 i någon kroppsdel: slå ett Rida VARJE stridsrunda för att hålla dig kvar.</li></ul><p><em>Källa: KH s.28.</em></p><h2>Manövrer till häst</h2><p>Kräver i allmänhet ett lyckat Rida (eller Slåss till häst). Vissa kan kombineras med ett anfall/en parering, då normalt med −5 CL på vapnet/skölden.</p><table style=\"width:100%\"><thead><tr><th>Manöver</th><th>Effekt</th></tr></thead><tbody><tr><td>Helomvändning</td><td>Vänder hästen 90°, en stridsrunda. Misslyckat Rida: bara 45°. −5 CL på anfall/parering så länge vändningen pågår.</td></tr><tr><td>Hopp</td><td>En handling, kräver lyckat Rida. Anfall/parering i samma handling: −5 CL.</td></tr><tr><td>Hopp från hästryggen</td><td>Ställ dig upp, kasta dig av och grip tag i något — kräver lyckat Rida, sedan ett Akrobatik.</td></tr><tr><td>Hästen som sköld</td><td>Glid ner på hästens sida, använd den som skydd mot skjutvapen/ryttare. Lyckat Rida krävs; du kan inte göra annat medan du klänger dig fast. Motståndare på andra sidan hästen har −10 CL mot dig.</td></tr><tr><td>Stegra</td><td>Hästen stegrar och skyddar dig med kroppen (den riskerar själv skada). Lyckat Rida, en stridsrunda. Du kan anfalla/parera med −5 CL. Motståndare rakt framför dig har −5 CL.</td></tr><tr><td>Volt</td><td>För hästen i en kort cirkel för att hålla flera motståndare på avstånd. En stridsrunda, lyckat Rida. Anfall/parering som vanligt, inget avdrag.</td></tr></tbody></table><p><em>Källa: KH s.29.</em></p><h2>Hästens träffområden</h2><p>Sju träffområden, samma som andra fyrfota djur. Slår du vilt utan att sikta är det 1 på 6 att du träffar hästen i stället för din motståndare.</p><p><em>Källa: KH s.29.</em></p><h2>Bärförmåga</h2><p>Hästars bärförmåga räknas INTE som människors. En häst bär dubbla sin STY (i kg) utan besvär — en lätt stridshäst (STY 32) bär 64 kg, en tung stridshäst (STY 38) bär 76 kg, motsvarande ungefär seldon och ryttare. Därutöver gäller ett gradvis rörelseavdrag:</p><table style=\"width:100%\"><thead><tr><th>Börda</th><th>Förflyttningsavdrag</th></tr></thead><tbody><tr><td>&lt; STY×2</td><td>±0</td></tr><tr><td>STY×2 – STY×3</td><td>−3</td></tr><tr><td>STY×3 – STY×4</td><td>−6</td></tr><tr><td>STY×4 – STY×5</td><td>−9</td></tr><tr><td>STY×5 – STY×6</td><td>−12</td></tr><tr><td>STY×6 – STY×7</td><td>−15</td></tr><tr><td>STY×7 – STY×8</td><td>−18</td></tr><tr><td>STY×8 – STY×9</td><td>−21</td></tr></tbody></table><p>Räkna samman vikten för ryttaren, hans utrustning och rustning, och hästens eventuella egen rustning.</p><p>⚠ <strong>Avsteg:</strong> Magi-regelbokens riddjurstabell (s.46, \"maximalt 3×STY BEP, överlastade riddjur vägrar flytta sig\") och KH:s tabell ovan behandlas som SAMMA kurva sedd från två håll, inte en motsägelse — Magi-regelbokens tak, omräknat med BEP→kg-faktorn (×3, se \"Bärförmåga &amp; belastning\"), landar nästan exakt på STY×9-raden ovan. Ett riddjur lastat bortom STY×9 kg <strong>vägrar flytta sig alls</strong>.</p><p><em>Källa: KH s.28.</em></p>",
+        "format": 1
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 100000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.365",
+        "systemId": "drakar-och-demoner-expert",
+        "systemVersion": "0.1.0",
+        "createdTime": 1757174400000,
+        "modifiedTime": 1757174400000,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!journal.pages!KgnhtRVUy1sZJopf.f2kNJT0YHLCoOomY"
+    },
+    {
+      "_id": "m6Lz2GEvxsYQ4eME",
+      "name": "Riding & Mounts",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "image": {},
+      "text": {
+        "content": "<h2>Ride Rolls in Combat</h2><p>Mounted combat is governed by the skills <strong>Ride</strong> and/or <strong>Fight Mounted</strong>. Every time you enter combat you make a Ride roll to stay in the saddle — the roll applies for the ENTIRE fight. If you gallop during combat, you must instead make a new Ride roll every combat round.</p><p>With <strong>Fight Mounted FV 5+</strong> you almost always avoid this: only ONE roll at the start of a galloping fight, not every round. The skill also lets you use ranged weapons from horseback without penalty, and you can use either Fight Mounted or Ride to resolve mounted maneuvers.</p><p><em>Source: Krigarens Handbok (Warrior's Handbook, KH) p.27.</em></p><h2>The Mount Table</h2><p>Mounted combat assumes a war horse. Lesser mounts give a penalty to Ride/Fight Mounted in combat:</p><table style=\"width:100%\"><thead><tr><th>Mount</th><th>Penalty to Ride/Fight Mounted</th></tr></thead><tbody><tr><td>Heavy war horse</td><td>+5</td></tr><tr><td>War horse</td><td>±0</td></tr><tr><td>Good riding horse</td><td>−5</td></tr><tr><td>Riding horse</td><td>−10</td></tr><tr><td>Unicorn</td><td>−5</td></tr><tr><td>Griffin</td><td>−5</td></tr><tr><td>Centaur</td><td>±0</td></tr><tr><td>Pegasus</td><td>−5</td></tr><tr><td>Dragon</td><td>−5</td></tr></tbody></table><p>A riding horse corresponds to a small horse in the core rules, a war horse to a large horse. See the packaged NPC <strong>\"Heavy War Horse\"</strong> in the monster compendium for a full stat block.</p><p><em>Source: KH p.27-28.</em></p><h2>Attacking From a Galloping Horse</h2><p>For any form of attack from the back of a horse at a gallop that has built up speed over at least <strong>15 meters</strong>, the horse's Damage Bonus (SB) may be used instead of your own — you're harnessing the horse's momentum. The exception is ranged weapons and weapons shorter than half a meter (daggers, shortswords).</p><p>If two riders charge each other, BOTH horses' SB is added to the damage for whoever succeeds with the attack.</p><p>Attacking from a galloping horse is difficult: you must succeed at a Ride roll EVERY combat round you fight from a gallop. If you fail, you lose your balance and forfeit your next action. Fight Mounted reduces this to a single roll at the start of the fight.</p><p><em>Source: Spelarboken (Player's Book, SB) p.33 (the original rule for spear attacks from a gallop), generalized by KH p.28 to all qualifying weapons.</em></p><h2>Ranged Weapons From Horseback</h2><p>Without Fight Mounted: <strong>−10 CL</strong> with archery/crossbow/gunpowder weapons when attacking from a GALLOPING horse, <strong>−5 CL</strong> from a TROTTING horse. With Fight Mounted: no penalty at all.</p><p><em>Source: KH p.28.</em></p><h2>Thrown From the Saddle</h2><p>Four situations where you risk being thrown off:</p><ul><li>If you're hit by a weapon that does MORE HP/SP damage than you have left in a hit location: make a Ride roll to stay on.</li><li>If you're hit in the HEAD or CHEST by an attack that does more damage than your SIZ value: you're thrown off, no roll helps.</li><li>If the damage overcomes your SIZ on the Resistance Table: you're thrown off, regardless of hit location.</li><li>If your HP/SP reach 0 in any body part: make a Ride roll EVERY combat round to stay on.</li></ul><p><em>Source: KH p.28.</em></p><h2>Mounted Maneuvers</h2><p>Generally require a successful Ride (or Fight Mounted) roll. Some can be combined with an attack/parry, normally at −5 CL on the weapon/shield.</p><table style=\"width:100%\"><thead><tr><th>Maneuver</th><th>Effect</th></tr></thead><tbody><tr><td>About-face</td><td>Turns the horse 90°, one combat round. Failed Ride: only 45°. −5 CL on attack/parry for as long as the turn lasts.</td></tr><tr><td>Jump</td><td>One action, requires a successful Ride. Attack/parry in the same action: −5 CL.</td></tr><tr><td>Jump From Horseback</td><td>Stand up, throw yourself off, and grab hold of something — requires a successful Ride, then an Acrobatics roll.</td></tr><tr><td>Horse as Shield</td><td>Slide down the horse's side, using it as cover against missiles/riders. A successful Ride is required; you can't do anything else while clinging on. Opponents on the other side of the horse have −10 CL against you.</td></tr><tr><td>Rear Up</td><td>The horse rears and shields you with its body (risking injury itself). A successful Ride, one combat round. You can attack/parry at −5 CL. Opponents directly in front of you have −5 CL.</td></tr><tr><td>Volte</td><td>Ride the horse in a tight circle to keep several opponents at bay. One combat round, a successful Ride. Attack/parry as normal, no penalty.</td></tr></tbody></table><p><em>Source: KH p.29.</em></p><h2>The Horse's Hit Locations</h2><p>Seven hit locations, same as other four-legged animals. If you swing wildly without aiming, there's a 1-in-6 chance you hit the horse instead of your opponent.</p><p><em>Source: KH p.29.</em></p><h2>Carrying Capacity</h2><p>Horses' carrying capacity is NOT calculated like humans'. A horse carries double its STR (in kg) without difficulty — a light war horse (STR 32) carries 64 kg, a heavy war horse (STR 38) carries 76 kg, roughly corresponding to tack and rider. Beyond that, a gradual movement penalty applies:</p><table style=\"width:100%\"><thead><tr><th>Load</th><th>Movement penalty</th></tr></thead><tbody><tr><td>&lt; STR×2</td><td>±0</td></tr><tr><td>STR×2 – STR×3</td><td>−3</td></tr><tr><td>STR×3 – STR×4</td><td>−6</td></tr><tr><td>STR×4 – STR×5</td><td>−9</td></tr><tr><td>STR×5 – STR×6</td><td>−12</td></tr><tr><td>STR×6 – STR×7</td><td>−15</td></tr><tr><td>STR×7 – STR×8</td><td>−18</td></tr><tr><td>STR×8 – STR×9</td><td>−21</td></tr></tbody></table><p>Add together the weight of the rider, their equipment and armor, and any armor worn by the horse itself.</p><p>⚠ <strong>Deviation:</strong> the Magi Rulebook's mount table (p.46, \"maximum 3×STR BEP, overloaded mounts refuse to move\") and KH's table above are treated as the SAME curve seen from two angles, not a contradiction — the Magi Rulebook's cap, recalculated with the BEP→kg factor (×3, see \"Carrying Capacity &amp; Encumbrance\"), lands almost exactly on the STR×9 row above. A mount loaded beyond STR×9 kg <strong>refuses to move at all</strong>.</p><p><em>Source: KH p.28.</em></p>",
+        "format": 1
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 200000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {
+        "drakar-och-demoner-expert": {
+          "lang": "en"
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.365",
+        "systemId": "drakar-och-demoner-expert",
+        "systemVersion": "0.1.0",
+        "createdTime": 1788794580057,
+        "modifiedTime": 1788794580057,
+        "lastModifiedBy": "WZKk8GW5BTYns1K8",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!journal.pages!KgnhtRVUy1sZJopf.m6Lz2GEvxsYQ4eME"
+    }
+  ],
+  "folder": null,
+  "categories": [],
+  "sort": 300000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1757174400000,
+    "modifiedTime": 1757174400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!journal!KgnhtRVUy1sZJopf"
+}

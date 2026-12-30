@@ -1,0 +1,40 @@
+{
+  "name": "Inbilla tanke",
+  "type": "besvarjelse",
+  "system": {
+    "school": "mentalism",
+    "sValue": 12,
+    "kvick": false,
+    "duration": "Omedelbar",
+    "range": "Sx10 rutor",
+    "description": "<p>Mentalisten kan sända iväg en enkel tanke till en annan intelligent varelse inom räckvidden och få denne att tro att den själv tänkte tanken. Hur sedan tanken påverkar mottagaren avgör SL. Besvärjelsen kan inte övervinna en varelses sunda förnuft — om tanken t.ex. är \"Nu hoppar jag utför stupet\" skulle det antagligen inte fungera om inte varelsen är så oerhört dum och impulsiv att den alltid handlar efter det första den tänker. En något smart/malintelligent varelse skulle antagligen skjuta undan en dylik tanke som något tokigt infall och inte bry sig om den mer.</p>",
+    "ritual": false,
+    "source": {
+      "book": "formelboken",
+      "page": "39-46"
+    },
+    "targetMode": "single",
+    "battleRelevant": true
+  },
+  "_id": "bHF5zTRYWcnEhINU",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/magiskolor/mentalism.webp",
+  "effects": [],
+  "folder": "jAaX0JH0rKlJYw9n",
+  "sort": 0,
+  "ownership": {
+    "default": 2
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1785227484388,
+    "modifiedTime": 1785227484388,
+    "lastModifiedBy": "WZKk8GW5BTYns1K8",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!bHF5zTRYWcnEhINU"
+}

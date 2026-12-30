@@ -1,0 +1,829 @@
+{
+  "DODE": {
+    "Scene": {
+      "MaxSightDistance": "Maximum sight distance",
+      "MaxSightDistanceHint": "How far a token can see on this level, for example in fog. Applies to daylight and light sources alike. Leave empty for unlimited sight."
+    },
+    "Attribute": {
+      "STY": "Strength",
+      "STO": "Size",
+      "FYS": "Physique",
+      "SMI": "Agility",
+      "INT": "Intelligence",
+      "PSY": "Psyche",
+      "KAR": "Charisma"
+    },
+    "SkillCategory": {
+      "A": "Category A",
+      "B": "Category B"
+    },
+    "CostTier": {
+      "Primar": "Primary",
+      "Yrkesfardighet": "Profession skill",
+      "Sekundar": "Secondary"
+    },
+    "WeaponGrip": {
+      "1H": "One-handed",
+      "2H": "Two-handed",
+      "1-2H": "One/two-handed"
+    },
+    "Status": {
+      "ArmObrukbar": "Arm disabled",
+      "HandUpptagen": "Hand occupied",
+      "Fackla": "Torch (lit)"
+    },
+    "WeaponType": {
+      "Latt": "Light",
+      "Tung": "Heavy"
+    },
+    "WeaponCategory": {
+      "Narstrid": "Melee",
+      "Projektil": "Projectile",
+      "Kast": "Thrown weapon"
+    },
+    "ArmorSlot": {
+      "Kropp": "Body",
+      "Huvud": "Head",
+      "Skold": "Shield"
+    },
+    "MagicSchool": {
+      "Allman": "General spell",
+      "Alkemi": "Alchemy",
+      "Animism": "Animism",
+      "Demonologi": "Demonology",
+      "Elementarmagi": "Elemental Magic",
+      "Harmonism": "Harmonism",
+      "Haxkonster": "Witchcraft",
+      "Illusionism": "Illusionism",
+      "Mentalism": "Mentalism",
+      "Nekromanti": "Necromancy",
+      "Portalmagi": "Portal Magic",
+      "Rostmagi": "Voice Magic",
+      "Spiritism": "Spiritism",
+      "Stavmagi": "Staff Magic",
+      "Symbolism": "Symbolism"
+    },
+    "Sheet": {
+      "Character": "Character",
+      "Npc": "Monster/NPC",
+      "Item": "Item",
+      "Ras": "Race",
+      "Yrke": "Profession",
+      "Vapen": "Weapon",
+      "Rustning": "Armor",
+      "Besvarjelse": "Spell",
+      "Handlare": "Merchant (shop)",
+      "Journal": "Rules page (language-gated)"
+    },
+    "Skill": {
+      "New": "New skill",
+      "Group": "Group",
+      "Pick": "Choose skill",
+      "Custom": "Other (write custom name)",
+      "CustomName": "Custom name (if \"Other\" chosen)"
+    },
+    "Ability": {
+      "Roll": "Roll for special ability",
+      "BpSpent": "BP to spend (1-40)"
+    },
+    "HeroPoints": {
+      "Pool": "Hero points",
+      "Roll": "Roll",
+      "Buy": "Buy",
+      "Spend": "HP to spend",
+      "Spend1": "Spend 1 HP",
+      "NotEnough": "Not enough hero points",
+      "NoTableEntry": "No table entry found for that roll",
+      "SpecialAbility": "Acquire special ability",
+      "SpecialAbilityHint": "HH p.20/46-48: roll on the same table as RP p.25-27 (CONFIG.DODE.specialAbilitiesTable), 2d20 + 2 per HP spent, min 1/max 40 HP. Between adventures only.",
+      "HeroicAbility": "Acquire heroic ability",
+      "HeroicAbilityHint": "HH p.10-15 (light)/p.45-51 (dark): 5-20 HP, bonus = HP−5, roll 1d20+bonus. Dark is the villain/dark-hero variant — choose freely. Between adventures only.",
+      "Table": "Table",
+      "TableLight": "Heroic abilities (light)",
+      "TableDark": "Dark heroic abilities",
+      "ImproveAttribute": "Improve base attribute",
+      "ImproveAttributeHint": "HH p.20/46-48: 5 HP per point, permanent, unlimited. All base attributes except SIZ. Between adventures only.",
+      "Attribute": "Base attribute",
+      "RaiseCl": "Raise CL (GM-handled)",
+      "RaiseClHint": "HH p.20/46-48: 1 HP shifts the outcome one tier up (fumble→failure→success→perfect); a perfect result refunds the point. Usable anytime, even in combat. This button only handles the bookkeeping (deducts 1 HP) — the GM applies the actual outcome shift manually.",
+      "AwardHint": "Hero points to <strong>{actor}</strong>. HH p.20/46-48 — same pool and spending rules whether the points came from the wizard's heroic-deed roll or were awarded mid-campaign.",
+      "Deed": "Deed (RP p.64)",
+      "OpponentEarnedLabel": "Opponent's hero points (lifetime), if applicable",
+      "AwardAmountLabel": "Amount to award (negative for a deduction)",
+      "RecognitionRisk": "Recognition risk",
+      "RecognitionRiskHint": "RP p.64 — equal to the total amount of hero points earned over a lifetime, regardless of how much of the pool above has already been spent."
+    },
+    "Derived": {
+      "KP": "Hit Points",
+      "Psy": "PSY",
+      "DamageBonus": "Damage bonus",
+      "Abs": "ABS",
+      "Movement": "Movement",
+      "CarryCapacity": "Carry capacity"
+    },
+    "RollCard": {
+      "Perfekt": "Perfect!",
+      "Fummel": "Fumble!",
+      "Lyckat": "Success",
+      "Misslyckat": "Failure"
+    },
+    "Actor": {
+      "Ras": "Race",
+      "RasDrop": "Drop a race here",
+      "Yrke": "Profession",
+      "YrkeDrop": "Drop a profession here",
+      "Utrustning": "Equipment",
+      "Base": "Base",
+      "Mod": "Mod",
+      "Total": "Total",
+      "Currency": "Purse"
+    },
+    "Coin": {
+      "Km": "Copper coins (cc)",
+      "Sm": "Silver coins (sc)",
+      "Gm": "Gold coins (gc)"
+    },
+    "EquipmentCategory": {
+      "Verktyg": "Tools",
+      "Kladsel": "Clothing",
+      "Behallare": "Containers",
+      "Koksutrustning": "Kitchenware",
+      "Lagerutrustning": "Camping gear",
+      "Tjuvverktyg": "Thieves' tools",
+      "Instrument": "Instruments & transport",
+      "Droger": "Drugs",
+      "Mat": "Food & drink",
+      "Riddjur": "Draft & riding animals",
+      "Fordon": "Vehicles",
+      "Vardesaker": "Valuables",
+      "Diverse": "Miscellaneous"
+    },
+    "Equipment": {
+      "Category": "Category",
+      "Quantity": "Quantity",
+      "Weight": "Weight (kg)",
+      "Price": "Price",
+      "PriceUnit": "Coin type",
+      "PriceNote": "Price note (free text)",
+      "Equipped": "Equipped (activates any ActiveEffects)",
+      "Source": "Source",
+      "PriceSm": "Price in silver",
+      "PriceSmHint": "Normalized to silver coins. ⚠ The cc/sc/gc exchange rate isn't documented in the source material — see CONFIG.DODE.coinToSilver.",
+      "TotalWeight": "Total weight"
+    },
+    "Source": {
+      "Book": "Source book",
+      "Page": "Page",
+      "Label": "Source"
+    },
+    "Item": {
+      "Skola": "Magic school"
+    },
+    "ItemSheet": {
+      "Common": {
+        "NamePlaceholder": "Name",
+        "SourceTitle": "Where in the books does this come from?",
+        "SourcePagePlaceholder": "e.g. 22 or 43-48",
+        "DescriptionHeading": "Description",
+        "NoMechanicalEffect": "(no mechanical effect)",
+        "PriceSm": "Price (sc)"
+      },
+      "Ras": {
+        "BpCost": "BP cost",
+        "AttributeMods": "Attribute modifiers",
+        "StoHint": "STO is given as a range below, not as a fixed modifier.",
+        "StoMin": "STO min",
+        "StoMax": "STO max",
+        "StoNormal": "STO normal",
+        "AutomaticAbilities": "Automatic abilities",
+        "NoAutomaticAbilities": "No structured automatic abilities — edit via packs/raser/_source/*.json."
+      },
+      "Fardighet": {
+        "Attribute": "Attribute",
+        "Category": "Category",
+        "ManualBonus": "Bonus (manual)",
+        "TotalHint": "Total (FV + bonus): {total}",
+        "CostTier": "EP cost tier"
+      },
+      "Formaga": {
+        "Origin": "Source",
+        "Hint": "The ability's rule effects are added as ActiveEffects on this item (transfer:true). They apply automatically as soon as the ability sits on a character — target the changes at <code>system.attributes.*.bonus</code> with ADD mode. An ability has no equipped/unequipped toggle; it is always active."
+      },
+      "Minibesvarjelse": {
+        "Hint": "Mini-spells require <strong>no CL check — they always succeed</strong>, cost 1 PSY, and take effect the same combat round (always Quick). Below FV 15 in the school normal gestures are required, at 15+ none, at 25+ they activate almost unconsciously. <em>MAG p.23.</em>",
+        "PsyCost": "PSY cost"
+      },
+      "Rustning": {
+        "Slot": "Slot",
+        "Abs": "Abs"
+      },
+      "Vapen": {
+        "Grip": "Grip",
+        "StyGroup": "STY group",
+        "Damage": "Damage",
+        "Length": "Length (category 0-5)",
+        "BaseValue": "Base value (BV)",
+        "Type": "Type",
+        "Category": "Category",
+        "Range": "Range"
+      },
+      "Yrke": {
+        "Requirements": "Attribute requirements",
+        "RequirementsPlaceholder": "e.g. STY 14, FYS 12",
+        "ProfessionAbilities": "Profession abilities",
+        "NoProfessionAbilities": "No structured profession abilities — edit via packs/yrken/_source/*.json.",
+        "PossibleSkills": "Possible profession skills"
+      },
+      "Besvarjelse": {
+        "SValue": "School value (S)",
+        "Duration": "Duration",
+        "Ritual": "Ritual",
+        "Kvick": "Quick",
+        "CodexTitle": "Required for solo training of the spell (SB p.7)",
+        "CodexAvailable": "Magic codex available",
+        "SpellDuration": "Effect duration (combat rounds)",
+        "SpellEffectDefined": "{count} temporary effect change defined — applied to the target via <code>applySpellEffect()</code>.",
+        "SpellEffectHint": "Temporary effect changes (<code>spellEffect</code>) are authored in the spell's _source JSON/via the API — target <code>*.bonus</code>, ADD mode."
+      },
+      "Utrustning": {
+        "PriceNotePlaceholder": "e.g. 4 per barrel — leave blank for a normal unit price"
+      }
+    },
+    "Movement": {
+      "Squares": "squares",
+      "LimitReached": "The token cannot move any further this round.",
+      "WarnMelee": "{name} has moved {squares} squares and may not attack in melee this round. At most half the movement is allowed before an attack. The GM decides.",
+      "WarnRanged": "{name} has moved {squares} squares. Anyone who shoots or throws must stand still for the whole round. The GM decides.",
+      "SomeTargetsRunning": "Running or flying this round: {names}. The box applies to all targets, so attack them one at a time for the right chance.",
+      "Attack": {
+        "Label": "Can attack",
+        "Chat": "{name} moves {squares} squares",
+        "Effect": "Can still attack in melee."
+      },
+      "Full": {
+        "Label": "Full movement",
+        "Chat": "{name} walks {squares} squares",
+        "Effect": "No other action this round, but may stop to parry or seek cover."
+      },
+      "Run": {
+        "Label": "Run",
+        "Chat": "{name} runs {squares} squares",
+        "Effect": "No other action this round, not even calling out. Unaware of what happens nearby."
+      },
+      "Sprint": {
+        "Label": "Sprint",
+        "Chat": "{name} sprints {squares} squares",
+        "Effect": "As running. Requires empty hands, no armour and no pack."
+      },
+      "Beyond": {
+        "Label": "Beyond the round",
+        "Chat": "{name} is moved {squares} squares",
+        "Effect": "Farther than anyone can move in one round."
+      }
+    },
+    "Notify": {
+      "Common": {
+        "NoTokenSelected": "No token selected.",
+        "NoSceneSelected": "No scene selected.",
+        "AlreadyHandled": "Already handled by another GM client.",
+        "ItemGone": "The item no longer exists."
+      },
+      "Actor": {
+        "NoConsumeEffect": "{name} has no consumption effect defined.",
+        "OnlyCharactersTrade": "Only characters can trade.",
+        "NoUnitPrice": "{name} has no unit price — the price must be handled at the table.",
+        "CannotAfford": "{buyer} cannot afford {item} — missing {short}."
+      },
+      "Combat": {
+        "NoSuchAttack": "{actor} has no attack called \"{query}\".",
+        "NoSuchWeapon": "{actor} has no weapon called \"{query}\".",
+        "ApproveMissingActors": "The attacker or target no longer exists — cannot approve.",
+        "ApproveWriteFailed": "Could not write the attack's result — see the console."
+      },
+      "Magic": {
+        "CannotCast": "{actor} cannot cast \"{spell}\".",
+        "ApproveMissingActors": "The caster, spell, or a target no longer exists — cannot approve.",
+        "ApproveWriteFailed": "Could not write the spell's result — see the console.",
+        "MinispellNoPsy": "{actor} does not have enough PSY for \"{spell}\" ({cost} needed, {have} left).",
+        "MinispellNotOwner": "You do not own {actor}."
+      },
+      "Loot": {
+        "ApproveWriteFailed": "Could not complete the loot — see the console.",
+        "ItemGone": "The item is no longer on the body.",
+        "NoLooter": "No character selected to loot for — assign yourself a character first.",
+        "Requested": "Requesting to loot {item} — waiting for GM approval.",
+        "NoGmOnline": "No GM is online right now — the loot will wait until a GM logs in and approves.",
+        "ApproveMissing": "The body, character, or item no longer exists — cannot loot."
+      },
+      "Sell": {
+        "ApproveWriteFailed": "Could not complete the sale — see the console.",
+        "NoMerchantTargeted": "No merchant targeted — hover a merchant token and press T before selling.",
+        "NoAutoPrice": "{item} has no automatable price — the GM must decide the sale manually.",
+        "Requested": "Requesting to sell {item} for ~{price} sc — waiting for GM approval.",
+        "NoGmOnline": "No GM is online right now — the sale will wait until a GM logs in and approves.",
+        "ApproveMissing": "The seller, merchant, or item no longer exists — cannot complete the sale."
+      },
+      "Scene": {
+        "GhostTokens": "The scene \"{scene}\" has {count} ghost token(s) with no linked actor: {names}. Check/clean up before combat starts.",
+        "NoDefeatedTokens": "No defeated NPC tokens to clear on \"{scene}\".",
+        "ClearedDefeated": "Cleared {count} defeated NPC token(s) from \"{scene}\": {names}."
+      },
+      "Mount": {
+        "NoRiderSelected": "No rider token selected — select the rider's token first.",
+        "NoMountSelected": "No mount selected — right-click and \"Target\" the mount's token.",
+        "CannotMountSelf": "A token cannot mount itself.",
+        "Mounted": "{rider} mounts {mount}.",
+        "NoRiderSelectedShort": "No rider token selected.",
+        "Dismounted": "{rider} dismounts."
+      },
+      "Import": {
+        "NewerVersion": "\"{name}\" was not imported. The file was exported from a newer version of the system ({fileVersion}, data format {fileSchema}) than the one installed here ({version}, data format {schema}), and importing it could lose data. Update the system and import the file again."
+      },
+      "Sheet": {
+        "RestOpened": "Rest period opened for {actor} — training possible.",
+        "RestClosed": "Rest period closed for {actor}.",
+        "SleptWithTicks": "{actor} has slept — {count} skill(s) can tick their EP mark again.",
+        "SleptNoTicks": "{actor} has slept. No skills had been used since last time.",
+        "GmOnlyNewSkills": "Only the GM can grant new skills — they're learned through training in play.",
+        "GmOnlyTwoWeapon": "Only the GM can grant Two Weapons combinations — they're learned through training in play.",
+        "TwoWeaponNeedsSkills": "{actor} needs at least two weapon skills (with a weapon group set) before a Two Weapons combination can be created.",
+        "TwoWeaponPickDifferent": "Pick two DIFFERENT weapon skills.",
+        "AlreadyHasCombo": "{actor} already has {combo}.",
+        "AllSpellsKnown": "The character already knows every spell in the compendium.",
+        "WizardLocked": "{actor} is locked for wizard editing again.",
+        "WizardUnlocked": "{actor} is unlocked — the player can now open the wizard.",
+        "NotUnlocked": "The character is not unlocked for editing — ask the GM to unlock it.",
+        "NoBonusAttack": "No bonus attack available.",
+        "NoBonusParry": "No bonus parry available."
+      },
+      "Handlare": {
+        "NoBuyerSelected": "No character selected. Assign a character to your account (or select a token) before trading."
+      },
+      "Training": {
+        "CannotAffordFee": "Cannot afford the training fee ({fee} sc).",
+        "RestClosedTrain": "The rest period is not open — you cannot train during an ongoing adventure (RP p.63).",
+        "CannotTrain": "Cannot train.",
+        "RestClosedEp": "The rest period is not open — EP cannot be spent during an adventure (RP p.63).",
+        "NotEnoughEp": "{label} costs {cost} EP — not enough available."
+      },
+      "GmEffects": {
+        "NeedsName": "The effect needs a name.",
+        "NeedsSkillKey": "Enter a skill key.",
+        "NoActiveScene": "No active scene.",
+        "PickActor": "Select a character.",
+        "LowPsyWarning": "{actor} only has {current} PSY left — granting anyway, but PSY won't drop below 0.",
+        "TicksMin1": "Number of ticks must be at least 1.",
+        "NoTargets": "No tokens targeted.",
+        "AddedToTargets": "\"{label}\" added to {count} target(s)."
+      },
+      "Wizard": {
+        "AlreadyPickedSkills": "You have already picked {count} profession skills.",
+        "StepIncomplete": "Fill in this step before moving on.",
+        "AlreadyPickedSkillsDeselect": "You have already picked {count} profession skills — deselect one first.",
+        "NotEnoughEp": "Not enough EP left, or max starting FV already reached.",
+        "NotEnoughCapital": "Not enough starting capital left.",
+        "ActorUpdated": "{actor} updated via the wizard.",
+        "NoCreatePermission": "You are not allowed to create characters in this world — ask the GM for permission."
+      },
+      "Attack": {
+        "NoTarget": "No target selected — right-click a token on the map.",
+        "NoWeapon": "No weapon/attack selected.",
+        "NoSkillLinked": "No skill linked to {weapon} — add a skill row first.",
+        "NoParryFv": "No FV to parry with for {target} — enter one manually.",
+        "TargetReason": "{target}: {reason}",
+        "Sent": "The attack has been sent and is waiting for GM approval.",
+        "NoGmOnline": "No GM is online right now — the attack will wait until a GM logs in and approves."
+      },
+      "Spell": {
+        "NoSpellSelected": "No spell selected.",
+        "NoTarget": "No target selected — hover a token and press T.",
+        "NoWeaponToEnchant": "No weapon on the target to enchant.",
+        "NoAttributeSelected": "No attribute selected.",
+        "Sent": "The spell has been cast and is waiting for GM approval.",
+        "NoGmOnline": "No GM is online right now — the spell will wait until a GM logs in and approves."
+      }
+    },
+    "Wizard": {
+      "Nav": {
+        "Previous": "Previous",
+        "Next": "Next",
+        "SaveChanges": "Save changes",
+        "CreateCharacter": "Create character"
+      },
+      "Buy": "Buy",
+      "Reference": "Reference",
+      "ReferenceHint": "Prices another item — not purchasable here.",
+      "Summary": "Summary",
+      "Header": {
+        "Step": "Step {number}/{count}: {label}",
+        "BpRemaining": "BP left:",
+        "EpRemaining": "EP left:",
+        "EpTooltip": "The EP cap = tier×age table + remaining BP × 5 (RP p.28/KH p.3). Spending BP on e.g. attributes therefore also lowers the EP cap — that's intentional, not a bug.",
+        "CapitalRemaining": "Capital left:"
+      },
+      "Start": {
+        "Title": "Create a Character",
+        "IntroHint": "The wizard walks through {count} steps. You can move back and forth with the buttons below — nothing is saved until you press <strong>Create Character</strong> on the last step.",
+        "Flow1": "<strong>Basics</strong> — gender, tier, and name.",
+        "Flow2": "<strong>Race</strong> — costs BP and grants attribute modifiers.",
+        "Flow3": "<strong>Sword hand</strong> — rolled (2d6+BP), determines left/right/ambidextrous-with-training/fully ambidextrous.",
+        "Flow4": "<strong>Age</strong> — modifies attributes and starting capital (placed early, before the steps that read it — a deliberate deviation from the book's page order).",
+        "Flow5": "<strong>Attributes</strong> — bought with BP (RP p.23).",
+        "Flow6": "<strong>Profession</strong> — requires certain attribute values, so they're bought first.",
+        "Flow7": "<strong>Magic school</strong> — spellcasters only.",
+        "Flow8": "<strong>Special abilities</strong> — rolled, costs BP (after profession, BEFORE you spend EP on skills — so you know if an ability already grants bonus FV to something before buying it yourself).",
+        "Flow9": "<strong>Social standing and starting capital</strong> — rolled, costs BP.",
+        "Flow10": "<strong>Languages</strong> — mother tongue is granted by race and social standing (RP p.42/44), no roll.",
+        "Flow11": "<strong>Profession skills and skills</strong> — choose skills from the profession's list (RP p.11), then base chances + buy with EP (same book section, RP p.30, a step right after the previous one here).",
+        "Flow12": "<strong>Life goal and equipment</strong> — shop with the starting capital.",
+        "Flow13": "<strong>Review</strong> — check everything and create the character.",
+        "Note1": "<strong>Gender, race, and profession can't be changed later.</strong> They control attribute modifiers, portrait, and profession skills, and changing them afterward would retroactively recalculate things the character has already used in play. Choose them carefully.",
+        "Note2": "Everything else — abilities, skills, age, life goal — can be <strong>unlocked for editing by the GM</strong> afterward: the GM clicks the padlock at the top of the character sheet, which reveals an <em>Edit in Wizard</em> button. The equipment step is skipped then; purchases after character creation happen through a merchant.",
+        "EditModeHint": "You are in <strong>edit mode</strong> on an existing character. Race and profession are shown but locked, and the equipment step is skipped."
+      },
+      "Kon": {
+        "Hint": "Choose gender. Controls which portrait images are shown for race and profession in the next step."
+      },
+      "Niva": {
+        "Hint": "Choose the character's tier (Hjältarnas Handbok p.37-39). All tiers share the same base of 125 BP (HH p.6) — but the hero tiers ADDITIONALLY get to roll heroic deeds for bonus BP and extra HP on top of the base.",
+        "EpByAgeHint": "Experience points at creation depend on BOTH tier and age (HH p.8) — age is chosen in a later step, but tier alone already determines which of these rows you'll land on:",
+        "HjaltedadHint": "Heroic deeds (HH p.6-7) grant bonus BP and hero points (a separate currency, not hit points) on top of the regular pool — a two-step process: first {formula} to decide HOW MANY times you get to roll, then that many 1d20 rolls against the table.",
+        "HouseRuleWarning": "⚠ House rule (non-standard) — see the GM settings.",
+        "RollCountButton": "1. Roll {formula} — how many heroic deeds?",
+        "RollCountResult": "{formula} gave <strong>{count}</strong> — you get to roll {count} times on the heroic-deeds table.",
+        "RollTableButton": "2. Roll {count}d20 against the table",
+        "RollResultsSummary": "{count} rolls — total <strong>+{bp} BP</strong>, <strong>+{points} hero points</strong>. Saved automatically as special abilities on the character sheet.",
+        "ResultNote": "{notes} — not applied automatically, see the note on the character.",
+        "RerollButton": "Reroll from the start",
+        "RollRowBonus": "+{bp} BP, +{points} hero points",
+        "CardHeroicNote": "+ heroic deeds ({formula})"
+      },
+      "Grunder": {
+        "NameLabel": "Name",
+        "NamePlaceholder": "Character's name"
+      },
+      "Ras": {
+        "EditHint": "Race can't be changed in edit mode — it defines the character and drives racial bonuses via ActiveEffects. If it must be changed anyway: have the GM drag a new race onto the sheet.",
+        "ChooseHint": "Choose a race. Automatic abilities and attribute modifiers are shown below."
+      },
+      "Alder": {
+        "AgeGroupLabel": "Age group",
+        "StartCapitalPreview": "Starting capital: {base} sm × {multiplier} (age multiplier, RP p.28) = <strong>{final} sm</strong>",
+        "NoCapitalYet": "Starting capital not rolled yet (previous step).",
+        "EpBudget": "EP budget for skills: <strong>{max}</strong> (tier×age table + remaining BP × 5, RP p.28)",
+        "MaxFvHint": "Max FV a skill can have at creation: {maxFv} (KH p.3).",
+        "AgeModHint": "Age modifiers to attributes are applied (RP p.24-25): Young STY-1/STO-1/SMI+1/PSY+1, Old STY-2/STO-1/INT+1/PSY+2/SMI-1. The EP budget is spent in the next step, on skills."
+      },
+      "Attribut": {
+        "Hint": "Buy your attributes with BP (RP p.23) — the starting value 3 (STO: {raceName}'s normal value) costs nothing, every step above costs more. The race's modifier is applied automatically and shown immediately. Spent on attributes so far: <strong>{total} BP</strong>.",
+        "SellTitleWithRefund": "Sell one step (refunds {refund} BP)",
+        "SellTitleAtMin": "Already at minimum",
+        "BuyTitleWithCost": "Buy one more step ({cost} BP)",
+        "BuyTitleAtMax": "Already at maximum",
+        "NextGroupUpPrefix": "The next point raises the group to ",
+        "GroupTitle": "Group {group}",
+        "GroupLabel": "Group {group}",
+        "RestartButton": "Reset purchases",
+        "ReferenceSummary": "Group table (reference — REG p.6)",
+        "ReferenceValueHeader": "Value",
+        "ReferenceGroupHeader": "Group",
+        "NoProfessionQualifies": "<strong>No profession requirements met.</strong> With these values none of the {count} professions can be chosen — the lowest requirement in the list is 12. Adjust your purchases, or move on and check with the GM.",
+        "QualifiedHint": "<strong>{qualified} of {total}</strong> professions have their attribute requirements met with these values."
+      },
+      "Formagor": {
+        "Hint": "Special abilities (RP p.25-27). Number of rows ({slots}) is set by tier (KH p.3). Enter how much BP you want to spend (min 1, max 40) and press \"Roll\" to roll 2d20+BP against the table — the fields fill in automatically but can be edited by hand afterward.",
+        "BpLabel": "BP to spend",
+        "RollButton": "Roll (2d20+BP)",
+        "RollResultLabel": "Roll:",
+        "NameLabel": "Ability",
+        "NamePlaceholder": "Ability name",
+        "DescriptionLabel": "Description",
+        "DescriptionPlaceholder": "Optional",
+        "ChoiceLabel": "Choice",
+        "ChooseLanguagePlaceholder": "— choose language —",
+        "CraftPlaceholder": "Craft type, e.g. Smithing",
+        "SecondaryPlaceholder": "Secondary skill"
+      },
+      "Yrke": {
+        "EditHint": "Profession can't be changed in edit mode — it controls which profession skills the character has. If it must be changed anyway: have the GM drag a new profession onto the sheet.",
+        "ChooseHint": "Choose a profession. Every profession has <strong>attribute requirements</strong> (RP p.11) — shown on the cards and colored by whether your purchased values meet them. An unmet requirement doesn't block the choice: check with the GM.",
+        "NoQualifyTitle": "<strong>No profession requirements are met.</strong> With the attributes purchased, the character doesn't qualify for any of the {count} professions — the lowest requirement in the whole list is 12.",
+        "NoQualifyBody": "Go back and adjust your purchases, or choose a profession anyway and check with the GM.",
+        "RestartButton": "Reset purchased attributes",
+        "QualifiedHint": "{qualified} of {total} professions have their requirements met.",
+        "ReqMetTitle": "The attribute requirements are met",
+        "ReqUnmetTitle": "The requirements aren't met — can still be chosen, but check with the GM",
+        "RequirementsLabel": "Requirements:",
+        "ReqUnverified": "(not rolled yet)",
+        "ReqMetSuffix": "(you have {total})",
+        "ReqUnmetSuffix": "(you have {total})"
+      },
+      "Magiskola": {
+        "Hint": "Choose the spellcaster's main school (MAG p.8-10). A magic school is, mechanically, a <em>skill value</em> — the school is created as a skill, and you raise its FV with EP in the skills step just like other profession skills. FV in the school determines which spells you can learn and the highest effect grade you can manage."
+      },
+      "Yrkesfardigheter": {
+        "ChooseHint": "Choose <strong>{target}</strong> profession skills from {profession}'s list (RP p.11{magicNote}). Other skills on the list can be learned as secondary skills later, but cost more EP.",
+        "MagicUserNote": " — spellcasters choose 9",
+        "SelectedLabel": "Chosen:",
+        "RemainingSuffix": "left",
+        "ResetButton": "Reset",
+        "WeaponHeading": "Weapon skills",
+        "WeaponCountHint": "The number of weapon choices is set by the profession's own list (RP p.11) and varies a lot: combat-focused professions and warrior specializations choose among several weapon types, while professions with a different focus (magic, crafting, social skills, etc.) usually choose only a few — or, as here, just one.",
+        "LanguageHeading": "Languages",
+        "OtherHeading": "Other choices",
+        "NamedHeading": "Named skills",
+        "NoProfessionHint": "Choose a profession first."
+      },
+      "Hand": {
+        "Hint": "The hand you normally use is called your <strong>sword hand</strong>; the off hand is called your <strong>shield hand</strong>. The shield hand is consistently worse — except for the skills <em>Two Weapons</em> and <em>Shield</em> (RP p.27).",
+        "GrantedQuestion": "Did you get the hand as a special ability? Then you don't roll.",
+        "GrantedNoOption": "No — roll for it",
+        "GrantedDubbelhantOption": "Ambidextrous with training (ability)",
+        "GrantedAmbidextriosOption": "Fully ambidextrous (ability)",
+        "BpLabel": "BP to spend on sword hand",
+        "Tip": "2d6+15 is at least 17 — so <strong>at least Ambidextrous-with-training is guaranteed</strong>, and <strong>Fully ambidextrous in 92% of cases</strong>. Buying off your worse hand early saves a lot later — and <strong>Fully ambidextrous also lets you fight with two known weapons in any combination immediately, without first training your own Two Weapons skill</strong> for that pair.",
+        "RollButton": "Roll 2d6",
+        "GivenLabel": "Granted as a special ability:",
+        "RollResultLabel": "Roll {roll} + {bp} BP = <strong>{total}</strong> → {label}",
+        "NoRollYet": "No roll made yet.",
+        "NoOffHandPerk": "No worse hand — the shield hand's −10 CL doesn't apply to you.",
+        "AmbidextriosPerk": "You can also fight with <strong>two known weapons in any combination</strong> without training a Two Weapons skill first — as long as the combination is reasonable (no two-handed weapons, not bow+sword). An ambidextrous-with-training character still has to train each weapon combination separately (RP p.59).",
+        "TableRollHeader": "2d6+BP",
+        "TableHandHeader": "Sword hand",
+        "TableRight": "Right",
+        "TableLeft": "Left",
+        "TableDubbelhant": "Ambidextrous with training",
+        "TableDubbelhantNote": "— both hands equally good, but not at the same time",
+        "TableAmbidextrios": "Fully ambidextrous",
+        "TableAmbidextriosNote": "— both hands at once, on different things"
+      },
+      "Socialt": {
+        "Hint": "Roll for social standing. Every BP spent gives +1 on the roll (RP p.27).",
+        "RollButton": "Roll 2d6",
+        "RollResultLabel": "Roll {roll} + {bp} BP = <strong>{total}</strong> → {rank}",
+        "NoRollYet": "No roll made yet.",
+        "BpLabel": "BP to spend on social standing",
+        "TableRollHeader": "2d6+BP",
+        "TableRankHeader": "Social standing"
+      },
+      "Kapital": {
+        "Hint": "Roll for starting capital: 2d6 + BP + half the BP spent on social standing (rounded up), capped at {cap} (RP p.27-28).",
+        "RollButton": "Roll 2d6",
+        "RollResultLabel": "Roll {roll} + {bp} BP + {halfSocial} (half of social-standing BP) = <strong>{total}</strong> → {base} sm",
+        "MultiplierNote": "The age multiplier is applied in the Age step.",
+        "NoRollYet": "No roll made yet.",
+        "BpLabel": "BP to spend on starting capital"
+      },
+      "Sprak": {
+        "Hint": "Mother tongue is granted by race and social standing (RP p.42/44) — no roll, just a choice where race offers several options. Speaking and Reading/Writing count as SEPARATE skills with their own base chances (BC); some races (dwarves, half-orcs, half-elves) speak more languages than they can read/write.",
+        "TalkHeading": "Speak mother tongue — BC {bc}",
+        "ReadWriteHeading": "Read/Write mother tongue — BC {bc}",
+        "Innate": "(innate)",
+        "ChooseHumanLanguage": "Choose a human language",
+        "ChooseLanguage": "Choose a language",
+        "ChoosePlaceholder": "— choose —",
+        "IncompleteWarning": "⚠ All language choices must be filled in before you can continue.",
+        "ReferenceSummary": "The languages of Ereb Altor (reference — Campaign Book p.44)",
+        "TableLanguageHeader": "Language",
+        "TableWhereHeader": "Where it's spoken"
+      },
+      "Fardigheter": {
+        "Hint": "Base skill value (FV) = base chance (BC, group of the attribute). Raise FV with EP below — RP p.30: the cost increases per step (cumulative table), and depends on the skill's category (primary 2 / profession skill 3 / secondary 5 EP per base step). The button greys out when EP isn't enough or the max starting FV ({maxFv}, KH p.3) is reached.",
+        "PrimaryHeading": "Primary skills",
+        "BuyAllButton": "Raise all +1",
+        "SellAllButton": "Lower all −1",
+        "ProfessionHeading": "Profession skills",
+        "NoStructuredSkillsHint": "No structured profession skills for {profession} yet — see item-yrke.mjs's research gap. Add manually via the sheet's \"New skill\" button after creation.",
+        "NoProfessionHint": "No profession chosen."
+      },
+      "Livsmal": {
+        "Hint": "Choose a life goal from the list (21 total, Expert Rules) or write your own below.",
+        "Label": "Life goal",
+        "CustomLabel": "Custom life goal (overrides the list choice if filled in)",
+        "CustomPlaceholder": "Optional",
+        "SelectedLabel": "Chosen life goal:",
+        "ReferenceSummary": "What do the life goals mean? (reference — REG p.13-14)",
+        "TableGoalHeader": "Life goal",
+        "TableDescriptionHeader": "Description"
+      },
+      "Utrustning": {
+        "Hint": "Buy equipment with the starting capital. Cards grey out when the price exceeds remaining capital. Cards with one field and a unit (e.g. \"sm/g\") are bought in QUANTITY — enter how many grams/doses/kegs you want, the total price is calculated automatically. Cards marked <strong>\"Reference\"</strong> have no price of their own at all (they price a DIFFERENT item, e.g. an untamed mount) and can't be bought here.",
+        "CapitalRemaining": "Capital left:",
+        "TotalSm": "{total} sm total",
+        "QtyCount": "{qty} pcs",
+        "Unit": "pcs"
+      },
+      "Granska": {
+        "KonLabel": "Gender",
+        "NivaLabel": "Tier",
+        "NameLabel": "Name",
+        "RasLabel": "Race",
+        "YrkeLabel": "Profession",
+        "SocialtLabel": "Social standing",
+        "KapitalLabel": "Starting capital",
+        "AlderLabel": "Age",
+        "EpLabel": "EP",
+        "EpSpentOf": "{spent} spent of {max}",
+        "EpMaxFv": "(max FV {maxFv})",
+        "EpRemainingSuffix": "{remaining} left",
+        "FormagorLabel": "Special abilities",
+        "LivsmalLabel": "Life goal",
+        "FardigheterHeading": "Skills",
+        "UtrustningHeading": "Equipment",
+        "NoEquipmentYet": "No equipment bought yet.",
+        "BpLedgerSummary": "BP ledger (reference)",
+        "BpStart": "BP — start ({niva})",
+        "BpSpentAttribut": "BP — spent on attributes",
+        "BpSpentRas": "BP — spent on race",
+        "BpSpentSvardshand": "BP — spent on sword hand",
+        "BpSpentSocialt": "BP — spent on social standing",
+        "BpSpentKapital": "BP — spent on starting capital",
+        "BpRemaining": "BP — left",
+        "FinalHint": "After the character is created: add skills and equipment directly on the sheet (drag from compendiums or the \"New skill\" button).",
+        "EpLineWithMax": "{spent} spent of {max} (max FV {maxFv}) — {remaining} left",
+        "EpLineNoMax": "{spent} spent of {max} — {remaining} left"
+      },
+      "Skill": {
+        "DualWieldAmbidextrios": "Fight with two weapons (Fully ambidextrous — no Two Weapons skill needed)",
+        "DualWieldNormal": "Fight with two weapons (requires Two Weapons skill)",
+        "ChooseWeaponPlaceholder": "— choose weapon —",
+        "ChooseTechniquePlaceholder": "— choose technique —"
+      }
+    },
+    "CharacterSheet": {
+      "SkillsHeading": "Skills",
+      "GrantSkill": "Grant skill",
+      "GrantSkillTitle": "Grant a skill after training",
+      "GrantTwoWeapon": "Grant Two Weapons",
+      "GrantTwoWeaponTitle": "Grant a Two Weapons combination (RP p.59)",
+      "GrantSpell": "Grant spell",
+      "GrantSpellTitle": "Grant a spell or blessing",
+      "NoSkillsYet": "No skills yet.",
+      "SpecialAbilitiesHeading": "Special abilities",
+      "RollAbility": "Roll for ability",
+      "RollAbilityTitle": "Roll 2d20+BP against RP p.25-27's table",
+      "NewAbility": "New ability",
+      "NoAbilitiesYet": "No special abilities yet.",
+      "AbilitiesWithEffects": "Abilities with effects",
+      "MinispellsHeading": "Mini-spells",
+      "NoGearYet": "No equipment yet — drag weapons, armor, or spells here from a compendium.",
+      "LifeGoal": "Life goal",
+      "OpenMagicTraining": "Magic",
+      "OpenMagicTrainingTitle": "Train magic schools and spells",
+      "EditInWizard": "Edit in Wizard",
+      "EditInWizardTitle": "Open the character in the wizard"
+    },
+    "NpcSheet": {
+      "MagicHeading": "Magic",
+      "MagicHint": "Drag spells and mini-spells here from the compendium. Mini-spells always succeed (1 PSY) and are meant as storytelling tools — e.g. to provoke the players so the fight looks like they started it.",
+      "CastMinispell": "Use (optionally write story text)",
+      "CastSpell": "Cast (opens the cast dialog)",
+      "AttacksHeading": "Attacks",
+      "NewAttack": "New attack",
+      "NoAttacksYet": "No attacks yet.",
+      "NoGearYet": "No equipment yet — drag weapons, armor, or gear here from a compendium.",
+      "SkillsFreetext": "Skills (free text)",
+      "SpecialHeading": "Special",
+      "DescriptionHeading": "Description"
+    },
+    "Dialog": {
+      "MinispellStoryTitle": "Use mini-spell",
+      "MinispellStoryLabel": "Story text (optional, shown in chat)",
+      "MinispellStoryHint": "E.g. how the act looks to the players. Targeted tokens (Shift-click on the map) are named on the card.",
+      "MinispellStoryConfirm": "Use",
+      "RestPeriod": "Rest period",
+      "GrantBonusPoints": "Grant bonus points",
+      "GrantHeroPoints": "Grant hero points",
+      "HeroPoints": "Hero points",
+      "HeroPointsFor": "Hero points — {actor}",
+      "GrantSkillTo": "Grant skill to {actor}",
+      "NewTwoWeaponCombo": "New Two Weapons combination — {actor}",
+      "GrantSpellTo": "Grant spell to {actor}",
+      "Choose": "Choose",
+      "Consume": "Consume {item}",
+      "SkillTraining": "Skill training",
+      "SkillTrainingFor": "Skill training — {actor}",
+      "CastSpell": "Cast spell",
+      "CastSpellFor": "Cast spell — {actor}",
+      "MagicTraining": "Magic training",
+      "MagicTrainingFor": "Magic training — {actor}",
+      "GmEffects": "GM effects",
+      "Attack": "Attack",
+      "AttackFor": "Attack — {actor}",
+      "NewCharacter": "New character",
+      "EditCharacter": "Edit: {actor}",
+      "ChooseCharacter": "Choose character",
+      "ResetAttributes": "Reset attributes?",
+      "Time": "Time"
+    },
+    "Chat": {
+      "AimedAt": "aimed at {location}",
+      "Approve": "Approve",
+      "Approved": "✅ Approved by {user}",
+      "AttackRoll": "<strong>{actor}</strong> attacks... <strong>{roll}</strong> — {outcome}",
+      "BonusPointsHeading": "Bonus points",
+      "BonusPointsLine": "{actor} receives <strong>{amount} free EP</strong>.",
+      "DamageAbs": "− {abs} abs",
+      "DamageDoubled": "doubled (vulnerability)",
+      "DamageHalved": "halved (weapon material)",
+      "DamageImmune": "immune (weapon material)",
+      "DamageImmuneShort": "immune",
+      "DamagePulled": "the blow was pulled",
+      "DamageResistance": "− {reduction} resistance",
+      "Damaged": "damage",
+      "EnchantsWeapon": "Enchants {weapon}",
+      "FullyRestored": "fully restored",
+      "FumbleTable": "Fumble table:",
+      "FvCap": "FV cap: {cap} (RP p.59)",
+      "Healed": "healed",
+      "HealedAmount": "healed {amount} HP",
+      "HeroicDeedLine": "<strong>{name}</strong> ({roll}): +{bp} BP, +{heroPoints} hero points",
+      "HeroicDeedsHeading": "Heroic deeds — result ({count} rolls)",
+      "HeroPointsAwardedHeading": "Hero points awarded",
+      "HeroPointsAwardedLine": "{actor} receives <strong>{amount} hero points</strong>.",
+      "HeroPointsDeductedHeading": "Hero points deducted",
+      "HeroPointsDeductedLine": "{actor} loses <strong>{amount} hero points</strong> for an unheroic act (RP p.64).",
+      "RaiseClLine": "{actor} spends 1 hero point to raise CL — confirm with the GM which outcome you land on.",
+      "Label": {
+        "Attack": "Attack",
+        "Cast": "Cast",
+        "Damage": "Damage",
+        "Heal": "Healing",
+        "Parry": "Parry",
+        "SelfFumbleCheck": "Self-fumble check (chain weapon)"
+      },
+      "LearnedCombo": "<strong>{actor}</strong> learned <strong>{combo}</strong> (FV {fv}, auto-BC).",
+      "LearnedSkill": "<strong>{actor}</strong> learned <strong>{skill}</strong> (FV {fv}, {tier}).",
+      "LearnedSpell": "<strong>{actor}</strong> learned <strong>{spell}</strong> ({school}, S{sValue}).",
+      "LootCompleted": "<strong>{looter}</strong> looted <strong>{item}</strong> from {corpse}.",
+      "LootRequest": "<strong>{looter}</strong> wants to loot <strong>{item}</strong> from <strong>{corpse}</strong>.",
+      "MishapPrefix": "Mishap:",
+      "NonLethalIntent": "Non-lethal intent",
+      "MishapTableNotFound": "⚠ Roll on the Mishap Table (the table could not be found in the compendium)",
+      "NewSkillHeading": "New skill",
+      "NewSpellHeading": "New spell",
+      "NoParryRanged": "Projectile weapons cannot be parried (SLB p.16)",
+      "Outcome": {
+        "Fumbled": "Fumbled!",
+        "JustMiss": "Just a miss"
+      },
+      "PendingGmApproval": "Waiting for GM approval",
+      "PhobiaPrefix": "Phobia:",
+      "PsyRecovered": "recovered {amount} PSY",
+      "MinispellHeading": "{actor} — {spell}",
+      "MinispellMeta": "Mini-spell · {school}",
+      "MinispellTargets": "Aimed at: {targets}",
+      "MinispellCost": "{cost} PSY spent ({left} left). No CL check — always succeeds.",
+      "PsySpent": "{amount} PSY spent.",
+      "PsySpentMishap": "{amount} PSY spent. Fumble — Mishap Table: <strong>{name}</strong>. {description}",
+      "PsySpentMishapNoTable": "{amount} PSY spent. Fumble — roll on the Mishap Table (the table could not be found in the compendium).",
+      "PurchaseHeading": "Purchase from {merchant}",
+      "PurchaseLine": "<strong>{buyer}</strong> bought {qty}× <strong>{item}</strong> for {price}.",
+      "PurseRemaining": "Left in purse: {purse}",
+      "Reject": "Reject",
+      "Rejected": "❌ Rejected by {user}",
+      "Resisted": "resisted",
+      "ResistedFail": "did not resist",
+      "RestPeriodHeading": "Rest period — {days} days",
+      "RestPeriodTicksCleared": "{count} skill(s) can tick their EP mark again.",
+      "RestStreak": "{actor}: rest {streak}/7",
+      "SellCompleted": "<strong>{seller}</strong> sold <strong>{item}</strong> to {merchant} for <strong>{price} sc</strong>.",
+      "SellRequest": "<strong>{seller}</strong> wants to sell <strong>{item}</strong> to <strong>{merchant}</strong> for ~<strong>{price} sc</strong> ({rate}% buyback).",
+      "SkillBoost": "Skill boost",
+      "SpellHalved": "halved (resistance)",
+      "SpellRoll": "<strong>{actor}</strong> casts {spell}... <strong>{roll}</strong> — {outcome}",
+      "TheMerchant": "the merchant",
+      "TimeAdvanceHeading": "{kind} — {days} days",
+      "TotalHpLeft": "Total HP left:",
+      "TotalResourcePrefix": "Total",
+      "TotalResourceSuffix": "after:",
+      "TrainingOpen": "<strong>Training is open</strong> — EP can be spent on FV.",
+      "TrainingOpenShort": "training open",
+      "TrainingStillClosed": "⚠ Under 7 days — EP cannot <strong>yet</strong> be spent (RP p.63).",
+      "UsedBonusAttack": "<strong>{actor}</strong> uses a GM-granted bonus attack.",
+      "UsedBonusParry": "<strong>{actor}</strong> uses a GM-granted bonus parry.",
+      "WearBroken": "broken through!",
+      "WearDamage": "{item}: damage {damage} against BV {bv}",
+      "WearHolds": "— holds",
+      "WearNewBv": "→ BV {bv}"
+    }
+  },
+  "TYPES": {
+    "Actor": {
+      "character": "Character",
+      "npc": "Monster/NPC",
+      "handlare": "Merchant"
+    },
+    "Item": {
+      "fardighet": "Skill",
+      "ras": "Race",
+      "yrke": "Profession",
+      "vapen": "Weapon",
+      "rustning": "Armor",
+      "besvarjelse": "Spell",
+      "formaga": "Ability",
+      "utrustning": "Equipment",
+      "minibesvarjelse": "Mini-spell"
+    }
+  }
+}

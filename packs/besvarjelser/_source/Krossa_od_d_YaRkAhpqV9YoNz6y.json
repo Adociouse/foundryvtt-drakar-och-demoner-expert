@@ -1,0 +1,46 @@
+{
+  "name": "Krossa odöd",
+  "type": "besvarjelse",
+  "system": {
+    "school": "rostmagi",
+    "sValue": 7,
+    "kvick": true,
+    "duration": "Omedelbar",
+    "range": "S/2 rutor",
+    "description": "<p>Besvärjelsen kan riktas mot en odöd. Den fungerar endast mot odöda som har riktiga kroppar, t.ex. likätare, zombie, vampyrer och dödsriddare. ⚠ Den påverkar alltså inte andar och gastar. Besvärjelsen angriper de energier som håller samman den odödes kropp och river den odödes kropp och vållar 1T10 i skada per effektgrad. Dessa skador drabbar totala KP.</p>",
+    "ritual": false,
+    "source": {
+      "book": "formelboken",
+      "page": "53-56"
+    },
+    "instantEffect": {
+      "kind": "damage",
+      "formula": "@{E}d10"
+    },
+    "damageType": "physical",
+    "targetMode": "single",
+    "battleRelevant": true,
+    "targetRestriction": "undead-corporeal"
+  },
+  "_id": "YaRkAhpqV9YoNz6y",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/magiskolor/rostmagi.webp",
+  "effects": [],
+  "folder": "jjtnfKTBdaPM42Nl",
+  "sort": 0,
+  "ownership": {
+    "default": 2
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1785227484388,
+    "modifiedTime": 1785227484388,
+    "lastModifiedBy": "WZKk8GW5BTYns1K8",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!YaRkAhpqV9YoNz6y"
+}

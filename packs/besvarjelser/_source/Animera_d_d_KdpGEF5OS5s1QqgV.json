@@ -1,0 +1,39 @@
+{
+  "name": "Animera död",
+  "type": "besvarjelse",
+  "system": {
+    "school": "nekromanti",
+    "sValue": 12,
+    "kvick": false,
+    "duration": "S/4 veckor (mumier P)",
+    "range": "Beröring",
+    "description": "<p>Nekromantikern kan aktivera ett lik för att skapa en odöd slav. Det finns tre sorters odöda som lyder under dessa regler: skelett, zombie och mumie. Det är enklast att animera ett skelett eller en zombie — det räcker med att man har tillgång till kropp/skelettuppsättning som inte saknar några väsentliga delar. Småsaker, som fingrar eller händer, är inte väsentliga. ⚠ För att kunna bli en zombie får liket inte ha varit dött i mer än en månad. För att kunna skapa en mumie måste man först balsamera liket enligt konstens alla regler för att förhindra det från att ruttna — inälvorna tas ut, och deras plats fylls med oljor, kryddor och kemikalier som hindrar förruttnelse; kroppen sveps också in i särskilt preparerade bindor. Det krävs FV B3 i hantverket Balsamering för att lyckas med hela denna process. En mumie animeras som ett magiskt föremål (se avsnittet om Magiska föremål) och dess varaktighet är därför permanent — den behöver SIGILL, PERMANENS och NEXUS för att fungera. Trollkarlen som skapar den odöde kontrollerar alla dess aktiviteter fullständigt. Order kan bara delas ut när den odöde befinner sig inom syn- och hörhåll. I andra situationer utför den sin senaste order. När en order är given fortsätter den tills den blir beordrad på nytt. Spelledaren sköter sådana odöda och ser till att de följer sina order enligt deras ordalydelse. Hur kraftfull den odöde blir beror på besvärjelsens effektgrad.</p>",
+    "ritual": true,
+    "source": {
+      "book": "magi",
+      "page": "22-25"
+    },
+    "battleRelevant": true
+  },
+  "_id": "KdpGEF5OS5s1QqgV",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/magiskolor/nekromanti.webp",
+  "effects": [],
+  "folder": "kOmGN3hJL3XgcSMV",
+  "sort": 0,
+  "ownership": {
+    "default": 2
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1785233027259,
+    "modifiedTime": 1785233027259,
+    "lastModifiedBy": "WZKk8GW5BTYns1K8",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!KdpGEF5OS5s1QqgV"
+}

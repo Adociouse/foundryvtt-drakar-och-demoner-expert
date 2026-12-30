@@ -1,0 +1,45 @@
+{
+  "name": "Elchock",
+  "type": "besvarjelse",
+  "system": {
+    "school": "mentalism",
+    "sValue": 10,
+    "kvick": true,
+    "duration": "Omedelbar",
+    "range": "Beröring",
+    "description": "<p>Magikern presterar en elektrisk urladdning som skadar alla som magikern berör eller som rör vid magikern. Elchocken ger 1T4 i skada per effektgrad. ⚠ Skadan absorberas normalt av icke-metalliska rustningar, medan metallrustningar bara absorberar hälften mot normalt.</p>",
+    "ritual": false,
+    "source": {
+      "book": "formelboken",
+      "page": "39-46"
+    },
+    "instantEffect": {
+      "kind": "damage",
+      "formula": "@{E}d4"
+    },
+    "damageType": "lightning",
+    "targetMode": "touch",
+    "battleRelevant": true
+  },
+  "_id": "AIpujGUF7KVb3YdV",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/magiskolor/mentalism.webp",
+  "effects": [],
+  "folder": "jAaX0JH0rKlJYw9n",
+  "sort": 0,
+  "ownership": {
+    "default": 2
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1785227484388,
+    "modifiedTime": 1785227484388,
+    "lastModifiedBy": "WZKk8GW5BTYns1K8",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!AIpujGUF7KVb3YdV"
+}

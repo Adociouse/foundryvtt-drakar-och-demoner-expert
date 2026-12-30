@@ -1,0 +1,39 @@
+{
+  "name": "Sköld",
+  "type": "besvarjelse",
+  "system": {
+    "school": "elementarmagi",
+    "sValue": 3,
+    "kvick": true,
+    "duration": "Omedelbar",
+    "range": "Personlig",
+    "description": "<p>Luftsköld parerar automatiskt ett anfall (Abs 4, +2 per extra effektgrad).</p>",
+    "ritual": false,
+    "source": {
+      "book": "formelboken",
+      "page": "18-26"
+    },
+    "battleRelevant": true
+  },
+  "_id": "n9xpR6mjWyfOEWSs",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/besvarjelser/skold.webp",
+  "effects": [],
+  "folder": "GYHnhvls5MdcpM7L",
+  "sort": 0,
+  "ownership": {
+    "default": 2
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1784389839555,
+    "modifiedTime": 1784389839556,
+    "lastModifiedBy": "WZKk8GW5BTYns1K8",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!n9xpR6mjWyfOEWSs"
+}

@@ -1,0 +1,39 @@
+{
+  "name": "Skicka bort demon",
+  "type": "besvarjelse",
+  "system": {
+    "school": "demonologi",
+    "sValue": 15,
+    "kvick": false,
+    "duration": "Permanent",
+    "range": "Sx10 rutor",
+    "description": "<p>Demonen tvingas återvända till sin egen dimension. Lyckas besvärjelsen kan demonen inte värja sig på något sätt. ⚠ För att kunna lägga besvärjelsen måste magikern först ha lyckats med att KONTROLLERA eller FÄNGSLA demonen.</p>",
+    "ritual": true,
+    "source": {
+      "book": "formelboken",
+      "page": "12-18"
+    },
+    "battleRelevant": true
+  },
+  "_id": "WGVKISM5W9AtZoEo",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/magiskolor/demonologi.webp",
+  "effects": [],
+  "folder": "AYawN5H3twh4yZLp",
+  "sort": 0,
+  "ownership": {
+    "default": 2
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1785227484388,
+    "modifiedTime": 1785227484388,
+    "lastModifiedBy": "WZKk8GW5BTYns1K8",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!WGVKISM5W9AtZoEo"
+}

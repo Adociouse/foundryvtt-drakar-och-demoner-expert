@@ -1,0 +1,66 @@
+{
+  "name": "Alkemi — Besvärjelseförteckning",
+  "_id": "QkyROyprgxHiNNoO",
+  "pages": [
+    {
+      "_id": "G9nb94XRB7gz2ZlZ",
+      "name": "Alkemi",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "image": {},
+      "text": {
+        "content": "<h2>Alkemi</h2><p>Alkemi är den enda magiskola som inte använder besvärjelser i vanlig mening. Alkemister sitter i sina laboratorier och blandar elixir i stället — lyckas de få ihop rätt ingredienser och preparera dem på rätt sätt, blir effekten när elixiret dricks densamma som om en besvärjelse hade lagts.</p><h3>Besvärjelser</h3><p><em>Inga besvärjelser i denna skola i det aktuella kompendiet.</em></p>",
+        "format": 1
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 0,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.365",
+        "systemId": "drakar-och-demoner-expert",
+        "systemVersion": "0.1.0",
+        "createdTime": 1798761600000,
+        "modifiedTime": 1788617127120,
+        "lastModifiedBy": "RegenJournalScr0",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!journal.pages!QkyROyprgxHiNNoO.G9nb94XRB7gz2ZlZ"
+    }
+  ],
+  "folder": null,
+  "categories": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "drakar-och-demoner-expert": {
+      "source": "school-reference"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1798761600000,
+    "modifiedTime": 1788617127120,
+    "lastModifiedBy": "RegenJournalScr0",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!journal!QkyROyprgxHiNNoO"
+}

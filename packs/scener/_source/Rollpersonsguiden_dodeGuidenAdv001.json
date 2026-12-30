@@ -1,0 +1,187 @@
+{
+  "name": "Rollpersonsguiden — platsen där nya rollpersoner skapas",
+  "caption": "Bakgrunden som spelarna ser medan de skapar en rollperson i guiden.",
+  "description": "<p>Scenen som visas för en spelare medan hen skapar en rollperson i guiden, till exempel när en äventyrare har dött och en ny ska ta vid. Bara den spelarens vy byts, resten av bordet påverkas inte. När guiden stängs kommer spelaren tillbaka till scenen hen kom från.</p><p>Systemet lägger in scenen i världen första gången spelledaren öppnar den. Du behöver bara importera den härifrån om du har tagit bort den och vill ha den tillbaka. Guiden hittar scenen på namnet, så låt den heta <strong>Rollpersonsguiden</strong>.</p>",
+  "actors": [],
+  "items": [],
+  "journal": [],
+  "scenes": [
+    {
+      "name": "Rollpersonsguiden",
+      "width": 1920,
+      "height": 1080,
+      "grid": {
+        "type": 0,
+        "size": 100,
+        "style": "solidLines",
+        "thickness": 1,
+        "color": "#000000",
+        "alpha": 0.2,
+        "distance": 1,
+        "units": ""
+      },
+      "padding": 0,
+      "initial": {
+        "x": 960,
+        "y": 540,
+        "scale": 1
+      },
+      "tokenVision": false,
+      "fog": {
+        "mode": 1,
+        "colors": {
+          "explored": null,
+          "unexplored": null
+        }
+      },
+      "environment": {
+        "globalLight": {
+          "enabled": true,
+          "alpha": 0.5,
+          "bright": false,
+          "color": null,
+          "coloration": 1,
+          "luminosity": 0,
+          "saturation": 0,
+          "contrast": 0,
+          "shadows": 0,
+          "darkness": {
+            "min": 0,
+            "max": 1
+          }
+        },
+        "darknessLevel": 0,
+        "darknessLock": false,
+        "cycle": true,
+        "base": {
+          "hue": 0,
+          "intensity": 0,
+          "luminosity": 0,
+          "saturation": 0,
+          "shadows": 0
+        },
+        "dark": {
+          "hue": 0.7138888888888889,
+          "intensity": 0,
+          "luminosity": -0.25,
+          "saturation": 0,
+          "shadows": 0
+        }
+      },
+      "playlist": null,
+      "playlistSound": null,
+      "ownership": {
+        "default": 2
+      },
+      "flags": {
+        "drakar-och-demoner-expert": {
+          "generic": true,
+          "purpose": "character-creation"
+        }
+      },
+      "_id": "N71mhbFQgB17MsTT",
+      "active": false,
+      "navigation": true,
+      "navOrder": 0,
+      "thumb": null,
+      "shiftX": 0,
+      "shiftY": 0,
+      "initialLevel": "defaultLevel0000",
+      "transition": {
+        "type": null,
+        "duration": 1500,
+        "activeOnly": false
+      },
+      "drawings": [],
+      "tokens": [],
+      "levels": [
+        {
+          "_id": "defaultLevel0000",
+          "name": "Level",
+          "elevation": {
+            "bottom": 0,
+            "top": 20
+          },
+          "background": {
+            "color": "#c9c4bb",
+            "src": "systems/drakar-och-demoner-expert/assets/backgrounds/rollpersonsguiden.webp",
+            "tint": "#ffffff",
+            "alphaThreshold": 0.75
+          },
+          "foreground": {
+            "src": null,
+            "tint": "#ffffff",
+            "alphaThreshold": 0.75
+          },
+          "fog": {
+            "src": null
+          },
+          "textures": {
+            "anchorX": 0.5,
+            "anchorY": 0.5,
+            "offsetX": 0,
+            "offsetY": 0,
+            "fit": "fill",
+            "scaleX": 1,
+            "scaleY": 1,
+            "rotation": 0
+          },
+          "visibility": {
+            "levels": []
+          },
+          "sort": 0,
+          "flags": {}
+        }
+      ],
+      "lights": [],
+      "notes": [],
+      "sounds": [],
+      "regions": [],
+      "tiles": [],
+      "walls": [],
+      "journal": null,
+      "journalEntryPage": null,
+      "weather": "",
+      "folder": null,
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "14.365",
+        "systemId": "drakar-och-demoner-expert",
+        "systemVersion": "0.1.0",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    }
+  ],
+  "_id": "dodeGuidenAdv001",
+  "img": "systems/drakar-och-demoner-expert/assets/backgrounds/rollpersonsguiden.webp",
+  "combats": [],
+  "tables": [],
+  "macros": [],
+  "cards": [],
+  "playlists": [],
+  "folders": [],
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "drakar-och-demoner-expert": {
+      "generic": true
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!adventures!dodeGuidenAdv001"
+}

@@ -1,0 +1,38 @@
+{
+  "name": "Orientering",
+  "type": "besvarjelse",
+  "system": {
+    "school": "mentalism",
+    "sValue": 1,
+    "kvick": false,
+    "duration": "Sx1 timmar",
+    "range": "Personlig",
+    "description": "<p>När trollkarlen använder besvärjelsen kan han inte tappa orienteringen. Han har helt klart för sig åt vilka håll de fyra väderstrecken befinner sig och vart han rör sig.</p>",
+    "ritual": false,
+    "source": {
+      "book": "formelboken",
+      "page": "39-46"
+    }
+  },
+  "_id": "EMXt9bvV737j98YW",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/magiskolor/mentalism.webp",
+  "effects": [],
+  "folder": "jAaX0JH0rKlJYw9n",
+  "sort": 0,
+  "ownership": {
+    "default": 2
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1785227484388,
+    "modifiedTime": 1785227484388,
+    "lastModifiedBy": "WZKk8GW5BTYns1K8",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!EMXt9bvV737j98YW"
+}

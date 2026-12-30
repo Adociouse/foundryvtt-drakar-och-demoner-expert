@@ -1,0 +1,45 @@
+{
+  "name": "Röstprojektil",
+  "type": "besvarjelse",
+  "system": {
+    "school": "rostmagi",
+    "sValue": 10,
+    "kvick": true,
+    "duration": "Omedelbar",
+    "range": "Sx2 rutor",
+    "description": "<p>Magikern skapar en projektil av ljudvågor som sänds mot ett synligt mål. Lyckas besvärjelsen har magikern automatiskt träffat. Stötvågen gör 1T6+E i skada. Den träffar en särskild kroppsdel och rustningar skyddar normalt. ⚠ Eftersom projektilen består av ljudvågor syns den inte och kan inte uppfattas förrän den når fram. Offret upplever den som en kraftig knall och kastas undan som av en ordentlig smocka.</p>",
+    "ritual": false,
+    "source": {
+      "book": "formelboken",
+      "page": "53-56"
+    },
+    "instantEffect": {
+      "kind": "damage",
+      "formula": "1d6+@E"
+    },
+    "damageType": "physical",
+    "targetMode": "single",
+    "battleRelevant": true
+  },
+  "_id": "F8h3bbOhjYFA7qOo",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/magiskolor/rostmagi.webp",
+  "effects": [],
+  "folder": "jjtnfKTBdaPM42Nl",
+  "sort": 0,
+  "ownership": {
+    "default": 2
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1785227484388,
+    "modifiedTime": 1785227484388,
+    "lastModifiedBy": "WZKk8GW5BTYns1K8",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!F8h3bbOhjYFA7qOo"
+}

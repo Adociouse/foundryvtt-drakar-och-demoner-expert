@@ -1,0 +1,39 @@
+{
+  "name": "Avbild",
+  "type": "besvarjelse",
+  "system": {
+    "school": "illusionism",
+    "sValue": 3,
+    "kvick": false,
+    "duration": "Sx1 minuter",
+    "range": "Sx2 rutor",
+    "description": "<p>Skapar avbild av varelse/föremål/ljud/lukt; försvinner vid beröring; +4/extra E svårighet att genomskåda</p>",
+    "ritual": false,
+    "source": {
+      "book": "formelboken",
+      "page": "35-40"
+    },
+    "battleRelevant": true
+  },
+  "_id": "854cYRuKzWZ1CY1l",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/magiskolor/illusionism.webp",
+  "effects": [],
+  "folder": "U06x1PcA5ANHV5qk",
+  "sort": 0,
+  "ownership": {
+    "default": 2
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1785227484388,
+    "modifiedTime": 1785227484388,
+    "lastModifiedBy": "WZKk8GW5BTYns1K8",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!854cYRuKzWZ1CY1l"
+}

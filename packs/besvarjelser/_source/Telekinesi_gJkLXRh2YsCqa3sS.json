@@ -1,0 +1,40 @@
+{
+  "name": "Telekinesi",
+  "type": "besvarjelse",
+  "system": {
+    "school": "mentalism",
+    "sValue": 14,
+    "kvick": false,
+    "duration": "Sx1 SR",
+    "range": "S/4 km",
+    "description": "<p>Magikern kan förflytta ett föremål med hjälp av tankekraft. Första effektgraden räcker till att lyfta ett föremål på ett BEP och föra det i en hastighet av tio rutor per SR en meter över marken. Varje ytterligare effektgrad ökar antingen storleken med ett BEP, hastigheten med tio rutor per SR eller svävhöjden med en meter. ⚠ Om föremålet hamnar utanför besvärjelsens räckvidd avbryts magikerns kontroll och det faller till marken. Det föremål som ska lyftas måste vara känt av magikern och han måste veta var det befinner sig inom räckvidden.</p>",
+    "ritual": false,
+    "source": {
+      "book": "formelboken",
+      "page": "39-46"
+    },
+    "targetMode": "single",
+    "battleRelevant": true
+  },
+  "_id": "gJkLXRh2YsCqa3sS",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/magiskolor/mentalism.webp",
+  "effects": [],
+  "folder": "jAaX0JH0rKlJYw9n",
+  "sort": 0,
+  "ownership": {
+    "default": 2
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1785227484388,
+    "modifiedTime": 1785227484388,
+    "lastModifiedBy": "WZKk8GW5BTYns1K8",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!gJkLXRh2YsCqa3sS"
+}

@@ -1,0 +1,14 @@
+<div class="dode-training-body">
+  {{> "systems/drakar-och-demoner-expert/templates/apps/training-header.hbs"}}
+
+  <section class="training-section">
+    <h3>Färdigheter</h3>
+    {{!-- RP s.63, två olika tak: sekundära färdigheter och kategori B kan ALDRIG
+          passera grundegenskapen; primära och yrkesfärdigheter kan, men bara
+          genom äventyrserfarenhet — aldrig genom träning. --}}
+    <p class="section-hint">Träning kan inte höja FV över färdighetens
+       grundegenskap. Primära färdigheter och yrkesfärdigheter kan passera taket
+       genom äventyrserfarenhet; sekundära och kategori B kan aldrig (RP s.63).</p>
+    {{> "systems/drakar-och-demoner-expert/templates/apps/training-rows.hbs" rows=rows emptyText="Inga färdigheter."}}
+  </section>
+</div>

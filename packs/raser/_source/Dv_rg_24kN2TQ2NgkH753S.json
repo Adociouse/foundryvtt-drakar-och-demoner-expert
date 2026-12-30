@@ -1,0 +1,98 @@
+{
+  "name": "Dvärg",
+  "type": "ras",
+  "system": {
+    "bpCost": 25,
+    "attributeMods": {
+      "sty": 3,
+      "fys": 2,
+      "smi": 0,
+      "int": 0,
+      "psy": 2,
+      "kar": -3
+    },
+    "stoRange": {
+      "min": 4,
+      "max": 9,
+      "normal": 7
+    },
+    "automaticAbilities": [
+      { "name": "Perfekt mörkersyn", "description": "<p>Perfekt mörkersyn.</p>", "effect": null },
+      {
+        "name": "Geologikunskap",
+        "description": "<p>+5 FV i Geologi (räknas som primärfärdighet).</p>",
+        "effect": { "type": "skillBonus", "skills": ["geologi"], "value": 5, "costTier": "primar" }
+      },
+      { "name": "Rustningsbegränsning", "description": "<p>Kan normalt inte bära helrustning utan specialtillverkning.</p>", "effect": null }
+    ],
+    "description": "",
+    "imgMan": "systems/drakar-och-demoner-expert/assets/tokens/raser/dvarg-man.webp",
+    "imgKvinna": "systems/drakar-och-demoner-expert/assets/tokens/raser/dvarg-kvinna.webp",
+    "movementMod": -2,
+    "source": {
+      "book": "rp",
+      "page": "9-10"
+    }
+  },
+  "_id": "24kN2TQ2NgkH753S",
+  "img": "systems/drakar-och-demoner-expert/assets/tokens/raser/dvarg.webp",
+  "effects": [
+    {
+      "name": "Rasmodifikationer (Dvärg)",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "changes": [
+        {
+          "key": "system.attributes.sty.bonus",
+          "mode": 2,
+          "value": "3",
+          "priority": 20
+        },
+        {
+          "key": "system.attributes.fys.bonus",
+          "mode": 2,
+          "value": "2",
+          "priority": 20
+        },
+        {
+          "key": "system.attributes.psy.bonus",
+          "mode": 2,
+          "value": "2",
+          "priority": 20
+        },
+        {
+          "key": "system.attributes.kar.bonus",
+          "mode": 2,
+          "value": "-3",
+          "priority": 20
+        }
+      ],
+      "flags": {
+        "drakar-och-demoner-expert": {
+          "source": "race"
+        }
+      },
+      "_id": "ae0dvrgracemods1",
+      "_key": "!items.effects!24kN2TQ2NgkH753S.ae0dvrgracemods1"
+    }
+  ],
+  "folder": "2wvzFCgFbDoPstDu",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.365",
+    "systemId": "drakar-och-demoner-expert",
+    "systemVersion": "0.1.0",
+    "createdTime": 1784389765004,
+    "modifiedTime": 1784389765005,
+    "lastModifiedBy": "WZKk8GW5BTYns1K8",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!24kN2TQ2NgkH753S"
+}
