@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [0.1.0] - 2026-12-30
 
 ### Changed
 - **The level list in the scene navigation shows all levels** of the scene you are viewing, instead of three at a time. It still scrolls when the window is too low

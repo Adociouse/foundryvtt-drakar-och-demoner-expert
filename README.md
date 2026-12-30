@@ -12,17 +12,15 @@ Ett fristående [Foundry Virtual Tabletop](https://foundryvtt.com/)-system för 
 
 **Förutsättning:** en installerad Foundry VTT v14 eller senare (verifierad mot v14).
 
-1. **Hämta systemet.** Klona repot direkt in i din Foundry-datamapps `systems/`-katalog:
+1. **Installera systemet.** Välj **Game Systems → Install System** på Foundrys startsida, klistra in länken i fältet **Manifest URL** och klicka på **Install**:
 
-   ```bash
-   git clone https://github.com/Adociouse/foundryvtt-drakar-och-demoner-expert.git drakar-och-demoner-expert
+   ```
+   https://github.com/Adociouse/foundryvtt-drakar-och-demoner-expert/releases/latest/download/system.json
    ```
 
-   Mappen måste heta exakt `drakar-och-demoner-expert` (samma som system-id:t i `system.json`), annars hittar inte Foundry systemet. Var `systems/`-katalogen ligger ser du i Foundrys egen **Configuration → User Data Path** (typiskt `%LOCALAPPDATA%\FoundryVTT\Data\systems\` på Windows, `~/.local/share/FoundryVTT/Data/systems/` på Linux).
+   Nya versioner hämtas sedan med Foundrys egen uppdateringsknapp.
 
-   *Alternativt:* ladda ner repot som ZIP och packa upp det på samma plats. Något byggsteg behövs inte — systemet är rena ES-moduler som Foundry laddar direkt. (`npm install` behövs bara om du tänker bygga om kompendierna, se [Kompendiebyggnad](#kompendiebyggnad).)
-
-2. **Starta om Foundry** och skapa en ny värld (**Game Worlds → Create World**) med **Drakar och Demoner Expert** som system.
+2. **Skapa en ny värld** (**Game Worlds → Create World**) med **Drakar och Demoner Expert** som system.
 
 3. **Importera det innehåll du vill ha.** Kompendierna följer med systemet och syns direkt i världens kompendiefönster — inget behöver importeras för att spela, men allt går att dra in i världen.
 

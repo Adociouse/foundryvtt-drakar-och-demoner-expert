@@ -14,17 +14,15 @@ A standalone [Foundry Virtual Tabletop](https://foundryvtt.com/) system for the 
 
 **Prerequisite:** an installed Foundry VTT v14 or later (verified against v14).
 
-1. **Get the system.** Clone the repository straight into your Foundry user data directory's `systems/` folder:
+1. **Install the system.** On Foundry's setup screen, choose **Game Systems → Install System**, paste this link into the **Manifest URL** field and click **Install**:
 
-   ```bash
-   git clone https://github.com/Adociouse/foundryvtt-drakar-och-demoner-expert.git drakar-och-demoner-expert
+   ```
+   https://github.com/Adociouse/foundryvtt-drakar-och-demoner-expert/releases/latest/download/system.json
    ```
 
-   The folder must be named exactly `drakar-och-demoner-expert` (matching the system id in `system.json`), or Foundry will not find the system. Foundry shows where `systems/` lives under **Configuration → User Data Path** (typically `%LOCALAPPDATA%\FoundryVTT\Data\systems\` on Windows, `~/.local/share/FoundryVTT/Data/systems/` on Linux).
+   New versions are then fetched with Foundry's own update button.
 
-   *Alternatively:* download the repository as a ZIP and extract it to the same place. No build step is needed — the system is plain ES modules that Foundry loads directly. (`npm install` is only required if you intend to rebuild the compendiums; see [Building compendiums](#building-compendiums).)
-
-2. **Restart Foundry** and create a new world (**Game Worlds → Create World**) with **Drakar och Demoner Expert** as its system.
+2. **Create a new world** (**Game Worlds → Create World**) with **Drakar och Demoner Expert** as its system.
 
 3. **Import whatever content you want.** The compendiums ship with the system and appear in the world's compendium sidebar immediately — nothing has to be imported in order to play, but everything can be dragged into the world.
 
