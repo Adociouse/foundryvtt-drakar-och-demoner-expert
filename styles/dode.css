@@ -249,6 +249,17 @@
   cursor: pointer;
 }
 
+.dode.sheet .skill-row .fv-input {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.dode.sheet .skill-row .fv-input input {
+  width: 4rem;
+}
+
 .dode.sheet .skill-row-empty {
   opacity: 0.6;
   font-style: italic;
